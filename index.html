@@ -385,7 +385,7 @@
           </div>
           <div>
             <h3 class="text-lg font-bold text-white">Cấu Hình Đồng Bộ Toàn Cầu</h3>
-            <p class="text-xs text-slate-400">Xóa vĩnh viễn tài khoản trên mọi trình duyệt của tất cả người dùng</p>
+            <p class="text-xs text-slate-400">Chỉ quản trị viên mới được phép thay đổi nguồn dữ liệu</p>
           </div>
         </div>
         <button type="button" data-close-modal="modal-cloud-sync" class="p-2 rounded-xl hover:bg-white/10 text-slate-400 hover:text-white transition">
@@ -395,7 +395,18 @@
         </button>
       </div>
 
-      <div class="mt-4 flex flex-col gap-4">
+      <!-- Màn hình xác thực mã PIN trước khi cho phép đổi chế độ Cục bộ / Cloud -->
+      <div id="cloud-pin-screen" class="py-8 flex flex-col items-center text-center">
+        <p class="text-sm text-slate-300 mb-3">Nhập mã PIN quản trị để mở cài đặt nguồn dữ liệu</p>
+        <div class="flex items-center gap-2 max-w-xs w-full">
+          <input id="input-cloud-pin" type="password" maxlength="12" placeholder="Nhập mã PIN..." class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-center font-mono text-lg tracking-widest text-white focus:outline-none focus:border-cyan-400" />
+          <button id="btn-verify-cloud-pin" type="button" class="px-5 py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-sm transition shrink-0">
+            Mở khóa
+          </button>
+        </div>
+      </div>
+
+      <div id="cloud-settings-body" class="hidden mt-4 flex-col gap-4">
         <!-- Lựa chọn nhà cung cấp -->
         <div>
           <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">Chọn chế độ lưu trữ kho tài khoản</label>
@@ -1296,13 +1307,19 @@
         modal.classList.add('hidden');
         modal.classList.remove('flex');
 
-        // Tự động khóa lại màn hình PIN khi thoát khỏi bảng Quản lý
+        // Tự động khóa lại màn hình PIN khi thoát khỏi bảng Quản lý hoặc Cấu hình nguồn dữ liệu
         if (id === 'modal-admin') {
           state.adminUnlocked = false;
           $('#input-admin-pin').value = '';
           $('#admin-dashboard-screen').classList.add('hidden');
           $('#admin-dashboard-screen').classList.remove('flex');
           $('#admin-pin-screen').classList.remove('hidden');
+        }
+        if (id === 'modal-cloud-sync') {
+          $('#input-cloud-pin').value = '';
+          $('#cloud-settings-body').classList.add('hidden');
+          $('#cloud-settings-body').classList.remove('flex');
+          $('#cloud-pin-screen').classList.remove('hidden');
         }
       }
 
@@ -1448,35 +1465,35 @@
         });
 
         // --- Sự kiện Lịch sử nhận ---
-        $('#history-list').addEventListener('click', (e) => {
-          const btn = e.target.closest('[data-copy-history]');
-          if (!btn) return;
-          const idx = Number(btn.dataset.copyHistory);
-          const raw = localStorage.getItem(CONFIG.STORAGE_KEYS.CLAIM_HISTORY);
-          const history = raw ? JSON.parse(raw) : [];
-          if (history[idx]) {
-            copyToClipboard(`${history[idx].email}|${history[idx].password}`, 'Đã sao chép lại tài khoản từ lịch sử!');
-          }
-        });
-
-        $('#btn-clear-history').addEventListener('click', () => {
-          localStorage.removeItem(CONFIG.STORAGE_KEYS.CLAIM_HISTORY);
-          renderHistoryList();
-          showToast('Đã xóa lịch sử nhận trên máy này.', 'info');
-        });
-
-        // --- Đóng Modal ---
-        document.querySelectorAll('[data-close-modal]').forEach((btn) => {
-          btn.addEventListener('click', () => closeModal(btn.dataset.closeModal));
-        });
-
-        // --- Modal Cấu Hình Cloud Sync ---
+        // --- Modal Cấu Hình Cloud Sync (Khóa bằng PIN Admin) ---
         $('#btn-open-cloud-modal').addEventListener('click', () => {
-          $('#input-firebase-url').value = state.cloudSettings.firebaseUrl || '';
-          $('#input-jsonbin-id').value = state.cloudSettings.jsonbinId || '';
-          $('#input-jsonbin-key').value = state.cloudSettings.jsonbinKey || '';
-          selectProviderOptionUI(state.cloudSettings.provider || 'demo');
+          $('#input-cloud-pin').value = '';
+          $('#cloud-settings-body').classList.add('hidden');
+          $('#cloud-settings-body').classList.remove('flex');
+          $('#cloud-pin-screen').classList.remove('hidden');
           openModal('modal-cloud-sync');
+          setTimeout(() => $('#input-cloud-pin').focus(), 50);
+        });
+
+        const verifyCloudPin = () => {
+          const pin = $('#input-cloud-pin').value.trim();
+          if (pin === getAdminPin()) {
+            $('#cloud-pin-screen').classList.add('hidden');
+            $('#cloud-settings-body').classList.remove('hidden');
+            $('#cloud-settings-body').classList.add('flex');
+            $('#input-firebase-url').value = state.cloudSettings.firebaseUrl || '';
+            $('#input-jsonbin-id').value = state.cloudSettings.jsonbinId || '';
+            $('#input-jsonbin-key').value = state.cloudSettings.jsonbinKey || '';
+            selectProviderOptionUI(state.cloudSettings.provider || 'demo');
+            showToast('Đã mở khóa cấu hình nguồn dữ liệu!', 'success');
+          } else {
+            showToast('Mã PIN quản trị không chính xác!', 'error');
+          }
+        };
+
+        $('#btn-verify-cloud-pin').addEventListener('click', verifyCloudPin);
+        $('#input-cloud-pin').addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') verifyCloudPin();
         });
 
         document.querySelectorAll('.provider-opt-btn').forEach((btn) => {

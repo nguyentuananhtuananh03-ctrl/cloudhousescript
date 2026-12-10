@@ -1465,6 +1465,45 @@
         });
 
         // --- Sự kiện Lịch sử nhận ---
+        $('#history-list').addEventListener('click', (e) => {
+          const btn = e.target.closest('[data-copy-history]');
+          if (!btn) return;
+          const idx = Number(btn.dataset.copyHistory);
+          const history = JSON.parse(localStorage.getItem(CONFIG.STORAGE_KEYS.CLAIM_HISTORY) || '[]');
+          if (history[idx]) {
+            copyToClipboard(`${history[idx].email}|${history[idx].password}`, 'Đã sao chép tài khoản từ lịch sử!');
+          }
+        });
+
+        $('#btn-clear-history').addEventListener('click', () => {
+          localStorage.removeItem(CONFIG.STORAGE_KEYS.CLAIM_HISTORY);
+          renderHistoryList();
+          showToast('Đã xóa lịch sử nhận trên máy này.', 'info');
+        });
+
+        // --- Sự kiện đóng Modal (Nút X, nút Đóng, bấm ra vùng tối bên ngoài hoặc phím ESC) ---
+        document.querySelectorAll('[data-close-modal]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            closeModal(btn.dataset.closeModal);
+          });
+        });
+
+        ['modal-cloud-sync', 'modal-admin'].forEach((modalId) => {
+          const modalEl = document.getElementById(modalId);
+          if (modalEl) {
+            modalEl.addEventListener('click', (e) => {
+              if (e.target === modalEl) closeModal(modalId);
+            });
+          }
+        });
+
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') {
+            closeModal('modal-cloud-sync');
+            closeModal('modal-admin');
+          }
+        });
+
         // --- Modal Cấu Hình Cloud Sync (Khóa bằng PIN Admin) ---
         $('#btn-open-cloud-modal').addEventListener('click', () => {
           $('#input-cloud-pin').value = '';

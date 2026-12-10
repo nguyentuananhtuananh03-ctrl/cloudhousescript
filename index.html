@@ -1,0 +1,1609 @@
+<!DOCTYPE html>
+<html lang="vi" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NHẬN TÀI KHOẢN VMOS CLOUD</title>
+  <!-- Tải Tailwind CSS qua CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Font chữ hiện đại Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          animation: {
+            'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+            'float': 'float 6s ease-in-out infinite',
+            'shimmer': 'shimmer 2.5s linear infinite',
+          },
+          keyframes: {
+            float: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-10px)' },
+            },
+            shimmer: {
+              '0%': { backgroundPosition: '-200% 0' },
+              '100%': { backgroundPosition: '200% 0' },
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Thiết lập nền tối công nghệ và thanh cuộn tinh tế */
+    body {
+      background-color: #060913;
+      color: #f1f5f9;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* Hiệu ứng kính mờ (Glassmorphism) */
+    .glass-card {
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    .glass-subcard {
+      background: rgba(30, 41, 59, 0.45);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    /* Nút bấm chính gradient xanh ngọc -> xanh lá -> tím */
+    .btn-claim-gradient {
+      background: linear-gradient(135deg, #06b6d4 0%, #10b981 50%, #8b5cf6 100%);
+      background-size: 200% 200%;
+      transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .btn-claim-gradient:hover:not(:disabled) {
+      background-position: 100% 50%;
+      transform: translateY(-2px);
+      box-shadow: 0 12px 32px -4px rgba(16, 185, 129, 0.45), 0 0 20px rgba(139, 92, 246, 0.35);
+    }
+
+    .btn-claim-gradient:active:not(:disabled) {
+      transform: translateY(0px) scale(0.98);
+    }
+
+    /* Tùy chỉnh thanh cuộn */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: rgba(15, 23, 42, 0.5);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(51, 65, 85, 0.8);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(16, 185, 129, 0.6);
+    }
+
+    /* Hiệu ứng hạt nền Canvas */
+    #particle-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
+
+  <!-- Canvas hiệu ứng hạt ánh sáng nền nhẹ nhàng -->
+  <canvas id="particle-canvas"></canvas>
+
+  <!-- Các đốm sáng nền tạo chiều sâu -->
+  <div class="fixed inset-0 overflow-hidden pointer-events-none z-0">
+    <div class="absolute -top-32 -left-32 w-96 h-96 bg-cyan-500/15 rounded-full blur-[120px] animate-pulse-slow"></div>
+    <div class="absolute top-1/3 -right-32 w-96 h-96 bg-purple-600/15 rounded-full blur-[130px] animate-pulse-slow" style="animation-delay: 1.5s;"></div>
+    <div class="absolute -bottom-32 left-1/3 w-96 h-96 bg-emerald-500/15 rounded-full blur-[120px] animate-pulse-slow" style="animation-delay: 3s;"></div>
+  </div>
+
+  <!-- Vùng hiển thị thông báo Toast -->
+  <div id="toast-container" class="fixed top-4 right-4 z-50 flex flex-col gap-2.5 max-w-[92vw] sm:max-w-sm pointer-events-none"></div>
+
+  <!-- Khung nội dung chính -->
+  <div class="relative z-10 max-w-4xl mx-auto px-4 py-6 sm:py-10 flex flex-col gap-6">
+
+    <!-- Thanh điều hướng trên cùng (Chế độ đồng bộ & Nút Admin) -->
+    <header class="flex flex-wrap items-center justify-between gap-3 glass-card rounded-2xl px-4 py-3 sm:px-6">
+      <div class="flex items-center gap-2.5">
+        <!-- Badge trạng thái kết nối -->
+        <button id="btn-open-cloud-modal" type="button" class="group flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-800/80 hover:bg-slate-800 border border-slate-700/70 transition text-xs sm:text-sm font-medium">
+          <span id="sync-dot" class="w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse"></span>
+          <span id="sync-mode-label" class="text-slate-200">Chế độ Demo (Cục bộ)</span>
+          <svg class="w-3.5 h-3.5 text-slate-400 group-hover:text-cyan-400 transition" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <!-- Nút làm mới dữ liệu -->
+        <button id="btn-refresh-stock" type="button" title="Làm mới kho tài khoản" class="p-2 rounded-xl bg-slate-800/80 hover:bg-slate-700/80 border border-slate-700/70 text-slate-300 hover:text-cyan-400 transition">
+          <svg id="refresh-icon" class="w-4 h-4 sm:w-5 sm:h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+          </svg>
+        </button>
+
+        <!-- Nút mở Bảng Quản Trị / Nạp Acc -->
+        <button id="btn-open-admin" type="button" class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-purple-500/15 hover:bg-purple-500/25 border border-purple-500/30 text-purple-300 text-xs sm:text-sm font-semibold transition">
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" />
+          </svg>
+          <span>Quản lý / Nạp Acc</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Banner Tiêu đề chính -->
+    <section class="text-center py-2 sm:py-4">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-emerald-300 text-xs font-semibold tracking-wide uppercase mb-4">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+        Hệ Thống Cấp Phát Tự Động &amp; Chống Trùng Lặp
+      </div>
+
+      <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight bg-gradient-to-r from-cyan-300 via-emerald-300 to-purple-400 bg-clip-text text-transparent drop-shadow-sm">
+        NHẬN TÀI KHOẢN VMOS CLOUD
+      </h1>
+      <p class="mt-3 text-slate-400 text-sm sm:text-base max-w-2xl mx-auto leading-relaxed">
+        Mỗi lượt nhận sẽ cấp phát ngẫu nhiên <span class="text-emerald-300 font-medium">1 tài khoản VMOS Cloud</span> độc quyền và xóa vĩnh viễn khỏi kho chung. Giới hạn nhận <span class="text-cyan-300 font-medium">1 lần / 60 phút</span> cho mỗi người dùng.
+      </p>
+    </section>
+
+    <!-- Khu vực 3 Thẻ Thống Kê Nhanh -->
+    <section class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 sm:gap-4">
+      <!-- Thẻ 1: Số lượng tài khoản còn lại -->
+      <div class="glass-card rounded-2xl p-4 sm:p-5 flex items-center justify-between relative overflow-hidden group">
+        <div class="absolute inset-0 bg-gradient-to-br from-cyan-500/5 to-transparent opacity-0 group-hover:opacity-100 transition"></div>
+        <div>
+          <p class="text-xs font-medium uppercase tracking-wider text-slate-400">Tài khoản còn lại</p>
+          <div class="mt-1.5 flex items-baseline gap-2">
+            <span id="stat-stock-count" class="text-3xl sm:text-4xl font-extrabold font-mono text-white">0</span>
+            <span class="text-xs text-slate-400">acc</span>
+          </div>
+        </div>
+        <div class="w-12 h-12 rounded-2xl bg-cyan-500/15 border border-cyan-500/25 flex items-center justify-center text-cyan-400">
+          <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z" />
+          </svg>
+        </div>
+      </div>
+
+      <!-- Thẻ 2: Trạng thái kho -->
+      <div class="glass-card rounded-2xl p-4 sm:p-5 flex items-center justify-between relative overflow-hidden group">
+        <div class="absolute inset-0 bg-gradient-to-br from-emerald-500/5 to-transparent opacity-0 group-hover:opacity-100 transition"></div>
+        <div>
+          <p class="text-xs font-medium uppercase tracking-wider text-slate-400">Trạng thái kho</p>
+          <div class="mt-2">
+            <span id="stat-stock-status" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-sm font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+              <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+              Sẵn sàng
+            </span>
+          </div>
+        </div>
+        <div class="w-12 h-12 rounded-2xl bg-emerald-500/15 border border-emerald-500/25 flex items-center justify-center text-emerald-400">
+          <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+          </svg>
+        </div>
+      </div>
+
+      <!-- Thẻ 3: Trạng thái hồi chiêu -->
+      <div class="glass-card rounded-2xl p-4 sm:p-5 flex items-center justify-between relative overflow-hidden group">
+        <div class="absolute inset-0 bg-gradient-to-br from-purple-500/5 to-transparent opacity-0 group-hover:opacity-100 transition"></div>
+        <div>
+          <p class="text-xs font-medium uppercase tracking-wider text-slate-400">Hồi chiêu (1 Tiếng)</p>
+          <div class="mt-1.5">
+            <span id="stat-cooldown-text" class="text-xl sm:text-2xl font-bold font-mono text-purple-300">Sẵn sàng nhận</span>
+          </div>
+        </div>
+        <div class="w-12 h-12 rounded-2xl bg-purple-500/15 border border-purple-500/25 flex items-center justify-center text-purple-400">
+          <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- Khu vực Chính: Nút Nhận Tài Khoản & Thanh Tiến Trình Hồi Chiêu -->
+    <main class="glass-card rounded-3xl p-5 sm:p-8 flex flex-col items-center text-center relative overflow-hidden">
+      <!-- Viền sáng trang trí phía trên -->
+      <div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-cyan-400 via-emerald-400 to-purple-500"></div>
+
+      <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-gradient-to-br from-cyan-500/20 via-emerald-500/20 to-purple-500/20 border border-white/10 flex items-center justify-center mb-4 animate-float shadow-lg">
+        <svg class="w-9 h-9 sm:w-11 sm:h-11 text-emerald-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" />
+        </svg>
+      </div>
+
+      <h2 id="main-action-title" class="text-xl sm:text-2xl font-bold text-white">
+        Sẵn Sàng Cấp Phát Máy Ảo Cloud
+      </h2>
+      <p id="main-action-desc" class="text-slate-400 text-xs sm:text-sm mt-1.5 max-w-md">
+        Nhấn nút bên dưới để lấy ngay 1 tài khoản VMOS Cloud. Hệ thống sẽ tự động xóa tài khoản khỏi kho chung ngay khi bạn nhận thành công.
+      </p>
+
+      <!-- Nút bấm Nhận Tài Khoản -->
+      <div class="w-full max-w-md mt-6">
+        <button id="btn-claim-account" type="button" class="w-full py-4 px-6 rounded-2xl btn-claim-gradient text-white font-bold text-base sm:text-lg tracking-wide shadow-xl flex items-center justify-center gap-3 disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none disabled:shadow-none">
+          <svg id="claim-btn-icon" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+          </svg>
+          <span id="claim-btn-text">NHẬN TÀI KHOẢN NGAY</span>
+        </button>
+      </div>
+
+      <!-- Khung đếm ngược hồi chiêu (Ẩn khi sẵn sàng, hiện khi đang cooldown) -->
+      <div id="cooldown-box" class="hidden w-full max-w-md mt-5 glass-subcard rounded-2xl p-4 border border-purple-500/25">
+        <div class="flex items-center justify-between text-xs sm:text-sm mb-2">
+          <span class="text-slate-300 font-medium flex items-center gap-1.5">
+            <svg class="w-4 h-4 text-purple-400 animate-spin" style="animation-duration: 6s;" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            Thời gian chờ lượt tiếp theo:
+          </span>
+          <span id="cooldown-timer-badge" class="font-mono font-bold text-base sm:text-lg text-cyan-300">59:59</span>
+        </div>
+        <!-- Thanh tiến trình hồi chiêu -->
+        <div class="w-full h-2.5 bg-slate-900/90 rounded-full overflow-hidden p-0.5 border border-white/5">
+          <div id="cooldown-progress-bar" class="h-full rounded-full bg-gradient-to-r from-purple-500 via-cyan-400 to-emerald-400 transition-all duration-1000" style="width: 100%;"></div>
+        </div>
+        <p class="text-[11px] text-slate-400 mt-2">
+          Mỗi thiết bị chỉ được nhận 1 tài khoản mỗi 60 phút để đảm bảo công bằng cho mọi người.
+        </p>
+      </div>
+    </main>
+
+    <!-- Khu vực Hiển Thị Tài Khoản Vừa Nhận (Nổi bật) -->
+    <section id="claimed-result-section" class="hidden glass-card rounded-3xl p-5 sm:p-7 border border-emerald-500/40 shadow-[0_0_40px_rgba(16,185,129,0.15)] transition-all">
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-white/10">
+        <div class="flex items-center gap-2.5">
+          <span class="w-8 h-8 rounded-xl bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center text-emerald-300">
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M5 13l4 4L19 7" />
+            </svg>
+          </span>
+          <div>
+            <h3 class="text-base sm:text-lg font-bold text-emerald-300">Tài Khoản VMOS Cloud Của Bạn</h3>
+            <p id="claimed-timestamp" class="text-xs text-slate-400">Đã cấp phát &amp; xóa khỏi kho hệ thống</p>
+          </div>
+        </div>
+
+        <!-- Nút sao chép toàn bộ -->
+        <button id="btn-copy-all" type="button" class="flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs sm:text-sm transition shadow-lg shadow-emerald-500/20">
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" />
+          </svg>
+          <span id="copy-all-text">Sao chép tất cả</span>
+        </button>
+      </div>
+
+      <!-- Chi tiết Email & Mật khẩu -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-5">
+        <!-- Ô Email / Tài khoản -->
+        <div class="glass-subcard rounded-2xl p-4 flex flex-col justify-between gap-2">
+          <span class="text-xs font-medium text-slate-400 uppercase tracking-wider">Tài khoản / Email</span>
+          <div class="flex items-center justify-between gap-2 bg-slate-950/70 border border-slate-800 rounded-xl px-3.5 py-2.5">
+            <code id="claimed-email" class="font-mono text-sm sm:text-base text-cyan-300 font-semibold truncate select-all">---</code>
+            <button id="btn-copy-email" type="button" class="shrink-0 px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-cyan-500/20 text-slate-300 hover:text-cyan-300 text-xs font-semibold transition flex items-center gap-1">
+              <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+              </svg>
+              <span>Copy</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Ô Mật khẩu -->
+        <div class="glass-subcard rounded-2xl p-4 flex flex-col justify-between gap-2">
+          <span class="text-xs font-medium text-slate-400 uppercase tracking-wider">Mật khẩu đăng nhập</span>
+          <div class="flex items-center justify-between gap-2 bg-slate-950/70 border border-slate-800 rounded-xl px-3.5 py-2.5">
+            <code id="claimed-password" class="font-mono text-sm sm:text-base text-emerald-300 font-semibold truncate select-all">••••••••</code>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <!-- Nút con mắt ẩn/hiện mật khẩu -->
+              <button id="btn-toggle-password" type="button" title="Ẩn / Hiện mật khẩu" class="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white transition">
+                <svg id="eye-icon-open" class="w-4 h-4 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                </svg>
+                <svg id="eye-icon-closed" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21" />
+                </svg>
+              </button>
+              <!-- Nút sao chép mật khẩu -->
+              <button id="btn-copy-password" type="button" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-emerald-500/20 text-slate-300 hover:text-emerald-300 text-xs font-semibold transition flex items-center gap-1">
+                <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                </svg>
+                <span>Copy</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Khu vực Lịch Sử Nhận Gần Đây Trên Thiết Bị -->
+    <section class="glass-card rounded-3xl p-5 sm:p-6">
+      <div class="flex items-center justify-between mb-4">
+        <div class="flex items-center gap-2">
+          <svg class="w-5 h-5 text-cyan-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          <h3 class="text-base sm:text-lg font-bold text-white">Lịch Sử Nhận Gần Đây</h3>
+        </div>
+        <button id="btn-clear-history" type="button" class="text-xs text-slate-400 hover:text-rose-400 transition">
+          Xóa lịch sử máy này
+        </button>
+      </div>
+
+      <div id="history-list" class="flex flex-col gap-2.5">
+        <!-- Nội dung lịch sử được render bằng JavaScript -->
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="text-center text-xs text-slate-500 pb-4">
+      VMOS Cloud Auto-Distributor &bull; Dữ liệu đồng bộ tự động &amp; bảo vệ chống nhận trùng
+    </footer>
+  </div>
+
+  <!-- =====================================================================
+       MODAL 1: CÀI ĐẶT CLOUD SYNC (FIREBASE / JSONBIN) & CHẾ ĐỘ HOẠT ĐỘNG
+  ====================================================================== -->
+  <div id="modal-cloud-sync" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md">
+    <div class="glass-card rounded-3xl w-full max-w-xl p-5 sm:p-7 border border-cyan-500/30 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between pb-4 border-b border-white/10">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-cyan-500/20 text-cyan-300 flex items-center justify-center">
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z" />
+            </svg>
+          </div>
+          <div>
+            <h3 class="text-lg font-bold text-white">Cấu Hình Đồng Bộ Toàn Cầu</h3>
+            <p class="text-xs text-slate-400">Xóa vĩnh viễn tài khoản trên mọi trình duyệt của tất cả người dùng</p>
+          </div>
+        </div>
+        <button type="button" data-close-modal="modal-cloud-sync" class="p-2 rounded-xl hover:bg-white/10 text-slate-400 hover:text-white transition">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="mt-4 flex flex-col gap-4">
+        <!-- Lựa chọn nhà cung cấp -->
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">Chọn chế độ lưu trữ kho tài khoản</label>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <button type="button" data-provider-opt="demo" class="provider-opt-btn p-3 rounded-xl border text-left transition">
+              <div class="font-bold text-sm text-amber-300">1. Chế độ Demo</div>
+              <div class="text-[11px] text-slate-400 mt-0.5">Chạy ngay trên trình duyệt, đồng bộ các tab</div>
+            </button>
+            <button type="button" data-provider-opt="firebase" class="provider-opt-btn p-3 rounded-xl border text-left transition">
+              <div class="font-bold text-sm text-emerald-300">2. Firebase DB</div>
+              <div class="text-[11px] text-slate-400 mt-0.5">Đồng bộ toàn cầu thời gian thực (Khuyên dùng)</div>
+            </button>
+            <button type="button" data-provider-opt="jsonbin" class="provider-opt-btn p-3 rounded-xl border text-left transition">
+              <div class="font-bold text-sm text-purple-300">3. JSONBin.io</div>
+              <div class="text-[11px] text-slate-400 mt-0.5">REST API JSON đám mây miễn phí</div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Cấu hình Firebase -->
+        <div id="config-panel-firebase" class="hidden flex-col gap-3 glass-subcard p-4 rounded-2xl">
+          <div>
+            <label class="block text-xs font-medium text-slate-300 mb-1">Firebase Realtime Database URL</label>
+            <input id="input-firebase-url" type="url" placeholder="https://ten-du-an-cua-ban-default-rtdb.firebaseio.com" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm font-mono text-cyan-300 focus:outline-none focus:border-emerald-400" />
+          </div>
+          <div class="text-xs text-slate-400 bg-slate-900/80 p-3 rounded-xl border border-white/5 leading-relaxed">
+            <strong class="text-emerald-300">Hướng dẫn 3 bước (Miễn phí 100%):</strong><br/>
+            1. Truy cập <span class="text-cyan-300">console.firebase.google.com</span> &rarr; Tạo Project &rarr; Mở mục <b>Realtime Database</b>.<br/>
+            2. Chọn chế độ <b>Start in test mode</b> (cho phép đọc/ghi) &rarr; Copy đường dẫn URL dán vào ô trên.<br/>
+            3. Nhấn <b>Lưu cấu hình</b>, sau đó vào mục <b>Quản lý / Nạp Acc</b> để đẩy danh sách tài khoản lên Cloud!
+          </div>
+        </div>
+
+        <!-- Cấu hình JSONBin -->
+        <div id="config-panel-jsonbin" class="hidden flex-col gap-3 glass-subcard p-4 rounded-2xl">
+          <div>
+            <label class="block text-xs font-medium text-slate-300 mb-1">JSONBin Bin ID</label>
+            <input id="input-jsonbin-id" type="text" placeholder="Ví dụ: 67582a1bad19ca34f8d9xxxx" class="w-full px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-700 text-sm font-mono text-purple-300 focus:outline-none focus:border-purple-400" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-slate-300 mb-1">JSONBin X-Master-Key</label>
+            <input id="input-jsonbin-key" type="password" placeholder="$2a$10$..." class="w-full px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-700 text-sm font-mono text-purple-300 focus:outline-none focus:border-purple-400" />
+          </div>
+          <div class="text-xs text-slate-400 bg-slate-900/80 p-3 rounded-xl border border-white/5 leading-relaxed">
+            <strong class="text-purple-300">Hướng dẫn 3 bước với JSONBin.io:</strong><br/>
+            1. Đăng ký miễn phí tại <span class="text-cyan-300">jsonbin.io</span> &rarr; Tạo 1 Bin mới với nội dung: <code class="text-emerald-300">{"accounts":[]}</code>.<br/>
+            2. Copy <b>Bin ID</b> và vào mục API Keys copy <b>X-Master-Key</b> dán vào 2 ô trên.<br/>
+            3. Nhấn <b>Lưu cấu hình</b> để kích hoạt đồng bộ kho chung toàn cầu.
+          </div>
+        </div>
+
+        <!-- Nút lưu cấu hình -->
+        <div class="flex items-center justify-end gap-2.5 pt-2">
+          <button type="button" data-close-modal="modal-cloud-sync" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-sm font-medium transition">
+            Đóng
+          </button>
+          <button id="btn-save-cloud-config" type="button" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-emerald-500 hover:from-cyan-400 hover:to-emerald-400 text-slate-950 font-bold text-sm transition shadow-lg">
+            Lưu &amp; Kết Nối Ngay
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL 2: BẢNG QUẢN LÝ / NẠP THÊM TÀI KHOẢN VMOS CLOUD (ADMIN PANEL)
+  ====================================================================== -->
+  <div id="modal-admin" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md">
+    <div class="glass-card rounded-3xl w-full max-w-2xl p-5 sm:p-7 border border-purple-500/30 max-h-[92vh] overflow-y-auto">
+      <div class="flex items-center justify-between pb-4 border-b border-white/10">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-purple-500/20 text-purple-300 flex items-center justify-center">
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+            </svg>
+          </div>
+          <div>
+            <h3 class="text-lg font-bold text-white">Quản Lý &amp; Nạp Tài Khoản VMOS</h3>
+            <p class="text-xs text-slate-400">Thêm mới, kiểm tra hoặc xóa tài khoản trong kho hiện tại</p>
+          </div>
+        </div>
+        <button type="button" data-close-modal="modal-admin" class="p-2 rounded-xl hover:bg-white/10 text-slate-400 hover:text-white transition">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Màn hình nhập mã PIN Admin -->
+      <div id="admin-pin-screen" class="py-8 flex flex-col items-center text-center">
+        <p class="text-sm text-slate-300 mb-3">Nhập mã PIN quản trị để mở bảng nạp tài khoản</p>
+        <div class="flex items-center gap-2 max-w-xs w-full">
+          <input id="input-admin-pin" type="password" maxlength="12" placeholder="Nhập mã PIN..." class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-center font-mono text-lg tracking-widest text-white focus:outline-none focus:border-purple-400" />
+          <button id="btn-verify-pin" type="button" class="px-5 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-bold text-sm transition shrink-0">
+            Mở khóa
+          </button>
+        </div>
+      </div>
+
+      <!-- Nội dung Quản trị sau khi mở khóa -->
+      <div id="admin-dashboard-screen" class="hidden mt-4 flex-col gap-5">
+        <!-- Khu vực nạp thêm tài khoản -->
+        <div class="glass-subcard rounded-2xl p-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <label for="textarea-bulk-accounts" class="text-xs font-semibold uppercase tracking-wider text-emerald-300">
+              Dán danh sách tài khoản của bạn (Mỗi dòng 1 acc)
+            </label>
+            <span class="text-[11px] text-slate-400">Hỗ trợ: <code class="text-cyan-300">email|pass</code>, <code class="text-cyan-300">email:pass</code>, <code class="text-cyan-300">email - pass</code></span>
+          </div>
+          <textarea id="textarea-bulk-accounts" rows="4" placeholder="Dán danh sách tài khoản VMOS Cloud do bạn cung cấp vào đây...&#10;Ví dụ:&#10;taikhoan1@gmail.com|MatKhau123&#10;taikhoan2@gmail.com:MatKhau456&#10;taikhoan3@gmail.com - MatKhau789" class="w-full p-3 rounded-xl bg-slate-950 border border-slate-700 text-xs sm:text-sm font-mono text-slate-200 focus:outline-none focus:border-emerald-400"></textarea>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 mt-3">
+            <button id="btn-reset-my-cooldown" type="button" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-300 text-xs font-medium transition">
+              Reset hồi chiêu máy này
+            </button>
+            <button id="btn-add-bulk-accounts" type="button" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-cyan-500 hover:from-emerald-400 hover:to-cyan-400 text-slate-950 font-bold text-xs sm:text-sm transition shadow-lg">
+              Nạp Vào Kho Ngay
+            </button>
+          </div>
+        </div>
+
+        <!-- Khu vực Đổi mã PIN Admin -->
+        <div class="glass-subcard rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <div class="text-xs font-bold uppercase tracking-wider text-purple-300">Bảo mật Quản trị viên</div>
+            <div class="text-[11px] text-slate-400 mt-0.5">Đổi mã PIN truy cập bảng nạp tài khoản</div>
+          </div>
+          <div class="flex items-center gap-2 w-full sm:w-auto">
+            <input id="input-new-admin-pin" type="password" maxlength="12" placeholder="Nhập PIN mới..." class="w-full sm:w-36 px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-xs font-mono text-white focus:outline-none focus:border-purple-400" />
+            <button id="btn-change-admin-pin" type="button" class="shrink-0 px-3.5 py-2 rounded-xl bg-purple-600/80 hover:bg-purple-500 text-white text-xs font-bold transition">
+              Đổi PIN
+            </button>
+          </div>
+        </div>
+
+        <!-- Danh sách tài khoản đang có trong kho -->
+        <div>
+          <div class="flex items-center justify-between mb-2.5">
+            <h4 class="text-sm font-bold text-white">
+              Danh sách đang có trong kho (<span id="admin-stock-total" class="text-emerald-300 font-mono">0</span>)
+            </h4>
+            <button id="btn-clear-all-stock" type="button" class="text-xs text-rose-400 hover:text-rose-300 font-medium transition">
+              Xóa toàn bộ kho
+            </button>
+          </div>
+          <div id="admin-account-list" class="max-h-56 overflow-y-auto flex flex-col gap-2 pr-1">
+            <!-- Render danh sách kho hiện tại -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       JAVASCRIPT: TOÀN BỘ LOGIC HỆ THỐNG, ĐỒNG BỘ CLOUD, COOLDOWN & UI
+  ====================================================================== -->
+  <script>
+    (() => {
+      'use strict';
+
+      /* =================================================================
+         1. CẤU HÌNH HỆ THỐNG & HẰNG SỐ
+      ================================================================= */
+      const CONFIG = {
+        COOLDOWN_SECONDS: 3600, // Giới hạn 1 tiếng = 3600 giây
+        DEFAULT_ADMIN_PIN: '090215', // Mã PIN quản trị mặc định
+        POLLING_INTERVAL_MS: 8000, // Tự động đồng bộ kho mỗi 8 giây khi dùng Cloud
+        STORAGE_KEYS: {
+          LOCAL_STOCK: 'vmos_local_stock_v2',
+          LAST_CLAIM_TIME: 'vmos_last_claim_time_v1',
+          LAST_CLAIMED_ACC: 'vmos_last_claimed_acc_v1',
+          CLAIM_HISTORY: 'vmos_claim_history_v1',
+          CLOUD_SETTINGS: 'vmos_cloud_settings_v1',
+          CUSTOM_ADMIN_PIN: 'vmos_admin_pin_v2',
+          INITIAL_SEEDED: 'vmos_initial_seeded_v1'
+        },
+        // Danh sách tài khoản khởi tạo do chủ hệ thống cung cấp
+        INITIAL_ACCOUNTS: [
+          { id: 'vmos_seed_1', email: 'vmos95bd13a4ne@euploading.com', password: 'Vmos@vyfYU74vA1' }
+        ]
+      };
+
+      /* =================================================================
+         2. TRẠNG THÁI ỨNG DỤNG (STATE)
+      ================================================================= */
+      const state = {
+        accounts: [],               // Danh sách tài khoản hiện có trong kho
+        isClaiming: false,          // Cờ chống bấm đúp khi đang xử lý nhận
+        isPasswordVisible: false,   // Trạng thái ẩn/hiện mật khẩu card vừa nhận
+        adminUnlocked: false,       // Trạng thái đã nhập đúng PIN quản trị chưa
+        selectedProviderOpt: 'demo',// Lựa chọn tạm thời trong modal Cloud
+        cloudSettings: {
+          provider: 'demo',         // 'demo' (Cục bộ) | 'firebase' | 'jsonbin'
+          firebaseUrl: '',
+          jsonbinId: '',
+          jsonbinKey: ''
+        },
+        cooldownTimerId: null,
+        pollingTimerId: null
+      };
+
+      // Lấy mã PIN Admin hiện tại (ưu tiên PIN đã đổi, nếu chưa đổi thì dùng mặc định 1234)
+      function getAdminPin() {
+        return localStorage.getItem(CONFIG.STORAGE_KEYS.CUSTOM_ADMIN_PIN) || CONFIG.DEFAULT_ADMIN_PIN;
+      }
+
+      /* =================================================================
+         3. TIỆN ÍCH CHUNG (HELPERS & TOAST & COPY)
+      ================================================================= */
+      const $ = (selector) => document.querySelector(selector);
+
+      // Tạo ID ngẫu nhiên duy nhất cho từng tài khoản
+      function generateId() {
+        return 'vmos_' + Date.now().toString(36) + '_' + Math.random().toString(36).substring(2, 8);
+      }
+
+      // Định dạng giây thành chuỗi HH:MM:SS
+      function formatDuration(totalSeconds) {
+        const sec = Math.max(0, Math.floor(totalSeconds));
+        const hours = Math.floor(sec / 3600);
+        const minutes = Math.floor((sec % 3600) / 60);
+        const seconds = sec % 60;
+        const pad = (n) => String(n).padStart(2, '0');
+        return hours > 0
+          ? `${pad(hours)}:${pad(minutes)}:${pad(seconds)}`
+          : `${pad(minutes)}:${pad(seconds)}`;
+      }
+
+      // Hiển thị thông báo Toast góc phải màn hình
+      function showToast(message, type = 'info') {
+        const container = $('#toast-container');
+        const toast = document.createElement('div');
+
+        const styles = {
+          success: 'bg-emerald-950/90 border-emerald-500/50 text-emerald-200 shadow-emerald-950/50',
+          error: 'bg-rose-950/90 border-rose-500/50 text-rose-200 shadow-rose-950/50',
+          warning: 'bg-amber-950/90 border-amber-500/50 text-amber-200 shadow-amber-950/50',
+          info: 'bg-slate-900/90 border-cyan-500/50 text-cyan-200 shadow-slate-950/50'
+        };
+
+        const icons = {
+          success: `<svg class="w-5 h-5 text-emerald-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>`,
+          error: `<svg class="w-5 h-5 text-rose-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>`,
+          warning: `<svg class="w-5 h-5 text-amber-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>`,
+          info: `<svg class="w-5 h-5 text-cyan-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>`
+        };
+
+        toast.className = `pointer-events-auto flex items-center gap-3 px-4 py-3 rounded-2xl border backdrop-blur-xl shadow-xl text-xs sm:text-sm font-medium transform transition-all duration-300 translate-x-8 opacity-0 ${styles[type] || styles.info}`;
+        toast.innerHTML = `${icons[type] || icons.info}<span class="leading-snug">${message}</span>`;
+        container.appendChild(toast);
+
+        requestAnimationFrame(() => {
+          toast.classList.remove('translate-x-8', 'opacity-0');
+        });
+
+        setTimeout(() => {
+          toast.classList.add('translate-x-8', 'opacity-0');
+          setTimeout(() => toast.remove(), 300);
+        }, 3500);
+      }
+
+      // Sao chép văn bản an toàn (hỗ trợ cả iframe và trình duyệt di động)
+      function copyToClipboard(text, successLabel = 'Đã sao chép!') {
+        if (!text || text === '---') return;
+        try {
+          const textarea = document.createElement('textarea');
+          textarea.value = text;
+          textarea.style.position = 'fixed';
+          textarea.style.opacity = '0';
+          document.body.appendChild(textarea);
+          textarea.focus();
+          textarea.select();
+          const ok = document.execCommand('copy');
+          document.body.removeChild(textarea);
+
+          if (ok) {
+            showToast(successLabel, 'success');
+          } else if (navigator.clipboard) {
+            navigator.clipboard.writeText(text).then(() => showToast(successLabel, 'success'));
+          }
+        } catch (err) {
+          showToast('Không thể sao chép tự động, vui lòng bôi đen thủ công.', 'error');
+        }
+      }
+
+      /* =================================================================
+         4. TẦNG DỮ LIỆU & ĐỒNG BỘ ĐÁM MÂY (CLOUD STORAGE ADAPTER)
+         - Kho mặc định RỖNG (0 tài khoản), chỉ có tài khoản do Admin tự nạp.
+         - Đảm bảo khi 1 người nhận xong -> Xóa vĩnh viễn khỏi hệ thống!
+      ================================================================= */
+      const StorageService = {
+        // Chuẩn hóa URL Firebase (hỗ trợ cả link gốc project hoặc link đã gắn /vmos_accounts.json)
+        getFirebaseEndpoint() {
+          let url = (state.cloudSettings.firebaseUrl || '').trim();
+          if (!url) return '';
+          if (url.endsWith('/vmos_accounts.json')) return url;
+          if (url.endsWith('.json')) return url;
+          if (url.endsWith('/')) url = url.slice(0, -1);
+          return `${url}/vmos_accounts.json`;
+        },
+
+        getFirebaseItemEndpoint(itemId) {
+          const fullEndpoint = this.getFirebaseEndpoint();
+          const base = fullEndpoint.replace(/\.json$/, '');
+          return `${base}/${encodeURIComponent(itemId)}.json`;
+        },
+
+        // Lấy danh sách tài khoản hiện có từ kho lưu trữ
+        async fetchAccounts() {
+          const provider = state.cloudSettings.provider;
+
+          // 1. Chế độ Cục bộ (tự động nạp danh sách bạn đã cấp ở lần mở đầu tiên)
+          if (provider === 'demo') {
+            const raw = localStorage.getItem(CONFIG.STORAGE_KEYS.LOCAL_STOCK);
+            const isSeeded = localStorage.getItem(CONFIG.STORAGE_KEYS.INITIAL_SEEDED);
+            if (!isSeeded && raw === null) {
+              localStorage.setItem(CONFIG.STORAGE_KEYS.LOCAL_STOCK, JSON.stringify(CONFIG.INITIAL_ACCOUNTS));
+              localStorage.setItem(CONFIG.STORAGE_KEYS.INITIAL_SEEDED, 'true');
+              state.accounts = [...CONFIG.INITIAL_ACCOUNTS];
+              return state.accounts;
+            }
+            const list = raw ? JSON.parse(raw) : [];
+            state.accounts = Array.isArray(list) ? list : [];
+            return state.accounts;
+          }
+
+          // 2. Chế độ Firebase Realtime Database
+          if (provider === 'firebase') {
+            const endpoint = this.getFirebaseEndpoint();
+            if (!endpoint) throw new Error('Chưa nhập URL Firebase Realtime Database.');
+            const res = await fetch(endpoint);
+            if (!res.ok) throw new Error(`Lỗi kết nối Firebase (${res.status})`);
+            const data = await res.json();
+            if (!data) {
+              state.accounts = [];
+              return [];
+            }
+            const list = Object.entries(data)
+              .filter(([, val]) => val && val.email && val.password)
+              .map(([key, val]) => ({
+                id: key,
+                email: val.email,
+                password: val.password
+              }));
+            state.accounts = list;
+            return list;
+          }
+
+          // 3. Chế độ JSONBin.io
+          if (provider === 'jsonbin') {
+            const { jsonbinId, jsonbinKey } = state.cloudSettings;
+            if (!jsonbinId || !jsonbinKey) throw new Error('Thiếu Bin ID hoặc Master Key của JSONBin.');
+            const res = await fetch(`https://api.jsonbin.io/v3/b/${jsonbinId}/latest`, {
+              headers: { 'X-Master-Key': jsonbinKey }
+            });
+            if (!res.ok) throw new Error(`Lỗi kết nối JSONBin (${res.status})`);
+            const json = await res.json();
+            const list = (json.record && Array.isArray(json.record.accounts)) ? json.record.accounts : [];
+            state.accounts = list;
+            return list;
+          }
+
+          return [];
+        },
+
+        // Cơ chế nhận 1 tài khoản nguyên tử (Atomic Claim & Delete) chống nhận trùng
+        async claimOneAccountAtomically() {
+          const provider = state.cloudSettings.provider;
+
+          // --- TRƯỜNG HỢP A: CHẾ ĐỘ CỤC BỘ ---
+          if (provider === 'demo') {
+            const list = await this.fetchAccounts();
+            if (list.length === 0) return null;
+            // Lấy tài khoản đầu tiên trong danh sách Admin đã nạp
+            const claimed = list[0];
+            // Xóa vĩnh viễn khỏi mảng và lưu lại
+            const updated = list.slice(1);
+            localStorage.setItem(CONFIG.STORAGE_KEYS.LOCAL_STOCK, JSON.stringify(updated));
+            state.accounts = updated;
+            return claimed;
+          }
+
+          // --- TRƯỜNG HỢP B: FIREBASE REALTIME DATABASE (ATOMIC DELETE VỚI ETAG) ---
+          if (provider === 'firebase') {
+            const list = await this.fetchAccounts();
+            if (list.length === 0) return null;
+
+            for (let attempt = 0; attempt < 5; attempt++) {
+              const currentList = attempt === 0 ? list : await this.fetchAccounts();
+              if (currentList.length === 0) return null;
+
+              const target = currentList[0];
+              const itemUrl = this.getFirebaseItemEndpoint(target.id);
+
+              const headRes = await fetch(itemUrl, {
+                headers: { 'X-Firebase-ETag': 'true' }
+              });
+              const etag = headRes.headers.get('ETag');
+              const currentVal = await headRes.json();
+
+              if (!currentVal) continue;
+
+              const delHeaders = {};
+              if (etag) delHeaders['if-match'] = etag;
+
+              const delRes = await fetch(itemUrl, {
+                method: 'DELETE',
+                headers: delHeaders
+              });
+
+              if (delRes.ok) {
+                state.accounts = currentList.filter((a) => a.id !== target.id);
+                return target;
+              }
+            }
+            throw new Error('Hệ thống đang có nhiều lượt nhận cùng lúc, vui lòng bấm lại!');
+          }
+
+          // --- TRƯỜNG HỢP C: JSONBIN.IO ---
+          if (provider === 'jsonbin') {
+            const { jsonbinId, jsonbinKey } = state.cloudSettings;
+            const list = await this.fetchAccounts();
+            if (list.length === 0) return null;
+
+            const claimed = list[0];
+            const updated = list.slice(1);
+
+            const putRes = await fetch(`https://api.jsonbin.io/v3/b/${jsonbinId}`, {
+              method: 'PUT',
+              headers: {
+                'Content-Type': 'application/json',
+                'X-Master-Key': jsonbinKey
+              },
+              body: JSON.stringify({ accounts: updated })
+            });
+            if (!putRes.ok) throw new Error('Không thể cập nhật kho trên JSONBin.');
+            state.accounts = updated;
+            return claimed;
+          }
+
+          return null;
+        },
+
+        // Thêm hàng loạt tài khoản mới vào kho (Admin)
+        async addAccounts(newAccounts) {
+          const provider = state.cloudSettings.provider;
+
+          if (provider === 'demo') {
+            const current = await this.fetchAccounts();
+            const merged = [...current, ...newAccounts];
+            localStorage.setItem(CONFIG.STORAGE_KEYS.LOCAL_STOCK, JSON.stringify(merged));
+            state.accounts = merged;
+            return merged;
+          }
+
+          if (provider === 'firebase') {
+            const endpoint = this.getFirebaseEndpoint();
+            const patchPayload = {};
+            newAccounts.forEach((acc) => {
+              patchPayload[acc.id] = { email: acc.email, password: acc.password };
+            });
+            const res = await fetch(endpoint, {
+              method: 'PATCH',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(patchPayload)
+            });
+            if (!res.ok) throw new Error('Lỗi đẩy tài khoản lên Firebase.');
+            return await this.fetchAccounts();
+          }
+
+          if (provider === 'jsonbin') {
+            const { jsonbinId, jsonbinKey } = state.cloudSettings;
+            const current = await this.fetchAccounts();
+            const merged = [...current, ...newAccounts];
+            const res = await fetch(`https://api.jsonbin.io/v3/b/${jsonbinId}`, {
+              method: 'PUT',
+              headers: {
+                'Content-Type': 'application/json',
+                'X-Master-Key': jsonbinKey
+              },
+              body: JSON.stringify({ accounts: merged })
+            });
+            if (!res.ok) throw new Error('Lỗi cập nhật JSONBin.');
+            state.accounts = merged;
+            return merged;
+          }
+        },
+
+        // Xóa 1 tài khoản cụ thể trong bảng Admin
+        async deleteAccountById(id) {
+          const provider = state.cloudSettings.provider;
+
+          if (provider === 'demo') {
+            const current = await this.fetchAccounts();
+            const updated = current.filter((a) => a.id !== id);
+            localStorage.setItem(CONFIG.STORAGE_KEYS.LOCAL_STOCK, JSON.stringify(updated));
+            state.accounts = updated;
+            return updated;
+          }
+
+          if (provider === 'firebase') {
+            const itemUrl = this.getFirebaseItemEndpoint(id);
+            const res = await fetch(itemUrl, { method: 'DELETE' });
+            if (!res.ok) throw new Error('Không thể xóa tài khoản trên Firebase.');
+            return await this.fetchAccounts();
+          }
+
+          if (provider === 'jsonbin') {
+            const { jsonbinId, jsonbinKey } = state.cloudSettings;
+            const current = await this.fetchAccounts();
+            const updated = current.filter((a) => a.id !== id);
+            const res = await fetch(`https://api.jsonbin.io/v3/b/${jsonbinId}`, {
+              method: 'PUT',
+              headers: {
+                'Content-Type': 'application/json',
+                'X-Master-Key': jsonbinKey
+              },
+              body: JSON.stringify({ accounts: updated })
+            });
+            if (!res.ok) throw new Error('Không thể cập nhật JSONBin.');
+            state.accounts = updated;
+            return updated;
+          }
+        },
+
+        // Xóa sạch toàn bộ kho (Admin)
+        async clearAllAccounts() {
+          const provider = state.cloudSettings.provider;
+
+          if (provider === 'demo') {
+            localStorage.setItem(CONFIG.STORAGE_KEYS.LOCAL_STOCK, JSON.stringify([]));
+            state.accounts = [];
+            return [];
+          }
+
+          if (provider === 'firebase') {
+            const endpoint = this.getFirebaseEndpoint();
+            await fetch(endpoint, { method: 'DELETE' });
+            state.accounts = [];
+            return [];
+          }
+
+          if (provider === 'jsonbin') {
+            const { jsonbinId, jsonbinKey } = state.cloudSettings;
+            await fetch(`https://api.jsonbin.io/v3/b/${jsonbinId}`, {
+              method: 'PUT',
+              headers: {
+                'Content-Type': 'application/json',
+                'X-Master-Key': jsonbinKey
+              },
+              body: JSON.stringify({ accounts: [] })
+            });
+            state.accounts = [];
+            return [];
+          }
+        }
+      };
+
+      /* =================================================================
+         5. QUẢN LÝ COOLDOWN (GIỚI HẠN 1 TIẾNG = 3600 GIÂY)
+      ================================================================= */
+      function getRemainingCooldownSeconds() {
+        const lastTimeRaw = localStorage.getItem(CONFIG.STORAGE_KEYS.LAST_CLAIM_TIME);
+        if (!lastTimeRaw) return 0;
+        const lastTime = Number(lastTimeRaw);
+        if (Number.isNaN(lastTime)) return 0;
+
+        const elapsedSeconds = Math.floor((Date.now() - lastTime) / 1000);
+        const remaining = CONFIG.COOLDOWN_SECONDS - elapsedSeconds;
+        return remaining > 0 ? remaining : 0;
+      }
+
+      function startCooldownLoop() {
+        if (state.cooldownTimerId) clearInterval(state.cooldownTimerId);
+        updateUIState();
+        state.cooldownTimerId = setInterval(() => {
+          updateUIState();
+        }, 1000);
+      }
+
+      /* =================================================================
+         6. CẬP NHẬT GIAO DIỆN (UI RENDERING)
+      ================================================================= */
+      function updateSyncBadgeUI() {
+        const dot = $('#sync-dot');
+        const label = $('#sync-mode-label');
+        const p = state.cloudSettings.provider;
+
+        if (p === 'firebase') {
+          dot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse';
+          label.textContent = 'Cloud Sync: Firebase Live';
+        } else if (p === 'jsonbin') {
+          dot.className = 'w-2.5 h-2.5 rounded-full bg-purple-400 animate-pulse';
+          label.textContent = 'Cloud Sync: JSONBin API';
+        } else {
+          dot.className = 'w-2.5 h-2.5 rounded-full bg-cyan-400 animate-pulse';
+          label.textContent = 'Chế độ Cục bộ (LocalStorage)';
+        }
+      }
+
+      function updateUIState() {
+        const count = state.accounts.length;
+        const remainingSec = getRemainingCooldownSeconds();
+
+        // 1. Cập nhật số lượng trong kho
+        $('#stat-stock-count').textContent = count;
+
+        // 2. Cập nhật trạng thái kho
+        const statusBadge = $('#stat-stock-status');
+        if (count === 0) {
+          statusBadge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-sm font-bold bg-rose-500/15 text-rose-300 border border-rose-500/30';
+          statusBadge.innerHTML = `<span class="w-2 h-2 rounded-full bg-rose-400"></span> Hết hàng`;
+        } else if (count <= 2) {
+          statusBadge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-sm font-bold bg-amber-500/15 text-amber-300 border border-amber-500/30';
+          statusBadge.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span> Sắp hết`;
+        } else {
+          statusBadge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-sm font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30';
+          statusBadge.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400"></span> Sẵn sàng`;
+        }
+
+        // 3. Cập nhật trạng thái Cooldown & Nút nhận chính
+        const btnClaim = $('#btn-claim-account');
+        const btnText = $('#claim-btn-text');
+        const cooldownText = $('#stat-cooldown-text');
+        const cooldownBox = $('#cooldown-box');
+        const timerBadge = $('#cooldown-timer-badge');
+        const progressBar = $('#cooldown-progress-bar');
+
+        if (state.isClaiming) {
+          btnClaim.disabled = true;
+          btnText.textContent = 'ĐANG CẤP PHÁT & XÓA KHỎI KHO...';
+          return;
+        }
+
+        if (remainingSec > 0) {
+          // Đang trong thời gian chờ 1 tiếng
+          const formatted = formatDuration(remainingSec);
+          cooldownText.textContent = formatted;
+          cooldownText.className = 'text-xl sm:text-2xl font-bold font-mono text-amber-300';
+
+          btnClaim.disabled = true;
+          btnText.textContent = `VUI LÒNG CHỜ (${formatted})`;
+
+          cooldownBox.classList.remove('hidden');
+          timerBadge.textContent = formatted;
+          const pct = Math.max(0, Math.min(100, (remainingSec / CONFIG.COOLDOWN_SECONDS) * 100));
+          progressBar.style.width = `${pct}%`;
+        } else {
+          // Đã hết thời gian chờ
+          cooldownText.textContent = 'Sẵn sàng nhận';
+          cooldownText.className = 'text-xl sm:text-2xl font-bold font-mono text-emerald-300';
+          cooldownBox.classList.add('hidden');
+
+          if (count === 0) {
+            btnClaim.disabled = true;
+            btnText.textContent = 'HẾT TÀI KHOẢN TRONG KHO - CHỜ ADMIN NẠP THÊM';
+          } else {
+            btnClaim.disabled = false;
+            btnText.textContent = 'NHẬN TÀI KHOẢN NGAY';
+          }
+        }
+      }
+
+      // Render thẻ hiển thị tài khoản vừa nhận gần nhất
+      function renderLastClaimedCard() {
+        const raw = localStorage.getItem(CONFIG.STORAGE_KEYS.LAST_CLAIMED_ACC);
+        const section = $('#claimed-result-section');
+
+        if (!raw) {
+          section.classList.add('hidden');
+          return;
+        }
+
+        try {
+          const acc = JSON.parse(raw);
+          if (!acc || !acc.email) {
+            section.classList.add('hidden');
+            return;
+          }
+
+          section.classList.remove('hidden');
+          $('#claimed-email').textContent = acc.email;
+          $('#claimed-password').textContent = state.isPasswordVisible
+            ? acc.password
+            : '•'.repeat(Math.max(8, acc.password.length));
+
+          if (acc.claimedAt) {
+            const dateStr = new Date(acc.claimedAt).toLocaleString('vi-VN');
+            $('#claimed-timestamp').textContent = `Nhận lúc ${dateStr} • Đã xóa vĩnh viễn khỏi kho`;
+          }
+
+          // Cập nhật icon con mắt
+          if (state.isPasswordVisible) {
+            $('#eye-icon-open').classList.remove('hidden');
+            $('#eye-icon-closed').classList.add('hidden');
+          } else {
+            $('#eye-icon-open').classList.add('hidden');
+            $('#eye-icon-closed').classList.remove('hidden');
+          }
+        } catch (e) {
+          section.classList.add('hidden');
+        }
+      }
+
+      // Render lịch sử nhận trên thiết bị
+      function renderHistoryList() {
+        const raw = localStorage.getItem(CONFIG.STORAGE_KEYS.CLAIM_HISTORY);
+        const history = raw ? JSON.parse(raw) : [];
+        const container = $('#history-list');
+
+        if (!Array.isArray(history) || history.length === 0) {
+          container.innerHTML = `
+            <div class="text-center py-6 text-xs sm:text-sm text-slate-500 glass-subcard rounded-2xl">
+              Chưa có lịch sử nhận tài khoản nào trên thiết bị này.
+            </div>
+          `;
+          return;
+        }
+
+        container.innerHTML = history.map((item, idx) => {
+          const timeStr = new Date(item.claimedAt).toLocaleString('vi-VN');
+          const maskedPass = item.password.slice(0, 3) + '••••••';
+          return `
+            <div class="glass-subcard rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-2 hover:border-cyan-500/30 transition">
+              <div class="min-w-0">
+                <div class="flex items-center gap-2">
+                  <span class="px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-300 font-mono text-[11px] font-bold">#${history.length - idx}</span>
+                  <span class="font-mono text-xs sm:text-sm text-cyan-300 font-semibold truncate">${escapeHtml(item.email)}</span>
+                </div>
+                <div class="text-[11px] text-slate-400 mt-1 flex items-center gap-2">
+                  <span>Mật khẩu: <code class="text-slate-300">${escapeHtml(maskedPass)}</code></span>
+                  <span>&bull;</span>
+                  <span>${timeStr}</span>
+                </div>
+              </div>
+              <button type="button" data-copy-history="${idx}" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-emerald-500/20 text-slate-300 hover:text-emerald-300 text-xs font-semibold transition">
+                Sao chép lại
+              </button>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // Render danh sách tài khoản trong bảng Admin
+      function renderAdminAccountList() {
+        const container = $('#admin-account-list');
+        $('#admin-stock-total').textContent = state.accounts.length;
+
+        if (state.accounts.length === 0) {
+          container.innerHTML = `
+            <div class="text-center py-5 text-xs text-slate-500 bg-slate-950/60 rounded-xl border border-white/5">
+              Kho hiện đang trống. Hãy dán danh sách tài khoản ở khung trên để nạp thêm!
+            </div>
+          `;
+          return;
+        }
+
+        container.innerHTML = state.accounts.map((acc, index) => `
+          <div class="flex items-center justify-between gap-2 bg-slate-950/80 border border-slate-800 rounded-xl px-3.5 py-2 text-xs font-mono">
+            <div class="truncate">
+              <span class="text-slate-500 mr-1.5">${index + 1}.</span>
+              <span class="text-cyan-300">${escapeHtml(acc.email)}</span>
+              <span class="text-slate-600 mx-1">|</span>
+              <span class="text-emerald-300">${escapeHtml(acc.password)}</span>
+            </div>
+            <button type="button" data-delete-acc="${escapeHtml(acc.id)}" class="shrink-0 px-2.5 py-1 rounded-lg bg-rose-500/15 hover:bg-rose-500/30 text-rose-300 font-sans font-semibold transition">
+              Xóa
+            </button>
+          </div>
+        `).join('');
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      /* =================================================================
+         7. XỬ LÝ SỰ KIỆN CHÍNH (NHẬN ACC, ADMIN, CLOUD CONFIG)
+      ================================================================= */
+      async function handleClaimAccount() {
+        if (state.isClaiming) return;
+
+        // Kiểm tra lại cooldown trước khi gọi API
+        const remaining = getRemainingCooldownSeconds();
+        if (remaining > 0) {
+          showToast(`Bạn cần chờ ${formatDuration(remaining)} nữa mới có thể nhận tiếp!`, 'warning');
+          updateUIState();
+          return;
+        }
+
+        state.isClaiming = true;
+        updateUIState();
+
+        try {
+          const claimed = await StorageService.claimOneAccountAtomically();
+
+          if (!claimed) {
+            showToast('Rất tiếc! Kho tài khoản VMOS Cloud vừa hết hàng.', 'error');
+            await refreshStock(false);
+            return;
+          }
+
+          // Ghi nhận mốc thời gian nhận (bắt đầu tính cooldown 3600s)
+          const now = Date.now();
+          const claimedRecord = {
+            ...claimed,
+            claimedAt: now
+          };
+
+          localStorage.setItem(CONFIG.STORAGE_KEYS.LAST_CLAIM_TIME, String(now));
+          localStorage.setItem(CONFIG.STORAGE_KEYS.LAST_CLAIMED_ACC, JSON.stringify(claimedRecord));
+
+          // Lưu vào lịch sử tối đa 15 acc gần nhất
+          const rawHistory = localStorage.getItem(CONFIG.STORAGE_KEYS.CLAIM_HISTORY);
+          const history = rawHistory ? JSON.parse(rawHistory) : [];
+          history.unshift(claimedRecord);
+          localStorage.setItem(CONFIG.STORAGE_KEYS.CLAIM_HISTORY, JSON.stringify(history.slice(0, 15)));
+
+          state.isPasswordVisible = true; // Tự động hiện mật khẩu ngay khi vừa nhận xong
+          renderLastClaimedCard();
+          renderHistoryList();
+          if (state.adminUnlocked) renderAdminAccountList();
+
+          showToast('Nhận tài khoản VMOS Cloud thành công! Acc đã được xóa khỏi kho chung.', 'success');
+        } catch (err) {
+          showToast(err.message || 'Có lỗi xảy ra khi nhận tài khoản.', 'error');
+        } finally {
+          state.isClaiming = false;
+          updateUIState();
+        }
+      }
+
+      async function refreshStock(notify = true) {
+        const icon = $('#refresh-icon');
+        icon.classList.add('animate-spin');
+        try {
+          await StorageService.fetchAccounts();
+          updateUIState();
+          if (state.adminUnlocked) renderAdminAccountList();
+          if (notify) showToast(`Đã đồng bộ kho tài khoản (${state.accounts.length} acc khả dụng).`, 'info');
+        } catch (err) {
+          if (notify) showToast(err.message || 'Không thể đồng bộ dữ liệu kho.', 'error');
+        } finally {
+          setTimeout(() => icon.classList.remove('animate-spin'), 400);
+        }
+      }
+
+      // Phân tích văn bản nhập hàng loạt: hỗ trợ email|pass, email:pass, hoặc email - pass
+      function parseBulkAccounts(rawText) {
+        const lines = rawText.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+        const parsed = [];
+        for (const line of lines) {
+          let email = '';
+          let password = '';
+
+          if (line.includes('|')) {
+            const idx = line.indexOf('|');
+            email = line.slice(0, idx).trim();
+            password = line.slice(idx + 1).trim();
+          } else if (line.includes(' - ')) {
+            const idx = line.indexOf(' - ');
+            email = line.slice(0, idx).trim();
+            password = line.slice(idx + 3).trim();
+          } else if (line.includes(':')) {
+            const idx = line.indexOf(':');
+            email = line.slice(0, idx).trim();
+            password = line.slice(idx + 1).trim();
+          }
+
+          if (email && password) {
+            parsed.push({
+              id: generateId(),
+              email,
+              password
+            });
+          }
+        }
+        return parsed;
+      }
+
+      /* =================================================================
+         8. QUẢN LÝ MODAL (CLOUD SYNC & ADMIN)
+      ================================================================= */
+      function openModal(id) {
+        const modal = document.getElementById(id);
+        if (!modal) return;
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+
+      function closeModal(id) {
+        const modal = document.getElementById(id);
+        if (!modal) return;
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+
+        // Tự động khóa lại màn hình PIN khi thoát khỏi bảng Quản lý
+        if (id === 'modal-admin') {
+          state.adminUnlocked = false;
+          $('#input-admin-pin').value = '';
+          $('#admin-dashboard-screen').classList.add('hidden');
+          $('#admin-dashboard-screen').classList.remove('flex');
+          $('#admin-pin-screen').classList.remove('hidden');
+        }
+      }
+
+      function selectProviderOptionUI(provider) {
+        state.selectedProviderOpt = provider;
+        document.querySelectorAll('.provider-opt-btn').forEach((btn) => {
+          const isSelected = btn.dataset.providerOpt === provider;
+          btn.className = isSelected
+            ? 'provider-opt-btn p-3 rounded-xl border border-emerald-400 bg-emerald-500/15 text-left transition shadow-md'
+            : 'provider-opt-btn p-3 rounded-xl border border-slate-700/80 bg-slate-900/60 hover:border-slate-500 text-left transition';
+        });
+
+        $('#config-panel-firebase').classList.toggle('hidden', provider !== 'firebase');
+        $('#config-panel-firebase').classList.toggle('flex', provider === 'firebase');
+        $('#config-panel-jsonbin').classList.toggle('hidden', provider !== 'jsonbin');
+        $('#config-panel-jsonbin').classList.toggle('flex', provider === 'jsonbin');
+      }
+
+      /* =================================================================
+         9. HIỆU ỨNG HẠT ÁNH SÁNG NỀN (CANVAS PARTICLES)
+      ================================================================= */
+      function initParticles() {
+        const canvas = $('#particle-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+
+        function resizeCanvas() {
+          canvas.width = window.innerWidth;
+          canvas.height = window.innerHeight;
+        }
+
+        function createParticles() {
+          const count = Math.min(45, Math.floor((window.innerWidth * window.innerHeight) / 28000));
+          particles = Array.from({ length: count }, () => ({
+            x: Math.random() * canvas.width,
+            y: Math.random() * canvas.height,
+            r: Math.random() * 1.8 + 0.6,
+            vx: (Math.random() - 0.5) * 0.35,
+            vy: (Math.random() - 0.5) * 0.35,
+            color: ['#06b6d4', '#10b981', '#8b5cf6'][Math.floor(Math.random() * 3)]
+          }));
+        }
+
+        function animate() {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          for (const p of particles) {
+            p.x += p.vx;
+            p.y += p.vy;
+            if (p.x < 0) p.x = canvas.width;
+            if (p.x > canvas.width) p.x = 0;
+            if (p.y < 0) p.y = canvas.height;
+            if (p.y > canvas.height) p.y = 0;
+
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+            ctx.fillStyle = p.color;
+            ctx.globalAlpha = 0.45;
+            ctx.fill();
+          }
+          requestAnimationFrame(animate);
+        }
+
+        resizeCanvas();
+        createParticles();
+        animate();
+        window.addEventListener('resize', () => {
+          resizeCanvas();
+          createParticles();
+        });
+      }
+
+      /* =================================================================
+         10. KHỞI TẠO ỨNG DỤNG & GẮN SỰ KIỆN
+      ================================================================= */
+      async function initApp() {
+        // Đọc cấu hình Cloud đã lưu (nếu có)
+        try {
+          const savedCloud = localStorage.getItem(CONFIG.STORAGE_KEYS.CLOUD_SETTINGS);
+          if (savedCloud) {
+            state.cloudSettings = { ...state.cloudSettings, ...JSON.parse(savedCloud) };
+          }
+        } catch (e) { /* Bỏ qua lỗi parse */ }
+
+        updateSyncBadgeUI();
+        renderLastClaimedCard();
+        renderHistoryList();
+        initParticles();
+
+        // Tải danh sách tài khoản ban đầu
+        await refreshStock(false);
+        startCooldownLoop();
+
+        // Tự động đồng bộ định kỳ khi dùng Cloud Sync (Firebase / JSONBin)
+        state.pollingTimerId = setInterval(() => {
+          if (state.cloudSettings.provider !== 'demo' && !state.isClaiming) {
+            refreshStock(false);
+          }
+        }, CONFIG.POLLING_INTERVAL_MS);
+
+        // Đồng bộ tức thì giữa nhiều tab trên cùng trình duyệt (Chế độ Cục bộ)
+        window.addEventListener('storage', (e) => {
+          if (e.key === CONFIG.STORAGE_KEYS.LOCAL_STOCK && state.cloudSettings.provider === 'demo') {
+            refreshStock(false);
+          }
+          if (e.key === CONFIG.STORAGE_KEYS.LAST_CLAIM_TIME) {
+            updateUIState();
+            renderLastClaimedCard();
+            renderHistoryList();
+          }
+        });
+
+        // --- Sự kiện nút Nhận Tài Khoản ---
+        $('#btn-claim-account').addEventListener('click', handleClaimAccount);
+
+        // --- Sự kiện nút Làm mới kho ---
+        $('#btn-refresh-stock').addEventListener('click', () => refreshStock(true));
+
+        // --- Sự kiện Copy & Ẩn/Hiện mật khẩu ---
+        $('#btn-copy-email').addEventListener('click', () => {
+          copyToClipboard($('#claimed-email').textContent, 'Đã sao chép Tài khoản / Email!');
+        });
+
+        $('#btn-copy-password').addEventListener('click', () => {
+          const raw = localStorage.getItem(CONFIG.STORAGE_KEYS.LAST_CLAIMED_ACC);
+          if (!raw) return;
+          const acc = JSON.parse(raw);
+          copyToClipboard(acc.password, 'Đã sao chép Mật khẩu!');
+        });
+
+        $('#btn-copy-all').addEventListener('click', () => {
+          const raw = localStorage.getItem(CONFIG.STORAGE_KEYS.LAST_CLAIMED_ACC);
+          if (!raw) return;
+          const acc = JSON.parse(raw);
+          copyToClipboard(`${acc.email}|${acc.password}`, 'Đã sao chép toàn bộ Tài khoản & Mật khẩu!');
+          const label = $('#copy-all-text');
+          label.textContent = 'Đã sao chép!';
+          setTimeout(() => { label.textContent = 'Sao chép tất cả'; }, 2000);
+        });
+
+        $('#btn-toggle-password').addEventListener('click', () => {
+          state.isPasswordVisible = !state.isPasswordVisible;
+          renderLastClaimedCard();
+        });
+
+        // --- Sự kiện Lịch sử nhận ---
+        $('#history-list').addEventListener('click', (e) => {
+          const btn = e.target.closest('[data-copy-history]');
+          if (!btn) return;
+          const idx = Number(btn.dataset.copyHistory);
+          const raw = localStorage.getItem(CONFIG.STORAGE_KEYS.CLAIM_HISTORY);
+          const history = raw ? JSON.parse(raw) : [];
+          if (history[idx]) {
+            copyToClipboard(`${history[idx].email}|${history[idx].password}`, 'Đã sao chép lại tài khoản từ lịch sử!');
+          }
+        });
+
+        $('#btn-clear-history').addEventListener('click', () => {
+          localStorage.removeItem(CONFIG.STORAGE_KEYS.CLAIM_HISTORY);
+          renderHistoryList();
+          showToast('Đã xóa lịch sử nhận trên máy này.', 'info');
+        });
+
+        // --- Đóng Modal ---
+        document.querySelectorAll('[data-close-modal]').forEach((btn) => {
+          btn.addEventListener('click', () => closeModal(btn.dataset.closeModal));
+        });
+
+        // --- Modal Cấu Hình Cloud Sync ---
+        $('#btn-open-cloud-modal').addEventListener('click', () => {
+          $('#input-firebase-url').value = state.cloudSettings.firebaseUrl || '';
+          $('#input-jsonbin-id').value = state.cloudSettings.jsonbinId || '';
+          $('#input-jsonbin-key').value = state.cloudSettings.jsonbinKey || '';
+          selectProviderOptionUI(state.cloudSettings.provider || 'demo');
+          openModal('modal-cloud-sync');
+        });
+
+        document.querySelectorAll('.provider-opt-btn').forEach((btn) => {
+          btn.addEventListener('click', () => selectProviderOptionUI(btn.dataset.providerOpt));
+        });
+
+        $('#btn-save-cloud-config').addEventListener('click', async () => {
+          const provider = state.selectedProviderOpt;
+          const firebaseUrl = $('#input-firebase-url').value.trim();
+          const jsonbinId = $('#input-jsonbin-id').value.trim();
+          const jsonbinKey = $('#input-jsonbin-key').value.trim();
+
+          if (provider === 'firebase' && !firebaseUrl.startsWith('https://')) {
+            showToast('Vui lòng nhập URL Firebase hợp lệ (bắt đầu bằng https://).', 'warning');
+            return;
+          }
+          if (provider === 'jsonbin' && (!jsonbinId || !jsonbinKey)) {
+            showToast('Vui lòng nhập đầy đủ Bin ID và X-Master-Key.', 'warning');
+            return;
+          }
+
+          state.cloudSettings = { provider, firebaseUrl, jsonbinId, jsonbinKey };
+          localStorage.setItem(CONFIG.STORAGE_KEYS.CLOUD_SETTINGS, JSON.stringify(state.cloudSettings));
+          updateSyncBadgeUI();
+          closeModal('modal-cloud-sync');
+          await refreshStock(true);
+        });
+
+        // --- Modal Quản Lý / Nạp Acc (Admin) ---
+        $('#btn-open-admin').addEventListener('click', () => {
+          state.adminUnlocked = false;
+          $('#input-admin-pin').value = '';
+          $('#admin-dashboard-screen').classList.add('hidden');
+          $('#admin-dashboard-screen').classList.remove('flex');
+          $('#admin-pin-screen').classList.remove('hidden');
+          openModal('modal-admin');
+          setTimeout(() => $('#input-admin-pin').focus(), 50);
+        });
+
+        const verifyAdminPin = () => {
+          const pin = $('#input-admin-pin').value.trim();
+          if (pin === getAdminPin()) {
+            state.adminUnlocked = true;
+            $('#admin-pin-screen').classList.add('hidden');
+            $('#admin-dashboard-screen').classList.remove('hidden');
+            $('#admin-dashboard-screen').classList.add('flex');
+            renderAdminAccountList();
+            showToast('Đã mở khóa bảng Quản trị!', 'success');
+          } else {
+            showToast('Mã PIN quản trị không chính xác!', 'error');
+          }
+        };
+
+        $('#btn-verify-pin').addEventListener('click', verifyAdminPin);
+        $('#input-admin-pin').addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') verifyAdminPin();
+        });
+
+        // Đổi mã PIN Admin
+        $('#btn-change-admin-pin').addEventListener('click', () => {
+          const newPin = $('#input-new-admin-pin').value.trim();
+          if (newPin.length < 4) {
+            showToast('Mã PIN mới phải có ít nhất 4 ký tự!', 'warning');
+            return;
+          }
+          localStorage.setItem(CONFIG.STORAGE_KEYS.CUSTOM_ADMIN_PIN, newPin);
+          $('#input-new-admin-pin').value = '';
+          showToast('Đã cập nhật mã PIN quản trị thành công!', 'success');
+        });
+
+        // Thêm hàng loạt vào kho (Cục bộ hoặc Cloud)
+        $('#btn-add-bulk-accounts').addEventListener('click', async () => {
+          const raw = $('#textarea-bulk-accounts').value;
+          const parsed = parseBulkAccounts(raw);
+          if (parsed.length === 0) {
+            showToast('Không tìm thấy tài khoản hợp lệ! Hãy nhập theo dạng email|pass, email:pass hoặc email - pass.', 'warning');
+            return;
+          }
+
+          try {
+            await StorageService.addAccounts(parsed);
+            $('#textarea-bulk-accounts').value = '';
+            updateUIState();
+            renderAdminAccountList();
+            showToast(`Đã nạp thành công ${parsed.length} tài khoản của bạn vào kho!`, 'success');
+          } catch (err) {
+            showToast(err.message || 'Lỗi khi nạp tài khoản.', 'error');
+          }
+        });
+
+        // Xóa từng acc trong bảng Admin
+        $('#admin-account-list').addEventListener('click', async (e) => {
+          const btn = e.target.closest('[data-delete-acc]');
+          if (!btn) return;
+          const id = btn.dataset.deleteAcc;
+          try {
+            await StorageService.deleteAccountById(id);
+            updateUIState();
+            renderAdminAccountList();
+            showToast('Đã xóa tài khoản khỏi kho.', 'info');
+          } catch (err) {
+            showToast(err.message || 'Không thể xóa tài khoản.', 'error');
+          }
+        });
+
+        // Xóa toàn bộ kho
+        $('#btn-clear-all-stock').addEventListener('click', async () => {
+          try {
+            await StorageService.clearAllAccounts();
+            updateUIState();
+            renderAdminAccountList();
+            showToast('Đã làm trống toàn bộ kho tài khoản.', 'warning');
+          } catch (err) {
+            showToast(err.message || 'Lỗi khi xóa kho.', 'error');
+          }
+        });
+
+        // Reset hồi chiêu trên máy hiện tại để test
+        $('#btn-reset-my-cooldown').addEventListener('click', () => {
+          localStorage.removeItem(CONFIG.STORAGE_KEYS.LAST_CLAIM_TIME);
+          updateUIState();
+          showToast('Đã mở khóa hồi chiêu trên thiết bị này!', 'success');
+        });
+      }
+
+      window.addEventListener('DOMContentLoaded', initApp);
+    })();
+  </script>
+</body>
+</html>

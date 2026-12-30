@@ -1,710 +1,5 @@
 
 Trò chuyện với Gemini
-I will remove the duplicate/stale resetScriptStage, showVerifiedSuccessStage, and updateFingerprintHold definitions in index.html that referenced the undeclared humanCheckTimer, humanCheckInterval, and humanCheckCard variables.
-
-Kho Script Liquid Glass
-21:29 29 thg 12
-I removed the duplicate resetScriptStage, showVerifiedSuccessStage, and updateFingerprintHold block that referenced the undefined humanCheckTimer variable, keeping the active redirectTimer-based definitions intact.
-
-nó cứ giật giật ở đấy
-
-Mình sẽ cập nhật lại index.html để bỏ innerHTML quay vòng liên tục ở #sliderHumanStatus (vốn làm icon spinner bị mount/unmount giật liên tục mỗi 80ms) và đổi sang requestAnimationFrame + textContent mượt mà, kèm CSS spinner cố định.
-
-Kho Script Liquid Glass
-21:29 29 thg 12
-Đã sửa lỗi giật ở bước 2: spinner giờ là phần tử cố định riêng (không bị ghi đè innerHTML liên tục nữa) và số đếm chạy bằng requestAnimationFrame.
-
-xóa hết script để lại 6 script tui đã đưa nội dung thật
-
-Mình sẽ cập nhật index.html để xóa 14 script phụ và chỉ giữ lại đúng 6 script thật bạn đã cung cấp.
-
-Kho Script Liquid Glass
-21:29 29 thg 12
-Đã rút gọn mảng SCRIPTS trong index.html còn đúng 6 script bạn đã gửi.
-
-xóa mấy cái ghi chú đi, cái v9.3 á, cho cái nút kia nhỏ lại
-
-Mình sẽ cập nhật lại index.html để xóa các ghi chú v9.3 (cả trong mô tả thẻ script lẫn tên hiển thị) và thu nhỏ nút 📜 Lấy Script gọn gàng hơn.
-
-Kho Script Liquid Glass
-21:29 29 thg 12
-Đã xóa mấy chữ V9.3 ở phần mô tả các script và thu nhỏ nút 📜 Lấy Script gọn lại rồi đó.
-
-xóa mấy cái ghi chú đi, để lại tên script thôi, bỏ mấy cái 01 luôn
-
-I will update index.html to remove script descriptions, the #01–#06 index badges, and the Lua pill from the cards, leaving only each script's name and the action trigger.
-
-Kho Script Liquid Glass
-21:29 29 thg 12
-Đã xóa phần mô tả, số thứ tự #01–#06 và nhãn Lua trên các thẻ script — giờ chỉ còn đúng tên script và nút lấy script.
-
-xóa kịch bản blox fruit hay bloxfruit đi
-
-Mình sẽ cập nhật index.html để xóa cụm Blox Fruits / Kịch bản Blox Fruits ở tiêu đề, mô tả, footer và tên các script.
-
-Kho Script Liquid Glass
-21:29 29 thg 12
-Đã xóa toàn bộ chữ Blox Fruits / Kịch bản Blox Fruits ở header, hero, footer và tên 6 script trong index.html.
-
-thêm Quantum Onyx Hub
-
-script là: loadstring(game:HttpGet("https://raw.githubusercontent.com/flazhy/QuantumOnyx/refs/heads/main/QuantumOnyx.lua"))()
-
-thêm Blue x hub
-
-script là: loadstring(game:HttpGet("https://raw.githubusercontent.com/Dev-BlueX/BlueX-Hub/refs/heads/main/Main.lua"))()
-
-thêm Realkid hub
-
-script là: loadstring(game:HttpGet("https://raw.githubusercontent.com/realkidhub/realkid/refs/heads/main/main.lua"))()
-
-thêm Realkid hub kaitun
-
-script là:
-
-getgenv().Configs = {
-
-["Key"] = ""; -- Để trống để dùng key đã lưu hoặc nhập qua UI
-
-["Quest"] = {
-
-["Evo Race V1"] = true;
-
-["Evo Race V2"] = true;
-
-["RGB Haki"] = true;
-
-["Pull Lerver"] = true;
-
-};
-
-GetMelee = true; -- false để bỏ qua mua võ và cày mastery võ
-
-Sword = {
-
-"Dual-Headed Blade";
-
-"Smoke Admiral";
-
-"Wardens Sword";
-
-"Cutlass";
-
-"Katana";
-
-"Dual Katana";
-
-"Triple Katana";
-
-"Iron Mace";
-
-"Saber";
-
-"Pole (1st Form)";
-
-"Gravity Blade";
-
-"Longsword";
-
-"Rengoku";
-
-"Midnight Blade";
-
-"Soul Cane";
-
-"Bisento";
-
-"Yama";
-
-"Tushita";
-
-"Cursed Dual Katana";
-
-};
-
-Gun = {
-
-"Skull Guitar";
-
-"Kabucha";
-
-"Venom Bow";
-
-"Musket";
-
-"Flintlock";
-
-"Refined Slingshot";
-
-"Magma Blaster";
-
-"Dual Flintlock";
-
-"Cannon";
-
-"Bizarre Revolver";
-
-"Bazooka";
-
-};
-
-["Auto Active Race V4"] = true;
-
-["FPS Limit"] = 60;
-
-["Auto Load"] = true;
-
-["Boost FPS"] = true;
-
-["Hop Fruits"] = true; -- Bật để hop tìm trái 1M lên sea 3
-
-["Hop Near"] = {Enabled = false; Distance = 500;};-- Hop khi có người chơi khác ở gần i'm gay
-
-["Webhook"] = {
-
-["URL"] = ""; -- Discord webhook URL; để trống để tắt
-
-["Interval"] = 300; -- Gửi báo cáo mỗi 300 giây
-
-};
-
-};
-
-loadstring(game:HttpGet("https://raw.githubusercontent.com/realkidhub/realkid/refs/heads/main/kaitun.lua"))()
-
-thêm Teddy hub
-
-script là loadstring(game:HttpGet("https://raw.githubusercontent.com/teddyhubdev/diepvy/refs/heads/main/TeddyHub.lua"))()
-
-thêm Teddy hub kaitun
-
-script là: repeat task.wait() until game:IsLoaded() and game.Players.LocalPlayer
-
-getgenv().Team = "Pirates" -- "Pirates" or "Marines"
-
-getgenv().SettingFarm = {
-
-["Fruits"] = {
-
-["Fruit"] = {
-
-["EatFruitFromStorage"] = false,-- turn on if want player eat fruit
-
-["FruitEat"] = {
-
-[1] = {"", "", ""},
-
-[2] = {}, -- Higher group number has higher priority.
-
-},
-
-},
-
-},
-
-["White Screen"] = false,
-
-["Boost FPS"] = {
-
-["FpsBoost"] = true,
-
-},
-
-["Lock Fps"] = {
-
-["Enabled"] = false,
-
-["FpsCap"] = 60,
-
-},
-
-["Settings"] = {
-
-["TweenSpeed"] = 180, -- Adaptive speed stays within 150-200.
-
-["TripleQuest"] = true,
-
-["AutoAddStats"] = true,
-
-["RedeemCode"] = true,
-
-["Sea2KeyHop"] = true,
-
-["HopIfFoundNearExploiter"] = true,
-
-["Mastery"] = false, -- farm mastery for fruit
-
-},
-
-["Farm"] = {
-
-["Get Items"] = {
-
-["FarmPole"] = false,
-
-["FarmItems"] = false,
-
-["CDK"] = true,
-
-["Saber"] = true,
-
-["SoulGuita"] = true,
-
-["SoulGuitaHop"] = true, -- Allow Darkbeard hunting/hops for Guitar materials.
-
-["SwanFruitHop"] = true, -- hop find fruit for open door
-
-},
-
-},
-
-}
-
-loadstring(game:HttpGet("https://raw.githubusercontent.com/teddyhubdev/diepvy/refs/heads/main/TeddyHub-kaitunBF.lua"))()
-
-thấy web của người ta đẹp chưa, làm theo đi
-
-Mình sẽ cập nhật index.html để thêm 6 script mới (Quantum Onyx Hub, Blue x hub, Realkid hub, Realkid hub kaitun, Teddy hub, Teddy hub kaitun) và nâng cấp giao diện theo phong cách hiện đại gọn gàng như ảnh tham chiếu (header điều hướng, hero 2 cột với thẻ CÔNG CỤ KEY / SECURITY trực tiếp, lưới script có nút COPY SCRIPT & mở popup xác thực 2 bước 1/2 vân tay → 2/2 kéo → chuyển hướng → lấy script, đồng thời giữ nguyên toàn bộ quy tắc không ghi chú/không chữ Blox Fruits).
-
-Kho Script Liquid Glass
-21:29 29 thg 12
-Mình đã cập nhật index.html với đủ 6 script mới (tổng 12 script) và bố cục 2 cột + nút COPY SCRIPT ↗ theo phong cách ảnh tham chiếu, vẫn giữ nguyên luồng popup xác thực 2 bước (1/2 vân tay → 2/2 kéo → chuyển hướng → lấy script).
-
-Mình sẽ xuất lại toàn bộ file index.html hoàn chỉnh (không dùng diff cắt cụt) để sửa triệt để lỗi CSS bị in thẳng ra đầu trang và SVG khổng lồ, giữ nguyên 12 script, giao diện dark liquid glass và popup xác thực 2 bước (1/2 vân tay → 2/2 kéo + đếm tăng dần → chuyển hướng → lấy script).
-
-Kho Script Liquid Glass
-21:29 29 thg 12
-Mình đã xuất lại toàn bộ index.html gọn ghẽ, sửa xong lỗi CSS lộ ra ngoài và SVG bị phóng to, giữ nguyên 12 script và luồng popup xác thực 2 bước (1/2 vân tay → 2/2 kéo + đếm tăng dần → chuyển hướng → 📜 Lấy Script).
-
-security bỏ đi má, sao mấy cái script cứ chèn lua.fn là j?
-
-cái kia là lấy script chứ ko phải copy, bỏ lấy script ở góc trên, cái security hay bị lỗi, cái kéo kia khi chưa thả ra thì chưa ấy
-
-Mình sẽ cập nhật index.html để bỏ các chữ SECURITY dư thừa, sửa lỗi regex highlightLua (vốn bị chèn chữ lua.fn khi chạy), đổi nút trên thẻ thành Lấy Script ↗, bỏ nút Lấy Script ↗ ở góc trên header, và sửa thanh kéo để chỉ xác minh khi kéo tới cuối và thả tay ra.
-
-Kho Script Liquid Glass
-21:29 29 thg 12
-Đã cập nhật index.html:
-
-Sửa lỗi highlightLua dùng token tạm nên không còn bị chèn chữ lua.fn vào mã script.
-
-Bỏ nhãn SECURITY dư thừa, giữ 1/2 và 2/2.
-
-Đổi nút trên thẻ thành Lấy Script ↗ và bỏ nút ở góc trên header.
-
-Thanh kéo chỉ bắt đầu đếm/xác minh khi kéo tới cuối và thả tay ra.
-
-bỏ cái menu xác minh ở trên đi má
-
-Mình sẽ cập nhật index.html để bỏ khối Xác Minh (#security-panel) ở hero, mở rộng cột hero ra full chiều ngang, xóa link Xác Minh ở header và xóa dòng tiêu đề bị lặp trong popup bước 2/2.
-
-Kho Script Liquid Glass
-21:29 29 thg 12
-Đã bỏ bảng Xác Minh ở trên cùng, mở rộng hero ra full chiều ngang và xóa dòng lặp trong popup bước 2/2.
-
-khi mà vân tay với kéo với xong bấm lấy script là có animation mở rộng ra rồi mới hiện script
-
-Mình sẽ cập nhật index.html để khi bấm 📜 Lấy Script, popup sẽ có hiệu ứng mở rộng mượt mà hơn (từ max-w-md phóng ra max-w-2xl với transition cubic-bezier), sau đó mới trượt mở khung chứa mã script.
-
-Kho Script Liquid Glass
-21:29 29 thg 12
-Mình đã thêm hiệu ứng mở rộng popup (#popupCard.expanded) khi bấm 📜 Lấy Script, sau 220ms khung mã script mới trượt mở mượt ra bên trong.
-
-to toàn màn hình luôn má, cái vân tay với cái kéo á, thì
-
-vân tay
-
-kéo
-
-khi chưa làm vân tay thì nó sẽ không cho kéo, sau khi vân tay xong thì nó sẽ dịch qua kéo
-
-Mình sẽ cập nhật index.html để mở rộng popup ra toàn màn hình (full viewport), đặt vân tay và kéo nằm trong cùng một bố cục lệch nhau (vân tay bên trái trên, kéo bên phải dưới), khóa thanh kéo khi chưa xong vân tay, và khi quét vân tay xong sẽ tự động dịch chuyển mượt sang khu vực kéo trước khi qua màn hình thành công & lấy script.
-
-Kho Script Liquid Glass
-21:29 29 thg 12
-Mình đã cập nhật index.html: popup giờ mở toàn màn hình, bố trí vân tay lệch trái trên và kéo lệch phải dưới, khóa thanh kéo khi chưa xong vân tay, và tự động dịch mượt sang khu vực kéo ngay sau khi quét vân tay xong.
-
-???, chưa vân tay mà có lấy script rồi ba, xấu quắc, cho menu thành màu đen đi, cho xắp xếp hợp lí tí đi, chứ xấu vãi
-
-Mình sẽ sửa lỗi hiển thị Lấy Script bị lộ ngay từ đầu trong index.html (do đoạn HTML của #stepSuccess bị thiếu thẻ mở <div class="..."><svg> khiến layout vỡ và lộ nút), đồng thời chuyển toàn bộ menu/popup sang tông đen tuyền tối giản và sắp xếp lại 2 bước Vân tay → Kéo cân đối, gọn gàng hơn.
-
-Kho Script Liquid Glass
-21:29 29 thg 12
-Mình đã sửa triệt để:
-
-Ẩn nút Lấy Script cho tới khi xong 2 bước (sửa lỗi thẻ <div class="..."><svg> bị thiếu làm vỡ #stepSuccess).
-
-Đổi menu & popup sang tông đen tuyền (#050507 / #0b0b0e) gọn gàng, sạch mắt.
-
-Sắp xếp 2 bước cân đối 2 cột (mobile tự xếp dọc), vân tay xong tự mở khóa và dịch focus qua thanh kéo.
-
-thôi cho nó như lúc đầu đi, không hiện cùng nhau nữa
-
-Mình sẽ cập nhật index.html để đưa 2 bước về lại dạng hiện từng bước một (xong vân tay 1/2 mới ẩn đi và hiện thanh kéo 2/2), đồng thời xóa dòng chữ "Thành công đang chuyển hướng" bị lặp trong ảnh.
-
-Kho Script Liquid Glass
-21:29 29 thg 12
-Đã chỉnh index.html về lại dạng hiện từng bước một (vân tay 1/2 xong mới ẩn đi và hiện thanh kéo 2/2) và xóa dòng Thành công đang chuyển hướng bị lặp.
-
-bấm lấy script thì qua tab khác má ơi, cho menu thành màu đen hết
-
-Mình sẽ cập nhật index.html để:
-
-Khi bấm 📜 Lấy Script sẽ chuyển sang một màn hình/tab riêng hoàn toàn (#scriptPageView full-screen màu đen tuyền) để xem và copy script, có nút quay lại danh sách.
-
-Đổi toàn bộ nền, header, thẻ script và menu sang tông đen tuyền (#050507 / #0a0a0d) thống nhất, bỏ các lớp gradient tím xanh cũ đang ghi đè ở cuối <style>.
-
-Kho Script Liquid Glass
-21:29 29 thg 12
-Mình đã cập nhật index.html:
-
-Bấm 📜 Lấy Script giờ sẽ chuyển hẳn sang một tab/màn hình xem script riêng (#scriptPageView) với nền đen tuyền, có nút ← Quay lại, Copy ở góc trên và 📜 Copy Script ở dưới.
-
-Xóa các đoạn CSS tím/xanh trùng lặp để toàn bộ menu, thẻ và popup đồng bộ màu đen tuyền.
-
-xóa chữ script view, thêm icon cho sinh động, thêm animtion cho mượt mà xịn xò, tìm kịch bản blox fruits, dòng ở dưới là
-
-chọn script blox fruits mới mỗi ngày cho hub yêu thích của bạn.
-
-Mình sẽ cập nhật index.html để xóa chữ SCRIPT VIEW, đổi tiêu đề và dòng mô tả hero thành "Tìm kịch bản Blox Fruits" và "Chọn script Blox Fruits mới mỗi ngày cho hub yêu thích của bạn.", thêm icon sinh động cho từng thẻ script cùng hiệu ứng animation mượt mà hơn.
-
-Kho Script Liquid Glass
-21:29 29 thg 12
-Mình đã cập nhật index.html:
-
-Xóa chữ SCRIPT VIEW trên thanh đầu trang xem script.
-
-Đổi tiêu đề thành Tìm kịch bản Blox Fruits và dòng mô tả bên dưới thành Chọn script Blox Fruits mới mỗi ngày cho hub yêu thích của bạn.
-
-Thêm icon riêng cho từng thẻ script và icon động ở header/trang xem script.
-
-Thêm animation mượt mà (fade + trượt nhẹ theo thứ tự cho từng thẻ script, hiệu ứng nổi nhẹ cho icon, và hiệu ứng chuyển trang khi mở script).
-
-animation mượt mà đâu hết rồi, upd thêm gì đi
-
-Mình sẽ cập nhật index.html để bổ sung loạt hiệu ứng animation mượt mà hơn: ánh sáng shimmer lướt qua thẻ script khi hover, viền sáng nhẹ ở hero, hiệu ứng chuyển bước mượt giữa 1/2 Vân tay → 2/2 Kéo → Thành công → Trang xem script, và hiệu ứng nhịp thở nhẹ ở nút quét vân tay.
-
-Kho Script Liquid Glass
-21:29 29 thg 12
-Mình đã nâng cấp thêm animation cho index.html:
-
-Hero shimmer quét sáng mượt mà ở nền hero.
-
-Hover shimmer + nâng thẻ trên từng script card.
-
-Nhịp sáng thở (pulse) ở nút quét vân tay.
-
-Chuyển bước mượt (step-enter) khi chuyển từ 1/2 → 2/2 → màn hình thành công.
-
-sau khi kéo xong thì hiện đang xác minh chứ sao lại đã xác minh, cái kéo upd thêm cho tui
-
-ảnh có 1 cái bị mất cần kéo cho khớp vào, không khớp thì bắt kéo lại
-
-Mình sẽ cập nhật index.html để nâng cấp bước 2/2 thành kéo ghép mảnh puzzle (có khung ảnh nền, ô khuyết ở vị trí ngẫu nhiên và mảnh ghép di chuyển theo thanh kéo):
-
-Khi kéo không khớp → báo lỗi nhẹ, rung nhẹ và bắt kéo lại từ đầu với vị trí mới.
-
-Khi kéo khớp vào ô và thả tay → hiện "Đang xác minh..." (chứ không hiện "Đã xác minh" nữa) rồi chạy bộ đếm 1.0–2.0 và chuyển sang màn hình thành công.
-
-Kho Script Liquid Glass
-21:29 29 thg 12
-Mình đã cập nhật bước 2/2 trong index.html:
-
-Thêm khung ảnh ghép puzzle có ô khuyết ngẫu nhiên và mảnh ghép đi theo thanh kéo.
-
-Kéo không khớp → tự động đưa về đầu, báo "Chưa khớp! Hãy kéo lại cho đúng vị trí." và đổi vị trí ô khuyết.
-
-Kéo khớp vào ô và thả tay → hiện "Đang xác minh..." kèm bộ đếm 1.0–2.0 rồi chuyển sang màn hình thành công.
-
-I will fix the SyntaxError: Unexpected end of input in index.html by closing the resetPopupState() function properly and removing the duplicate getSliderMaxTravel, setSliderPosition, onSliderMove, and onSliderEnd definitions that got left behind.
-
-Kho Script Liquid Glass
-21:29 29 thg 12
-I fixed the missing closing brace } in resetPopupState() that caused the SyntaxError: Unexpected end of input, and cleaned up the duplicate slider helper functions so the puzzle verification logic runs cleanly.
-
-ủa?? sao làm xong bấm lại phải reset lại làm từ đầu chứ, xóa cái thanh tiến trình ở vân tay đi
-
-Mình sẽ cập nhật index.html để:
-
-Trong resetPopupState(), reset lại hiển thị các bước (verifyStagesWrap hiện lại, stepFingerprint hiện lại ở bước 1/2, ẩn stepSlider và stepSuccess) để mỗi lần bấm vào script đều làm lại từ đầu.
-
-Xóa thanh tiến trình (#fpBar và dòng % / số giây) ở bên dưới nút quét vân tay (vẫn giữ vòng tròn quét quanh vân tay).
-
-Kho Script Liquid Glass
-21:29 29 thg 12
-Đã cập nhật index.html:
-
-Mỗi lần đóng/mở lại script đều reset về đúng bước 1/2 (vân tay) để làm lại từ đầu.
-
-Đã ẩn thanh tiến trình (% / số giây) bên dưới nút vân tay, chỉ giữ vòng tròn quét mượt quanh nút.
-
-cho cái ảnh khác nhau đi, cho cái bị thiếu phải giống với ảnh, xóa mấy cái chữ này nè loadstring(game:HttpGet("https://flowauth.net/v1/loaders/zenhubbloxfruit.lua"))()
-
-Bạn đã dừng câu trả lời này
-cho cái ảnh khác nhau đi, cho cái bị thiếu phải giống với ảnh, xóa mấy cái chữ này nè Nhấn giữ vân tay trong 2 giây để xác minh
-
-Mình sẽ cập nhật index.html để:
-
-Xóa toàn bộ dòng chữ "Nhấn giữ vân tay trong 2 giây để xác minh" (cả trong HTML và JS).
-
-Thêm nhiều ảnh nền SVG khác nhau cho khung ghép puzzle (mỗi lần mở hoặc thử lại sẽ đổi ảnh ngẫu nhiên).
-
-Cho mảnh ghép bị thiếu (#puzzlePiece) hiển thị đúng phần hình ảnh cắt ra từ ảnh nền tại vị trí ô khuyết (thay vì icon 🧩), để khớp y hệt với ảnh.
-
-Kho Script Liquid Glass
-21:29 29 thg 12
-Mình đã cập nhật index.html:
-
-Đã xóa dòng chữ "Nhấn giữ vân tay trong 2 giây để xác minh".
-
-Thêm 4 mẫu ảnh nền SVG khác nhau tự đổi mỗi lần mở hoặc kéo trượt.
-
-Mảnh ghép bị thiếu giờ cắt đúng phần ảnh tại vị trí ô khuyết để khớp hoàn toàn với ảnh nền.
-
-xác thực vân tay là nó trắng lên mấy cái vân á từ từ
-
-Mình sẽ cập nhật index.html để khi nhấn giữ vân tay, các đường vân sẽ sáng trắng dần lên từ dưới lên trên theo đúng tiến trình fpProgress (thay vì chỉ chạy vòng tròn bên ngoài).
-
-Kho Script Liquid Glass
-21:29 29 thg 12
-Mình đã thêm lớp vân tay màu trắng phát sáng (#fpWhiteFill) để khi bạn nhấn giữ, các đường vân sẽ sáng trắng dần lên từ dưới lên trên theo tiến trình quét (và tụt dần khi thả tay ra).
-
-I will restore the missing helper functions (openPopup, closePopup, resetPopupState, openScriptTabView, closeScriptTabView, fpLoop, randomizePuzzle, getSliderMaxTravel, and setSliderPosition) and DOM element references (getScriptBtn, copyScriptBtn, backToListBtn, scriptPageView) in index.html so closePopup and all verification/puzzle flows work without any ReferenceError.
-
-Kho Script Liquid Glass
-21:29 29 thg 12
-I restored the missing popup, tab view, fingerprint loop, and puzzle slider helper functions (plus the missing DOM element references) in index.html, resolving the ReferenceError: closePopup is not defined.
-
-khi mà đổi xang trang khác thì hiện ảnh này rồi mới qua'
-
-Mình sẽ cập nhật index.html để thêm màn hình chuyển trang (Splash/Transition Overlay) mang logo CLOUD HOUSE (vẽ bằng SVG sắc nét, đầy đủ tia màu rực rỡ giống ảnh bạn gửi để không bị lỗi link hay dùng base64), tự động hiện ra mượt mà trong ~1.1 giây mỗi khi bạn chuyển từ bước xác thực sang trang xem script (và khi quay lại danh sách).
-
-Kho Script Liquid Glass
-21:29 29 thg 12
-Đã thêm màn hình chuyển trang hiện ảnh CLOUD HOUSE kèm hiệu ứng phóng to mượt mà mỗi khi chuyển sang trang xem script hoặc quay lại danh sách trong index.html.
-
-I will fix the TypeError: Cannot read properties of null (reading 'addEventListener') in index.html by restoring the missing code container and copy/close buttons inside #scriptPageView (which got cut off above the transition splash overlay), and removing the duplicate closeScriptTabView function.
-
-Kho Script Liquid Glass
-21:29 29 thg 12
-I restored the missing closing tags, code preview container, and scriptPageCopyTopBtn, scriptPageCloseBtn, scriptPageCodeOutput, and scriptPageCopyBtn elements inside #scriptPageView (and removed the duplicate closeScriptTabView function), resolving the TypeError: Cannot read properties of null (reading 'addEventListener').
-
-đổi tên thành cloudhousescript, bỏ cái ảnh đấy đi, đổi thành 1 cái popup là
-
-tham gia server discord ngay
-
-tham gia server bấm vào là qua trang https://discord.gg/GMGq6Sz98N
-
-có dấu x và có thêm 1 nút là tắt thông báo trong 2 giờ, bấm vào thì 2 giờ sau nó mới hiện lại
-
-Mình sẽ cập nhật index.html để đổi tên thương hiệu thành cloudhousescript, xóa màn hình chuyển trang ảnh Cloud House cũ và thay bằng popup thông báo Discord (có nút Tham gia server mở [https://discord.gg/GMGq6Sz98N](https://discord.gg/GMGq6Sz98N), nút ✕ đóng và nút Tắt thông báo trong 2 giờ lưu mốc thời gian vào localStorage).
-
-Kho Script Liquid Glass
-21:29 29 thg 12
-Đã đổi tên thành cloudhousescript, bỏ màn hình ảnh chuyển trang cũ và thêm popup tham gia server discord ngay (link [https://discord.gg/GMGq6Sz98N](https://discord.gg/GMGq6Sz98N), nút ✕, và nút Tắt thông báo trong 2 giờ dùng localStorage).
-
-???
-
-Mình sẽ đóng thẻ </button> và </div> bị thiếu ở #scriptPageView trong index.html để #discordPopup nằm tách biệt bên ngoài trang xem script.
-
-Kho Script Liquid Glass
-21:29 29 thg 12
-Đã đóng thẻ cho #scriptPageView để popup Discord không còn bị nhét chung vào hàng nút Copy Script.
-
-nút copy ở trên xóa đi, cái nút copy script ở dưới là màu xanh lá
-
-Mình sẽ cập nhật index.html để xóa nút Copy ở thanh đầu của trang xem script và đổi nút 📜 Copy Script ở dưới sang màu xanh lá.
-
-Kho Script Liquid Glass
-21:29 29 thg 12
-Đã xóa nút Copy ở phía trên và chuyển nút 📜 Copy Script ở dưới thành màu xanh lá.
-
-cho nút dài ra
-
-Mình sẽ cập nhật index.html để kéo dài nút 📜 Copy Script trong trang xem script ra hết chiều ngang (full-width).
-
-Kho Script Liquid Glass
-21:29 29 thg 12
-Đã kéo dài nút 📜 Copy Script ra full chiều ngang (w-full) trong trang xem script.
-
-bấm copy script rồi thì hiện đã copy script rồi thì tầm 2 giây lại đổi thành copy script lại
-
-Mình sẽ cập nhật index.html để sau khi bấm copy script, chữ trên nút chuyển sang ✓ Đã copy script! và sau 2 giây tự động đổi lại thành 📜 Copy Script.
-
-Kho Script Liquid Glass
-21:29 29 thg 12
-Đã cập nhật index.html để cả hai nút copy tự động đổi về 📜 Copy Script sau 2 giây.
-
-thêm banana hub
-
-script là: loadstring(game:HttpGet("https://raw.githubusercontent.com/bloxfruitsnokey/Banana/refs/heads/main/Banana/v9.3.luau"))()
-
-thêm night hub
-
-script là: loadstring(game:HttpGet("https://nighthub.site/loader.lua"))()
-
-thêm gbzyuu hub
-
-script là: loadstring(game:HttpGet("https://raw.githubusercontent.com/kazzzmo/bloxfruits01/refs/heads/main/gbZyuu.lua"))()
-
-thêm ks hub
-
-script là: loadstring(game:HttpGet("https://raw.githubusercontent.com/flametest08-lgtm/kshub/refs/heads/main/mainbf.txt"))()
-
-thêm ks kaitun
-
-script là: getgenv().Config = {
-
-
-
-Team = "Pirates",
-
-
-
-FastTween = true,
-
-
-
-DoubleDamage = true,
-
-
-
-AutoHop = false,
-
-
-
-HopWhenIdle = false,
-
-
-
-FpsBoost = true,
-
-
-
-FpsCap = 60,
-
-
-
-RemoveSFX = true,
-
-
-
-BlockAcc = true,
-
-
-
-BlackScreen = false,
-
-
-
-DisableIslandLOD = false,
-
-
-
-["Buy Haki"] = {
-
-
-
-Skyjump = true,
-
-
-
-Buso = true,
-
-
-
-Soru = true,
-
-
-
-Observation = true
-
-
-
-},
-
-
-
-CursedDualKatana = true,
-
-
-
-SoulGuitar = true,
-
-
-
-FarmBoneForx2EXP = false,
-
-
-
-["Auto Hop API"] = {
-
-
-
-RipIndra = true,
-
-
-
-DoughKing = true,
-
-
-
-FullMoon = true,
-
-
-
-Darkbeard = true,
-
-
-
-SoulReaper = true,
-
-
-
-CakePrince = true,
-
-
-
-PirateRaid = true
-
-
-
-},
-
-
-
-WebhookEnabled = false,
-
-
-
-WebhookUrl = "",
-
-
-
-WebhookIntervalMinutes = 5
-
-
-
-}
-
-
-
-loadstring(game:HttpGet("https://raw.githubusercontent.com/flametest08-lgtm/kshub/refs/heads/main/kshubkaitun.lua"))()
-
-thêm kitsune hub
-
-script là: loadstring(game:HttpGet("https://flowauth.net/v1/loaders/kitsunescriptbloxfruitmain.lua"))()
-
-thêm min gaming hub
-
-script là: loadstring(game:HttpGet("https://raw.githubusercontent.com/LuaCrack/Min/refs/heads/main/MinXt2Eng"))()
-
-Mình sẽ cập nhật index.html để thêm 7 script mới vào danh sách SCRIPTS: Banana Hub, Night Hub, gbZyuu Hub, KS Hub, KS Kaitun, Kitsune Hub và Min Gaming Hub.
-
-Kho Script Liquid Glass
-21:29 29 thg 12
-Đã thêm đủ 7 script mới (tổng cộng 19 script) vào index.html kèm icon tương ứng và tự động cập nhật bộ đếm số lượng.
-
 I'll fix the SyntaxError in SCRIPTS inside index.html where an extra loadstring(...) line was left stray without a matching object entry.
 
 Kho Script Liquid Glass
@@ -1006,10 +301,56 @@ Trang xem script: Nút 📜 Copy Script màu xanh lá full-width, tự chuyển 
 
 Danh sách 19 script: Giữ nguyên Zen Hub, Redz Hub, các hub màu, Blue x hub, Realkid hub (getgenv().Key = ""), Realkid hub kaitun (đủ comment tiếng Việt), Teddy Hub, Teddy Hub Kaitun, Banana Hub, Night Hub, gbZyuu Hub, KS Hub, KS Hub Kaitun, Kitsune Hub và Min Gaming Hub.
 
+Trò chuyện với Gemini I will remove the duplicate/stale resetScriptStage, showVerifiedSuccessStage, and updateFingerprintHold definitions in index.html that referenced the undeclared humanCheckTimer, humanCheckInterval, and humanCheckCard variables. Kho Script Liquid Glass 21:29 29 thg 12 I removed the duplicate resetScriptStage, showVerifiedSuccessStage, and updateFingerprintHold block that referenced the undefined humanCheckTimer variable, keeping the active redirectTimer-based definitions intact. nó cứ giật giật ở đấy Mình sẽ cập nhật lại index.html để bỏ innerHTML quay vòng liên tục ở #sliderHumanStatus (vốn làm icon spinner bị mount/unmount giật liên tục mỗi 80ms) và đổi sang requestAnimationFrame + textContent mượt mà, kèm CSS spinner cố định. Kho Script Liquid Glass 21:29 29 thg 12 Đã sửa lỗi giật ở bước 2: spinner giờ là phần tử cố định riêng (không bị ghi đè innerHTML liên tục nữa) và số đếm chạy bằng requestAnimationFrame. xóa hết script để lại 6 script tui đã đưa nội dung thật Mình sẽ cập nhật index.html để xóa 14 script phụ và chỉ giữ lại đúng 6 script thật bạn đã cung cấp. Kho Script Liquid Glass 21:29 29 thg 12 Đã rút gọn mảng SCRIPTS trong index.html còn đúng 6 script bạn đã gửi. xóa mấy cái ghi chú đi, cái v9.3 á, cho cái nút kia nhỏ lại Mình sẽ cập nhật lại index.html để xóa các ghi chú v9.3 (cả trong mô tả thẻ script lẫn tên hiển thị) và thu nhỏ nút 📜 Lấy Script gọn gàng hơn. Kho Script Liquid Glass 21:29 29 thg 12 Đã xóa mấy chữ V9.3 ở phần mô tả các script và thu nhỏ nút 📜 Lấy Script gọn lại rồi đó. xóa mấy cái ghi chú đi, để lại tên script thôi, bỏ mấy cái 01 luôn I will update index.html to remove script descriptions, the #01–#06 index badges, and the Lua pill from the cards, leaving only each script's name and the action trigger. Kho Script Liquid Glass 21:29 29 thg 12 Đã xóa phần mô tả, số thứ tự #01–#06 và nhãn Lua trên các thẻ script — giờ chỉ còn đúng tên script và nút lấy script. xóa kịch bản blox fruit hay bloxfruit đi Mình sẽ cập nhật index.html để xóa cụm Blox Fruits / Kịch bản Blox Fruits ở tiêu đề, mô tả, footer và tên các script. Kho Script Liquid Glass 21:29 29 thg 12 Đã xóa toàn bộ chữ Blox Fruits / Kịch bản Blox Fruits ở header, hero, footer và tên 6 script trong index.html. thêm Quantum Onyx Hub script là: loadstring(game:HttpGet("https://raw.githubusercontent.com/flazhy/QuantumOnyx/refs/heads/main/QuantumOnyx.lua"))() thêm Blue x hub script là: loadstring(game:HttpGet("https://raw.githubusercontent.com/Dev-BlueX/BlueX-Hub/refs/heads/main/Main.lua"))() thêm Realkid hub script là: loadstring(game:HttpGet("https://raw.githubusercontent.com/realkidhub/realkid/refs/heads/main/main.lua"))() thêm Realkid hub kaitun script là: getgenv().Configs = { ["Key"] = ""; -- Để trống để dùng key đã lưu hoặc nhập qua UI ["Quest"] = { ["Evo Race V1"] = true; ["Evo Race V2"] = true; ["RGB Haki"] = true; ["Pull Lerver"] = true; }; GetMelee = true; -- false để bỏ qua mua võ và cày mastery võ Sword = { "Dual-Headed Blade"; "Smoke Admiral"; "Wardens Sword"; "Cutlass"; "Katana"; "Dual Katana"; "Triple Katana"; "Iron Mace"; "Saber"; "Pole (1st Form)"; "Gravity Blade"; "Longsword"; "Rengoku"; "Midnight Blade"; "Soul Cane"; "Bisento"; "Yama"; "Tushita"; "Cursed Dual Katana"; }; Gun = { "Skull Guitar"; "Kabucha"; "Venom Bow"; "Musket"; "Flintlock"; "Refined Slingshot"; "Magma Blaster"; "Dual Flintlock"; "Cannon"; "Bizarre Revolver"; "Bazooka"; }; ["Auto Active Race V4"] = true; ["FPS Limit"] = 60; ["Auto Load"] = true; ["Boost FPS"] = true; ["Hop Fruits"] = true; -- Bật để hop tìm trái 1M lên sea 3 ["Hop Near"] = {Enabled = false; Distance = 500;};-- Hop khi có người chơi khác ở gần i'm gay ["Webhook"] = { ["URL"] = ""; -- Discord webhook URL; để trống để tắt ["Interval"] = 300; -- Gửi báo cáo mỗi 300 giây }; }; loadstring(game:HttpGet("https://raw.githubusercontent.com/realkidhub/realkid/refs/heads/main/kaitun.lua"))() thêm Teddy hub script là loadstring(game:HttpGet("https://raw.githubusercontent.com/teddyhubdev/diepvy/refs/heads/main/TeddyHub.lua"))() thêm Teddy hub kaitun script là: repeat task.wait() until game:IsLoaded() and game.Players.LocalPlayer getgenv().Team = "Pirates" -- "Pirates" or "Marines" getgenv().SettingFarm = { ["Fruits"] = { ["Fruit"] = { ["EatFruitFromStorage"] = false,-- turn on if want player eat fruit ["FruitEat"] = { [1] = {"", "", ""}, [2] = {}, -- Higher group number has higher priority. }, }, }, ["White Screen"] = false, ["Boost FPS"] = { ["FpsBoost"] = true, }, ["Lock Fps"] = { ["Enabled"] = false, ["FpsCap"] = 60, }, ["Settings"] = { ["TweenSpeed"] = 180, -- Adaptive speed stays within 150-200. ["TripleQuest"] = true, ["AutoAddStats"] = true, ["RedeemCode"] = true, ["Sea2KeyHop"] = true, ["HopIfFoundNearExploiter"] = true, ["Mastery"] = false, -- farm mastery for fruit }, ["Farm"] = { ["Get Items"] = { ["FarmPole"] = false, ["FarmItems"] = false, ["CDK"] = true, ["Saber"] = true, ["SoulGuita"] = true, ["SoulGuitaHop"] = true, -- Allow Darkbeard hunting/hops for Guitar materials. ["SwanFruitHop"] = true, -- hop find fruit for open door }, }, } loadstring(game:HttpGet("https://raw.githubusercontent.com/teddyhubdev/diepvy/refs/heads/main/TeddyHub-kaitunBF.lua"))() thấy web của người ta đẹp chưa, làm theo đi Mình sẽ cập nhật index.html để thêm 6 script mới (Quantum Onyx Hub, Blue x hub, Realkid hub, Realkid hub kaitun, Teddy hub, Teddy hub kaitun) và nâng cấp giao diện theo phong cách hiện đại gọn gàng như ảnh tham chiếu (header điều hướng, hero 2 cột với thẻ CÔNG CỤ KEY / SECURITY trực tiếp, lưới script có nút COPY SCRIPT & mở popup xác thực 2 bước 1/2 vân tay → 2/2 kéo → chuyển hướng → lấy script, đồng thời giữ nguyên toàn bộ quy tắc không ghi chú/không chữ Blox Fruits). Kho Script Liquid Glass 21:29 29 thg 12 Mình đã cập nhật index.html với đủ 6 script mới (tổng 12 script) và bố cục 2 cột + nút COPY SCRIPT ↗ theo phong cách ảnh tham chiếu, vẫn giữ nguyên luồng popup xác thực 2 bước (1/2 vân tay → 2/2 kéo → chuyển hướng → lấy script). Mình sẽ xuất lại toàn bộ file index.html hoàn chỉnh (không dùng diff cắt cụt) để sửa triệt để lỗi CSS bị in thẳng ra đầu trang và SVG khổng lồ, giữ nguyên 12 script, giao diện dark liquid glass và popup xác thực 2 bước (1/2 vân tay → 2/2 kéo + đếm tăng dần → chuyển hướng → lấy script). Kho Script Liquid Glass 21:29 29 thg 12 Mình đã xuất lại toàn bộ index.html gọn ghẽ, sửa xong lỗi CSS lộ ra ngoài và SVG bị phóng to, giữ nguyên 12 script và luồng popup xác thực 2 bước (1/2 vân tay → 2/2 kéo + đếm tăng dần → chuyển hướng → 📜 Lấy Script). security bỏ đi má, sao mấy cái script cứ chèn lua.fn là j? cái kia là lấy script chứ ko phải copy, bỏ lấy script ở góc trên, cái security hay bị lỗi, cái kéo kia khi chưa thả ra thì chưa ấy Mình sẽ cập nhật index.html để bỏ các chữ SECURITY dư thừa, sửa lỗi regex highlightLua (vốn bị chèn chữ lua.fn khi chạy), đổi nút trên thẻ thành Lấy Script ↗, bỏ nút Lấy Script ↗ ở góc trên header, và sửa thanh kéo để chỉ xác minh khi kéo tới cuối và thả tay ra. Kho Script Liquid Glass 21:29 29 thg 12 Đã cập nhật index.html: Sửa lỗi highlightLua dùng token tạm nên không còn bị chèn chữ lua.fn vào mã script. Bỏ nhãn SECURITY dư thừa, giữ 1/2 và 2/2. Đổi nút trên thẻ thành Lấy Script ↗ và bỏ nút ở góc trên header. Thanh kéo chỉ bắt đầu đếm/xác minh khi kéo tới cuối và thả tay ra. bỏ cái menu xác minh ở trên đi má Mình sẽ cập nhật index.html để bỏ khối Xác Minh (#security-panel) ở hero, mở rộng cột hero ra full chiều ngang, xóa link Xác Minh ở header và xóa dòng tiêu đề bị lặp trong popup bước 2/2. Kho Script Liquid Glass 21:29 29 thg 12 Đã bỏ bảng Xác Minh ở trên cùng, mở rộng hero ra full chiều ngang và xóa dòng lặp trong popup bước 2/2. khi mà vân tay với kéo với xong bấm lấy script là có animation mở rộng ra rồi mới hiện script Mình sẽ cập nhật index.html để khi bấm 📜 Lấy Script, popup sẽ có hiệu ứng mở rộng mượt mà hơn (từ max-w-md phóng ra max-w-2xl với transition cubic-bezier), sau đó mới trượt mở khung chứa mã script. Kho Script Liquid Glass 21:29 29 thg 12 Mình đã thêm hiệu ứng mở rộng popup (#popupCard.expanded) khi bấm 📜 Lấy Script, sau 220ms khung mã script mới trượt mở mượt ra bên trong. to toàn màn hình luôn má, cái vân tay với cái kéo á, thì vân tay kéo khi chưa làm vân tay thì nó sẽ không cho kéo, sau khi vân tay xong thì nó sẽ dịch qua kéo Mình sẽ cập nhật index.html để mở rộng popup ra toàn màn hình (full viewport), đặt vân tay và kéo nằm trong cùng một bố cục lệch nhau (vân tay bên trái trên, kéo bên phải dưới), khóa thanh kéo khi chưa xong vân tay, và khi quét vân tay xong sẽ tự động dịch chuyển mượt sang khu vực kéo trước khi qua màn hình thành công & lấy script. Kho Script Liquid Glass 21:29 29 thg 12 Mình đã cập nhật index.html: popup giờ mở toàn màn hình, bố trí vân tay lệch trái trên và kéo lệch phải dưới, khóa thanh kéo khi chưa xong vân tay, và tự động dịch mượt sang khu vực kéo ngay sau khi quét vân tay xong. ???, chưa vân tay mà có lấy script rồi ba, xấu quắc, cho menu thành màu đen đi, cho xắp xếp hợp lí tí đi, chứ xấu vãi Mình sẽ sửa lỗi hiển thị Lấy Script bị lộ ngay từ đầu trong index.html (do đoạn HTML của #stepSuccess bị thiếu thẻ mở
 
-Đã đạt đến hạn mức. Đặt lại vào 30 thg 12
-Đã đạt đến hạn mức · Đặt lại vào 30 thg 12
-Xem mức sử dụng
+bị
+
+Mình hiểu rồi — bản HTML vừa dán ở trên là đoạn lịch sử chat cũ và bị cắt ngang ở chữ bị (khi sửa lỗi #stepSuccess bị lộ nút Lấy Script).
+
+Nếu bạn muốn mình xuất lại file index.html / cloudhousescript.html hoàn chỉnh, áp dụng đúng các yêu cầu trong đoạn chat đó:
+
+Menu/header màu đen gọn gàng (#050507), không có nút Lấy Script ở góc trên, không có nhãn SECURITY hay chữ Blox Fruits.
+
+Thẻ script sạch sẽ: chỉ để tên script + nút Lấy Script ↗ (bỏ mô tả, bỏ số #01–#06, bỏ v9.3, bỏ nhãn Lua).
+
+Sửa triệt để lỗi #stepSuccess: chưa làm xong vân tay → không bao giờ lộ nút Lấy Script hay mở khóa thanh kéo.
+
+Popup xác thực toàn màn hình bố trí hợp lý:
+
+Bước 1 (Vân tay): nhấn giữ thì các đường vân sáng trắng dần từ dưới lên (#fpWhiteFill), không giật spinner (requestAnimationFrame + textContent).
+
+Bước 2 (Thanh kéo): bị khóa khi chưa xong vân tay; xong vân tay tự chuyển mượt sang thanh kéo; chỉ xác minh khi kéo tới cuối và thả tay ra.
+
+Xong cả 2 bước → chuyển sang màn hình xem script toàn màn hình với nút Copy Script màu xanh lá dài full-width (bấm vào đổi ✓ Đã copy script!, 2 giây sau quay lại).
+
+Popup Discord (nút ✕ + nút tắt thông báo trong 2 giờ dùng localStorage, link [https://discord.gg/GMGq6Sz98N](https://discord.gg/GMGq6Sz98N)).
+
+Không bị chèn lua.fn vào mã script (in thẳng bằng textContent, không regex hỏng).
+
+Bạn chỉ cần xác nhận: muốn giữ đủ 19 script hay chỉ 6 script mới (Quantum Onyx, Blue x hub, Realkid hub, Realkid hub kaitun, Teddy hub, Teddy hub kaitun)? Mình xuất ngay bản sạch đẹp cho bạn.
+
+sửa đi
+
+Your HTML file is ready
+
+Biểu tượng HTML
+cloudhousescript-v2
+ HTML 
+Đã sửa và xuất bản cloudhousescript-v2.html hoàn chỉnh với các điểm bạn yêu cầu:
+
+Menu & thẻ script: Header màu đen gọn gàng (bỏ nút Lấy Script góc trên, bỏ nhãn SECURITY, bỏ chữ Blox Fruits). Thẻ script chỉ giữ tên script + nút Lấy Script ↗ (bỏ mô tả, bỏ #01–#06, bỏ v9.3, bỏ nhãn Lua).
+
+Xác thực toàn màn hình 2 bước (1/2 → 2/2):
+
+Bước 1/2 (Vân tay): Nhấn giữ để các đường vân sáng trắng dần từ dưới lên (#fpWhiteFill). Khi chưa xong 1/2, bước 2/2 bị khóa mờ và không thể kéo.
+
+Bước 2/2 (Thanh kéo): Sau khi xong 1/2 mới tự mở khóa. Chỉ bắt đầu xác minh khi kéo tới cuối (≥98%) và thả tay ra. Spinner cố định riêng (CSS animation) và số đếm chạy bằng requestAnimationFrame + textContent nên không còn giật.
+
+Sửa triệt để lỗi #stepSuccess: Nút 📜 Lấy Script được ẩn chặt cho tới khi hoàn thành cả 2 bước.
+
+Trang xem script & Discord: In mã script trực tiếp bằng textContent (không chèn lua.fn, giữ nguyên comment tiếng Việt), nút 📜 Copy Script màu xanh lá dài full-width (tự đổi về sau 2 giây), kèm popup Discord (link [https://discord.gg/GMGq6Sz98N](https://discord.gg/GMGq6Sz98N), nút ✕ và tắt thông báo 2 giờ).
+
+
 
 
 
@@ -1023,7 +364,7 @@ Gemini là một AI và có thể mắc sai sót.
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>cloudhousescript — Blox Fruits Hub</title>
+  <title>cloudhousescript</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     :root {
@@ -1039,21 +380,6 @@ Gemini là một AI và có thể mắc sai sót.
       font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
       min-height: 100vh;
     }
-    .shimmer {
-      position: relative;
-      overflow: hidden;
-    }
-    .shimmer::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      transform: translateX(-100%);
-      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.08), transparent);
-      animation: shimmerMove 2.8s infinite;
-    }
-    @keyframes shimmerMove {
-      100% { transform: translateX(100%); }
-    }
     .script-card {
       background: linear-gradient(180deg, rgba(16,19,27,0.95), rgba(8,10,14,0.95));
       border: 1px solid var(--border);
@@ -1062,11 +388,31 @@ Gemini là một AI và có thể mắc sai sót.
     .script-card:hover {
       transform: translateY(-2px);
       border-color: rgba(52, 211, 153, 0.45);
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
     }
     #fpWhiteFill {
       clip-path: inset(100% 0 0 0);
-      transition: clip-path 0.05s linear;
+      will-change: clip-path;
+    }
+    .spinner-ring {
+      width: 14px;
+      height: 14px;
+      border: 2px solid rgba(255, 255, 255, 0.2);
+      border-top-color: #34d399;
+      border-radius: 9999px;
+      animation: spin 0.75s linear infinite;
+      flex-shrink: 0;
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+    .expand-stage {
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+    }
+    .locked-panel {
+      opacity: 0.38;
+      pointer-events: none;
+      filter: grayscale(0.5);
     }
     pre {
       white-space: pre-wrap;
@@ -1075,50 +421,112 @@ Gemini là một AI và có thể mắc sai sót.
   </style>
 </head>
 <body class="antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
-  <!-- Header -->
-  <header class="sticky top-0 z-30 border-b border-white/10 bg-[#050507]/90 backdrop-blur-md">
+  <!-- Header (màu đen gọn gàng, không nút Lấy Script góc trên) -->
+  <header class="sticky top-0 z-30 border-b border-white/10 bg-black/95 backdrop-blur-md">
     <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5">
       <div class="flex items-center gap-3">
-        <div class="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 font-bold">
+        <div class="flex h-9 w-9 items-center justify-center rounded-xl border border-emerald-400/30 bg-emerald-500/15 text-sm font-bold text-emerald-300">
           CH
         </div>
-        <div>
-          <h1 class="text-base font-bold tracking-tight text-white">cloudhousescript</h1>
-          <p class="text-xs text-zinc-400"><span id="scriptCount">0</span> scripts • Blox Fruits &amp; Kaitun</p>
-        </div>
+        <h1 class="text-base font-bold tracking-tight text-white">cloudhousescript</h1>
       </div>
-      <div class="flex items-center gap-2">
-        <button id="openDiscordBtn" type="button" class="rounded-lg border border-indigo-400/30 bg-indigo-500/15 px-3 py-1.5 text-xs font-semibold text-indigo-200 hover:bg-indigo-500/25 transition">
-          Discord
-        </button>
-      </div>
+      <button id="openDiscordBtn" type="button" class="rounded-lg border border-indigo-400/30 bg-indigo-500/15 px-3 py-1.5 text-xs font-semibold text-indigo-200 hover:bg-indigo-500/25 transition">
+        Discord
+      </button>
     </div>
   </header>
 
   <!-- Main List View -->
   <main id="mainListView" class="mx-auto max-w-6xl px-4 py-6">
     <div class="mb-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-      <div>
-        <h2 class="text-xl font-bold text-white">Danh sách Script</h2>
-        <p class="text-xs text-zinc-400">Chọn script để mở xác thực 2 bước (vân tay + ghép mảnh) và nhận code.</p>
-      </div>
-      <input id="searchInput" type="text" placeholder="Tìm hub hoặc kaitun..." class="w-full sm:w-64 rounded-xl border border-white/10 bg-[#0c0e13] px-3.5 py-2 text-sm text-white placeholder-zinc-500 focus:border-emerald-400/50 focus:outline-none" />
+      <h2 class="text-lg font-bold text-white">Danh sách Script</h2>
+      <input id="searchInput" type="text" placeholder="Tìm script..." class="w-full sm:w-64 rounded-xl border border-white/10 bg-[#0c0e13] px-3.5 py-2 text-sm text-white placeholder-zinc-500 focus:border-emerald-400/50 focus:outline-none" />
     </div>
 
-    <div id="scriptsGrid" class="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-3"></div>
+    <div id="scriptsGrid" class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3"></div>
   </main>
 
+  <!-- Full-Screen Verification Modal -->
+  <div id="verifyModal" class="fixed inset-0 z-50 hidden flex-col bg-[#050507]">
+    <div class="flex items-center justify-between border-b border-white/10 bg-black px-5 py-3.5">
+      <div>
+        <h3 id="verifyTitle" class="text-sm font-bold text-white">Xác thực</h3>
+        <p id="verifySubtitle" class="text-[11px] text-zinc-400">Hoàn thành bước 1/2 để mở khóa bước 2/2</p>
+      </div>
+      <button id="closeVerifyBtn" type="button" class="rounded-lg border border-white/10 px-2.5 py-1 text-xs text-zinc-300 hover:bg-white/10 hover:text-white">✕</button>
+    </div>
+
+    <!-- Body layout: 2-step grid (cân đối trên cả PC & mobile) -->
+    <div class="mx-auto flex w-full max-w-4xl flex-1 flex-col justify-center gap-6 px-4 py-8">
+      <div id="verifyStepsGrid" class="grid grid-cols-1 gap-6 md:grid-cols-2 items-center">
+        <!-- Step 1/2: Fingerprint -->
+        <div id="stepFingerprintCard" class="rounded-2xl border border-white/10 bg-[#0c0e13] p-6 transition-all duration-300">
+          <div class="mb-4 flex items-center justify-between">
+            <span class="rounded-md bg-white/10 px-2 py-0.5 text-[11px] font-semibold text-zinc-200">1/2</span>
+            <span id="fpStatusText" class="text-xs text-zinc-400">Nhấn giữ vân tay</span>
+          </div>
+          <div class="flex flex-col items-center py-3">
+            <button id="fpBtn" type="button" class="relative flex h-32 w-32 items-center justify-center rounded-full border border-white/15 bg-[#050507] select-none touch-none focus:outline-none">
+              <!-- Base fingerprint -->
+              <svg viewBox="0 0 64 64" class="h-18 w-18 text-zinc-600" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                <path d="M20 26a12 12 0 0 1 24 0v9c0 8-3 15-8 20" />
+                <path d="M25 26a7 7 0 0 1 14 0v10c0 6-2 11-5 15" />
+                <path d="M15 31c0 10-2 17-6 22" />
+                <path d="M49 30c0 11-3 19-8 25" />
+                <path d="M32 27v11c0 5-1 9-4 13" />
+              </svg>
+              <!-- White fill from bottom to top -->
+              <div id="fpWhiteFill" class="pointer-events-none absolute inset-0 flex items-center justify-center">
+                <svg viewBox="0 0 64 64" class="h-18 w-18 text-white drop-shadow-[0_0_12px_rgba(255,255,255,0.9)]" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+                  <path d="M20 26a12 12 0 0 1 24 0v9c0 8-3 15-8 20" />
+                  <path d="M25 26a7 7 0 0 1 14 0v10c0 6-2 11-5 15" />
+                  <path d="M15 31c0 10-2 17-6 22" />
+                  <path d="M49 30c0 11-3 19-8 25" />
+                  <path d="M32 27v11c0 5-1 9-4 13" />
+                </svg>
+              </div>
+            </button>
+            <div class="mt-3 text-xs font-semibold text-zinc-300"><span id="fpPercent">0</span>%</div>
+          </div>
+        </div>
+
+        <!-- Step 2/2: Slider (locked until fingerprint completes) -->
+        <div id="stepSliderCard" class="locked-panel rounded-2xl border border-white/10 bg-[#0c0e13] p-6 transition-all duration-300">
+          <div class="mb-4 flex items-center justify-between">
+            <span class="rounded-md bg-white/10 px-2 py-0.5 text-[11px] font-semibold text-zinc-200">2/2</span>
+            <span id="sliderLockBadge" class="text-xs text-zinc-500">Chưa mở khóa</span>
+          </div>
+          <div class="space-y-4">
+            <p class="text-xs text-zinc-300">Kéo thanh trượt tới cuối rồi <strong class="text-white">thả tay ra</strong> để xác minh.</p>
+            <input id="humanSlider" type="range" min="0" max="100" value="0" disabled class="w-full accent-emerald-400 cursor-not-allowed" />
+            <div id="sliderStatusRow" class="flex min-h-[24px] items-center gap-2 text-xs text-zinc-400">
+              <div id="sliderSpinner" class="spinner-ring hidden"></div>
+              <span id="sliderHumanStatus">Đang chờ hoàn thành 1/2...</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step Success (strictly hidden until BOTH 1/2 and 2/2 are complete) -->
+      <div id="stepSuccess" class="hidden mx-auto w-full max-w-md rounded-2xl border border-emerald-500/30 bg-[#0c0e13] p-6 text-center shadow-2xl">
+        <div class="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-emerald-500/20 text-xl text-emerald-300">✓</div>
+        <h4 class="text-base font-bold text-white">Xác minh thành công</h4>
+        <p class="mt-1 text-xs text-zinc-400">Nhấn nút bên dưới để mở trang script.</p>
+        <button id="openScriptBtn" type="button" class="mt-5 w-full rounded-xl bg-emerald-500 px-5 py-3 text-sm font-bold text-zinc-950 hover:bg-emerald-400 transition">
+          📜 Lấy Script
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- Full-Screen Script View -->
-  <section id="scriptPageView" class="fixed inset-0 z-40 hidden flex-col bg-[#050507]">
-    <div class="flex items-center justify-between border-b border-white/10 bg-[#090b10] px-4 py-3">
-      <div class="flex items-center gap-2.5">
+  <section id="scriptPageView" class="fixed inset-0 z-50 hidden flex-col bg-[#050507]">
+    <div class="flex items-center justify-between border-b border-white/10 bg-black px-4 py-3">
+      <div class="flex items-center gap-3">
         <button id="backToListBtn" type="button" class="rounded-lg border border-white/10 bg-white/5 px-3 py-1.5 text-xs font-semibold text-zinc-200 hover:bg-white/10 transition">
           ← Quay lại
         </button>
-        <div>
-          <div id="scriptPageTitle" class="text-sm font-bold text-white">Script</div>
-          <div id="scriptPageTag" class="text-[11px] text-emerald-400">Ready</div>
-        </div>
+        <div id="scriptPageTitle" class="text-sm font-bold text-white">Script</div>
       </div>
       <button id="scriptPageCloseBtn" type="button" class="rounded-lg border border-white/10 px-2.5 py-1.5 text-xs text-zinc-300 hover:bg-white/10">✕</button>
     </div>
@@ -1134,67 +542,13 @@ Gemini là một AI và có thể mắc sai sót.
     </div>
   </section>
 
-  <!-- Verification Modal (Fingerprint + Puzzle) -->
-  <div id="verifyModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-4 backdrop-blur-sm">
-    <div class="w-full max-w-md rounded-2xl border border-white/10 bg-[#0c0e13] p-5 shadow-2xl">
-      <div class="mb-4 flex items-center justify-between">
-        <div>
-          <h3 id="verifyTitle" class="text-base font-bold text-white">Xác thực truy cập</h3>
-          <p id="verifyStatus" class="text-xs text-zinc-400">Bước 1/2: Nhấn giữ vân tay để sáng trắng dần</p>
-        </div>
-        <button id="closeVerifyBtn" type="button" class="rounded-lg px-2 py-1 text-sm text-zinc-400 hover:bg-white/10 hover:text-white">✕</button>
-      </div>
-
-      <!-- Step 1: Fingerprint -->
-      <div id="stepFingerprint" class="flex flex-col items-center py-4">
-        <button id="fpBtn" type="button" class="relative flex h-28 w-28 items-center justify-center rounded-full border border-white/15 bg-[#050507] select-none touch-none focus:outline-none">
-          <!-- Base SVG -->
-          <svg viewBox="0 0 64 64" class="h-16 w-16 text-zinc-600" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
-            <path d="M20 26a12 12 0 0 1 24 0v9c0 8-3 15-8 20" />
-            <path d="M25 26a7 7 0 0 1 14 0v10c0 6-2 11-5 15" />
-            <path d="M15 31c0 10-2 17-6 22" />
-            <path d="M49 30c0 11-3 19-8 25" />
-            <path d="M32 27v11c0 5-1 9-4 13" />
-          </svg>
-          <!-- White Fill Progress SVG -->
-          <div id="fpWhiteFill" class="pointer-events-none absolute inset-0 flex items-center justify-center">
-            <svg viewBox="0 0 64 64" class="h-16 w-16 text-white drop-shadow-[0_0_10px_rgba(255,255,255,0.85)]" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
-              <path d="M20 26a12 12 0 0 1 24 0v9c0 8-3 15-8 20" />
-              <path d="M25 26a7 7 0 0 1 14 0v10c0 6-2 11-5 15" />
-              <path d="M15 31c0 10-2 17-6 22" />
-              <path d="M49 30c0 11-3 19-8 25" />
-              <path d="M32 27v11c0 5-1 9-4 13" />
-            </svg>
-          </div>
-        </button>
-        <div class="mt-3 text-xs font-medium text-zinc-300"><span id="fpPercent">0</span>%</div>
-      </div>
-
-      <!-- Step 2: Puzzle -->
-      <div id="stepPuzzle" class="hidden space-y-3 py-2">
-        <div id="puzzleBoard" class="relative h-36 w-full overflow-hidden rounded-xl border border-white/10 bg-[#050507]">
-          <svg id="puzzleBgSvg" class="h-full w-full opacity-55" viewBox="0 0 400 144" preserveAspectRatio="none"></svg>
-          <div id="puzzleTarget" class="absolute top-1/2 -translate-y-1/2 h-12 w-12 rounded-lg border border-dashed border-emerald-400/80 bg-emerald-500/15"></div>
-          <div id="puzzlePiece" class="absolute top-1/2 -translate-y-1/2 left-3 flex h-12 w-12 items-center justify-center rounded-lg border border-white/40 bg-white/15 backdrop-blur-sm text-xs font-bold text-white shadow-lg">
-            ❖
-          </div>
-        </div>
-        <input id="puzzleSlider" type="range" min="0" max="100" value="0" class="w-full accent-emerald-400" />
-        <div class="flex items-center justify-between text-[11px] text-zinc-400">
-          <span>Kéo mảnh ghép khớp vào ô xanh</span>
-          <button id="refreshPuzzleBtn" type="button" class="text-emerald-400 hover:underline">Đổi mẫu</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Discord Popup (with X + 2h Snooze) -->
+  <!-- Discord Popup (X + 2h Snooze) -->
   <div id="discordPopup" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4 backdrop-blur-sm">
     <div class="relative w-full max-w-sm rounded-2xl border border-white/15 bg-[#0c0e13] p-5 shadow-2xl">
       <button id="closeDiscordX" type="button" aria-label="Đóng" class="absolute right-3.5 top-3.5 rounded-lg p-1.5 text-zinc-400 hover:bg-white/10 hover:text-white">✕</button>
       <div class="mb-3 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-indigo-500/20 text-xl">💬</div>
       <h3 class="text-lg font-bold text-white">tham gia server discord ngay</h3>
-      <p class="mt-1 text-xs text-zinc-400">Nhận cập nhật script mới, hỗ trợ và thông báo nhanh nhất từ cloudhousescript.</p>
+      <p class="mt-1 text-xs text-zinc-400">Nhận cập nhật script mới, hỗ trợ và thông báo nhanh nhất.</p>
       <div class="mt-4 flex flex-col gap-2">
         <a href="https://discord.gg/GMGq6Sz98N" target="_blank" rel="noopener noreferrer" class="w-full rounded-xl bg-indigo-500 px-4 py-2.5 text-center text-sm font-bold text-white hover:bg-indigo-400 transition">
           Tham gia server
@@ -1210,76 +564,57 @@ Gemini là một AI và có thể mắc sai sót.
     const DISCORD_SNOOZE_KEY = "chs_discord_snooze_until";
     const TWO_HOURS_MS = 2 * 60 * 60 * 1000;
 
+    // 19 script đầy đủ, không chèn lua.fn, giữ nguyên toàn bộ comment tiếng Việt
     const SCRIPTS = [
       {
         id: 1,
         name: "Zen Hub",
-        tag: "Blox Fruits",
-        icon: "☯️",
         code: `loadstring(game:HttpGet("https://flowauth.net/v1/loaders/zenhubbloxfruit.lua"))()`
       },
       {
         id: 2,
         name: "Redz Hub",
-        tag: "Blox Fruits",
-        icon: "🔴",
         code: `loadstring(game:HttpGet("https://raw.githubusercontent.com/realredz/BloxFruits/refs/heads/main/Source.lua"))()`
       },
       {
         id: 3,
         name: "Aquamarine Hub",
-        tag: "Blox Fruits",
-        icon: "💎",
         code: `loadstring(game:HttpGet("https://raw.githubusercontent.com/Trustmenotshki/inbox/main/Aquamarine.lua"))()`
       },
       {
         id: 4,
         name: "Amethyst Hub",
-        tag: "Blox Fruits",
-        icon: "🔮",
         code: `loadstring(game:HttpGet("https://raw.githubusercontent.com/Trustmenotshki/inbox/main/Amethyst.lua"))()`
       },
       {
         id: 5,
         name: "Garnet Hub",
-        tag: "Blox Fruits",
-        icon: "♦️",
         code: `loadstring(game:HttpGet("https://raw.githubusercontent.com/Trustmenotshki/inbox/main/Garnet.lua"))()`
       },
       {
         id: 6,
         name: "Emerald Hub",
-        tag: "Blox Fruits",
-        icon: "💚",
         code: `loadstring(game:HttpGet("https://raw.githubusercontent.com/Trustmenotshki/inbox/main/Emerald.lua"))()`
       },
       {
         id: 7,
         name: "Quantum Onyx Hub",
-        tag: "Blox Fruits",
-        icon: "⚫",
-        code: `loadstring(game:HttpGet("https://raw.githubusercontent.com/Trustmenotshki/inbox/main/QuantumOnyx.lua"))()`
+        code: `loadstring(game:HttpGet("https://raw.githubusercontent.com/flazhy/QuantumOnyx/refs/heads/main/QuantumOnyx.lua"))()`
       },
       {
         id: 8,
         name: "Blue x hub",
-        tag: "Blox Fruits",
-        icon: "🔵",
-        code: `loadstring(game:HttpGet("https://raw.githubusercontent.com/Dev-BlueX/BloxFruits/refs/heads/main/main.lua"))()`
+        code: `loadstring(game:HttpGet("https://raw.githubusercontent.com/Dev-BlueX/BlueX-Hub/refs/heads/main/Main.lua"))()`
       },
       {
         id: 9,
         name: "Realkid hub",
-        tag: "Blox Fruits",
-        icon: "⚡",
         code: `getgenv().Key = ""
 loadstring(game:HttpGet("https://raw.githubusercontent.com/realkidhub/realkid/refs/heads/main/main.lua"))()`
       },
       {
         id: 10,
         name: "Realkid hub kaitun",
-        tag: "Kaitun",
-        icon: "⚙️",
         code: `getgenv().Configs = {
     ["Key"] = ""; -- Để trống để dùng key đã lưu hoặc nhập qua UI
     ["Quest"] = {
@@ -1338,16 +673,12 @@ loadstring(game:HttpGet("https://raw.githubusercontent.com/realkidhub/realkid/re
       },
       {
         id: 11,
-        name: "Teddy Hub",
-        tag: "Blox Fruits",
-        icon: "🧸",
+        name: "Teddy hub",
         code: `loadstring(game:HttpGet("https://raw.githubusercontent.com/teddyhubdev/diepvy/refs/heads/main/TeddyHub.lua"))()`
       },
       {
         id: 12,
-        name: "Teddy Hub Kaitun",
-        tag: "Kaitun",
-        icon: "🧸",
+        name: "Teddy hub kaitun",
         code: `repeat task.wait() until game:IsLoaded() and game.Players.LocalPlayer
 getgenv().Team = "Pirates" -- "Pirates" or "Marines"
 getgenv().SettingFarm = {
@@ -1394,36 +725,26 @@ loadstring(game:HttpGet("https://raw.githubusercontent.com/teddyhubdev/diepvy/re
       {
         id: 13,
         name: "Banana Hub",
-        tag: "Blox Fruits",
-        icon: "🍌",
         code: `loadstring(game:HttpGet("https://raw.githubusercontent.com/bloxfruitsnokey/Banana/refs/heads/main/Banana/v9.3.luau"))()`
       },
       {
         id: 14,
         name: "Night Hub",
-        tag: "Blox Fruits",
-        icon: "🌙",
         code: `loadstring(game:HttpGet("https://nighthub.site/loader.lua"))()`
       },
       {
         id: 15,
         name: "gbZyuu Hub",
-        tag: "Blox Fruits",
-        icon: "🌀",
         code: `loadstring(game:HttpGet("https://raw.githubusercontent.com/kazzzmo/bloxfruits01/refs/heads/main/gbZyuu.lua"))()`
       },
       {
         id: 16,
         name: "KS Hub",
-        tag: "Blox Fruits",
-        icon: "⚔️",
         code: `loadstring(game:HttpGet("https://raw.githubusercontent.com/flametest08-lgtm/kshub/refs/heads/main/mainbf.txt"))()`
       },
       {
         id: 17,
         name: "KS Hub Kaitun",
-        tag: "Kaitun",
-        icon: "🛡️",
         code: `getgenv().Config = {
 
     Team = "Pirates",
@@ -1497,42 +818,41 @@ loadstring(game:HttpGet("https://raw.githubusercontent.com/flametest08-lgtm/kshu
       {
         id: 18,
         name: "Kitsune Hub",
-        tag: "Blox Fruits",
-        icon: "🦊",
         code: `loadstring(game:HttpGet("https://flowauth.net/v1/loaders/kitsunescriptbloxfruitmain.lua"))()`
       },
       {
         id: 19,
         name: "Min Gaming Hub",
-        tag: "Blox Fruits",
-        icon: "🎮",
         code: `loadstring(game:HttpGet("https://raw.githubusercontent.com/LuaCrack/Min/refs/heads/main/MinXt2Eng"))()`
       }
     ];
 
     const scriptsGrid = document.getElementById("scriptsGrid");
-    const scriptCount = document.getElementById("scriptCount");
     const searchInput = document.getElementById("searchInput");
 
     const verifyModal = document.getElementById("verifyModal");
     const verifyTitle = document.getElementById("verifyTitle");
-    const verifyStatus = document.getElementById("verifyStatus");
+    const verifySubtitle = document.getElementById("verifySubtitle");
     const closeVerifyBtn = document.getElementById("closeVerifyBtn");
-    const stepFingerprint = document.getElementById("stepFingerprint");
-    const stepPuzzle = document.getElementById("stepPuzzle");
+    const verifyStepsGrid = document.getElementById("verifyStepsGrid");
+
+    const stepFingerprintCard = document.getElementById("stepFingerprintCard");
     const fpBtn = document.getElementById("fpBtn");
     const fpWhiteFill = document.getElementById("fpWhiteFill");
     const fpPercent = document.getElementById("fpPercent");
+    const fpStatusText = document.getElementById("fpStatusText");
 
-    const puzzleBgSvg = document.getElementById("puzzleBgSvg");
-    const puzzleTarget = document.getElementById("puzzleTarget");
-    const puzzlePiece = document.getElementById("puzzlePiece");
-    const puzzleSlider = document.getElementById("puzzleSlider");
-    const refreshPuzzleBtn = document.getElementById("refreshPuzzleBtn");
+    const stepSliderCard = document.getElementById("stepSliderCard");
+    const sliderLockBadge = document.getElementById("sliderLockBadge");
+    const humanSlider = document.getElementById("humanSlider");
+    const sliderSpinner = document.getElementById("sliderSpinner");
+    const sliderHumanStatus = document.getElementById("sliderHumanStatus");
+
+    const stepSuccess = document.getElementById("stepSuccess");
+    const openScriptBtn = document.getElementById("openScriptBtn");
 
     const scriptPageView = document.getElementById("scriptPageView");
     const scriptPageTitle = document.getElementById("scriptPageTitle");
-    const scriptPageTag = document.getElementById("scriptPageTag");
     const scriptPageCodeOutput = document.getElementById("scriptPageCodeOutput");
     const backToListBtn = document.getElementById("backToListBtn");
     const scriptPageCloseBtn = document.getElementById("scriptPageCloseBtn");
@@ -1546,159 +866,159 @@ loadstring(game:HttpGet("https://raw.githubusercontent.com/flametest08-lgtm/kshu
     let activeScript = null;
     let fpProgress = 0;
     let fpHolding = false;
+    let fpDone = false;
     let fpRaf = null;
-    let targetPercent = 65;
+    let sliderRaf = null;
+    let sliderVerifying = false;
     let copyTimeout = null;
 
     function renderScripts(filter = "") {
       const q = filter.trim().toLowerCase();
-      const filtered = SCRIPTS.filter(s =>
-        s.name.toLowerCase().includes(q) || s.tag.toLowerCase().includes(q)
-      );
-      scriptCount.textContent = SCRIPTS.length;
+      const filtered = SCRIPTS.filter(s => s.name.toLowerCase().includes(q));
       scriptsGrid.innerHTML = filtered.map(s => `
-        <button type="button" data-id="${s.id}" class="script-card shimmer group flex flex-col justify-between rounded-2xl p-4 text-left">
-          <div class="flex items-start justify-between gap-3">
-            <div class="flex items-center gap-3">
-              <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-white/5 text-xl">${s.icon}</span>
-              <div>
-                <div class="text-sm font-bold text-white group-hover:text-emerald-300 transition">${s.name}</div>
-                <div class="text-[11px] text-zinc-400">${s.tag}</div>
-              </div>
-            </div>
-            <span class="rounded-md bg-emerald-500/10 px-2 py-0.5 text-[10px] font-semibold text-emerald-300">Lua</span>
-          </div>
-          <div class="mt-4 text-xs text-zinc-400">Nhấn để xác thực &amp; lấy script →</div>
-        </button>
+        <div class="script-card flex items-center justify-between gap-3 rounded-2xl px-4 py-3.5">
+          <div class="truncate text-sm font-bold text-white">${s.name}</div>
+          <button type="button" data-id="${s.id}" class="shrink-0 rounded-lg border border-emerald-400/35 bg-emerald-500/15 px-3 py-1.5 text-xs font-semibold text-emerald-300 hover:bg-emerald-500 hover:text-zinc-950 transition">
+            Lấy Script ↗
+          </button>
+        </div>
       `).join("");
     }
 
-    function openDiscordIfAllowed(force = false) {
-      const snoozeUntil = Number(localStorage.getItem(DISCORD_SNOOZE_KEY) || 0);
-      if (!force && Date.now() < snoozeUntil) return;
-      discordPopup.classList.remove("hidden");
-      discordPopup.classList.add("flex");
-    }
+    function resetVerificationState() {
+      cancelAnimationFrame(fpRaf);
+      cancelAnimationFrame(sliderRaf);
+      fpProgress = 0;
+      fpHolding = false;
+      fpDone = false;
+      sliderVerifying = false;
 
-    function closeDiscordPopup() {
-      discordPopup.classList.add("hidden");
-      discordPopup.classList.remove("flex");
-    }
+      fpPercent.textContent = "0";
+      fpWhiteFill.style.clipPath = "inset(100% 0 0 0)";
+      fpStatusText.textContent = "Nhấn giữ vân tay";
 
-    openDiscordBtn.addEventListener("click", () => openDiscordIfAllowed(true));
-    closeDiscordX.addEventListener("click", closeDiscordPopup);
-    snoozeDiscordBtn.addEventListener("click", () => {
-      localStorage.setItem(DISCORD_SNOOZE_KEY, String(Date.now() + TWO_HOURS_MS));
-      closeDiscordPopup();
-    });
+      stepFingerprintCard.classList.remove("locked-panel");
+      stepSliderCard.classList.add("locked-panel");
+      sliderLockBadge.textContent = "Chưa mở khóa";
+      sliderLockBadge.className = "text-xs text-zinc-500";
+      humanSlider.value = "0";
+      humanSlider.disabled = true;
+      humanSlider.classList.add("cursor-not-allowed");
+      sliderSpinner.classList.add("hidden");
+      sliderHumanStatus.textContent = "Đang chờ hoàn thành 1/2...";
 
-    function randomizePuzzle() {
-      targetPercent = Math.floor(42 + Math.random() * 42);
-      puzzleSlider.value = 0;
-      puzzlePiece.style.left = "12px";
-      const boardWidth = document.getElementById("puzzleBoard").clientWidth || 360;
-      const maxLeft = boardWidth - 64;
-      puzzleTarget.style.left = `${(targetPercent / 100) * maxLeft}px`;
-
-      const colors = ["#10b981", "#3b82f6", "#a855f7", "#f59e0b"];
-      let lines = "";
-      for (let i = 0; i < 14; i++) {
-        const x1 = Math.random() * 400;
-        const y1 = Math.random() * 144;
-        const x2 = Math.random() * 400;
-        const y2 = Math.random() * 144;
-        const c = colors[i % colors.length];
-        lines += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="1.4" />`;
-      }
-      puzzleBgSvg.innerHTML = lines;
+      verifyStepsGrid.classList.remove("hidden");
+      stepSuccess.classList.add("hidden");
+      verifySubtitle.textContent = "Hoàn thành bước 1/2 để mở khóa bước 2/2";
     }
 
     function openVerifyModal(script) {
       activeScript = script;
-      fpProgress = 0;
-      fpHolding = false;
-      fpPercent.textContent = "0";
-      fpWhiteFill.style.clipPath = "inset(100% 0 0 0)";
       verifyTitle.textContent = script.name;
-      verifyStatus.textContent = "Bước 1/2: Nhấn giữ vân tay để sáng trắng dần";
-      stepFingerprint.classList.remove("hidden");
-      stepPuzzle.classList.add("hidden");
+      resetVerificationState();
       verifyModal.classList.remove("hidden");
       verifyModal.classList.add("flex");
     }
 
     function closeVerifyModal() {
-      fpHolding = false;
-      cancelAnimationFrame(fpRaf);
+      resetVerificationState();
       verifyModal.classList.add("hidden");
       verifyModal.classList.remove("flex");
     }
 
-    function updateFingerprint() {
+    function fpLoop() {
+      if (fpDone) return;
       if (fpHolding) {
-        fpProgress = Math.min(100, fpProgress + 2.4);
-        verifyStatus.textContent = "Đang xác minh...";
+        fpProgress = Math.min(100, fpProgress + 2.2);
+        fpStatusText.textContent = "Đang xác minh...";
       } else {
         fpProgress = Math.max(0, fpProgress - 3.2);
       }
-      fpPercent.textContent = Math.floor(fpProgress);
+
+      fpPercent.textContent = String(Math.floor(fpProgress));
       fpWhiteFill.style.clipPath = `inset(${100 - fpProgress}% 0 0 0)`;
 
       if (fpProgress >= 100) {
+        fpDone = true;
         fpHolding = false;
-        stepFingerprint.classList.add("hidden");
-        stepPuzzle.classList.remove("hidden");
-        verifyStatus.textContent = "Bước 2/2: Ghép mảnh để mở khóa";
-        randomizePuzzle();
+        fpStatusText.textContent = "Hoàn thành ✓";
+        stepFingerprintCard.classList.add("locked-panel");
+
+        // Mở khóa bước 2/2
+        stepSliderCard.classList.remove("locked-panel");
+        sliderLockBadge.textContent = "Đã mở khóa";
+        sliderLockBadge.className = "text-xs text-emerald-400";
+        humanSlider.disabled = false;
+        humanSlider.classList.remove("cursor-not-allowed");
+        sliderHumanStatus.textContent = "Kéo tới 100% rồi thả tay ra";
+        verifySubtitle.textContent = "Hoàn thành bước 2/2 để lấy script";
         return;
       }
 
       if (fpHolding || fpProgress > 0) {
-        fpRaf = requestAnimationFrame(updateFingerprint);
+        fpRaf = requestAnimationFrame(fpLoop);
       } else {
-        verifyStatus.textContent = "Bước 1/2: Nhấn giữ vân tay để sáng trắng dần";
+        fpStatusText.textContent = "Nhấn giữ vân tay";
       }
     }
 
-    const startFp = (e) => {
+    fpBtn.addEventListener("pointerdown", (e) => {
       e.preventDefault();
+      if (fpDone) return;
       fpHolding = true;
       cancelAnimationFrame(fpRaf);
-      fpRaf = requestAnimationFrame(updateFingerprint);
-    };
-    const stopFp = () => {
-      fpHolding = false;
-    };
-
-    fpBtn.addEventListener("pointerdown", startFp);
-    window.addEventListener("pointerup", stopFp);
-    window.addEventListener("pointercancel", stopFp);
-
-    puzzleSlider.addEventListener("input", () => {
-      const val = Number(puzzleSlider.value);
-      const boardWidth = document.getElementById("puzzleBoard").clientWidth || 360;
-      const maxLeft = boardWidth - 64;
-      puzzlePiece.style.left = `${12 + (val / 100) * (maxLeft - 12)}px`;
-
-      if (Math.abs(val - targetPercent) <= 5) {
-        closeVerifyModal();
-        openScriptPage(activeScript);
-      }
+      fpRaf = requestAnimationFrame(fpLoop);
     });
+    window.addEventListener("pointerup", () => { fpHolding = false; });
+    window.addEventListener("pointercancel", () => { fpHolding = false; });
 
-    refreshPuzzleBtn.addEventListener("click", randomizePuzzle);
-    closeVerifyBtn.addEventListener("click", closeVerifyModal);
+    // Chỉ xác minh khi đã kéo tới cuối (>=98) VÀ THẢ TAY RA
+    function startSliderVerify() {
+      if (!fpDone || sliderVerifying) return;
+      const val = Number(humanSlider.value);
+      if (val < 98) {
+        sliderHumanStatus.textContent = "Kéo tới cuối thanh (100%) rồi thả tay";
+        return;
+      }
+      sliderVerifying = true;
+      humanSlider.disabled = true;
+      sliderSpinner.classList.remove("hidden");
 
-    function openScriptPage(script) {
-      if (!script) return;
-      scriptPageTitle.textContent = script.name;
-      scriptPageTag.textContent = script.tag;
-      scriptPageCodeOutput.textContent = script.code;
+      const start = performance.now();
+      const duration = 900;
+
+      function tick(now) {
+        const pct = Math.min(100, Math.floor(((now - start) / duration) * 100));
+        sliderHumanStatus.textContent = `Đang xác minh ${pct}%`;
+        if (now - start < duration) {
+          sliderRaf = requestAnimationFrame(tick);
+        } else {
+          sliderSpinner.classList.add("hidden");
+          sliderHumanStatus.textContent = "Hoàn thành ✓";
+          verifyStepsGrid.classList.add("hidden");
+          stepSuccess.classList.remove("hidden");
+          verifySubtitle.textContent = "Sẵn sàng mở script";
+        }
+      }
+      sliderRaf = requestAnimationFrame(tick);
+    }
+
+    humanSlider.addEventListener("change", startSliderVerify);
+    humanSlider.addEventListener("pointerup", startSliderVerify);
+
+    openScriptBtn.addEventListener("click", () => {
+      if (!activeScript) return;
+      verifyModal.classList.add("hidden");
+      verifyModal.classList.remove("flex");
+      scriptPageTitle.textContent = activeScript.name;
+      scriptPageCodeOutput.textContent = activeScript.code;
       copyScriptBtn.textContent = "📜 Copy Script";
       scriptPageView.classList.remove("hidden");
       scriptPageView.classList.add("flex");
       openDiscordIfAllowed(false);
-    }
+    });
+
+    closeVerifyBtn.addEventListener("click", closeVerifyModal);
 
     function closeScriptPage() {
       scriptPageView.classList.add("hidden");
@@ -1727,10 +1047,29 @@ loadstring(game:HttpGet("https://raw.githubusercontent.com/flametest08-lgtm/kshu
       }, 2000);
     });
 
+    function openDiscordIfAllowed(force = false) {
+      const snoozeUntil = Number(localStorage.getItem(DISCORD_SNOOZE_KEY) || 0);
+      if (!force && Date.now() < snoozeUntil) return;
+      discordPopup.classList.remove("hidden");
+      discordPopup.classList.add("flex");
+    }
+
+    function closeDiscordPopup() {
+      discordPopup.classList.add("hidden");
+      discordPopup.classList.remove("flex");
+    }
+
+    openDiscordBtn.addEventListener("click", () => openDiscordIfAllowed(true));
+    closeDiscordX.addEventListener("click", closeDiscordPopup);
+    snoozeDiscordBtn.addEventListener("click", () => {
+      localStorage.setItem(DISCORD_SNOOZE_KEY, String(Date.now() + TWO_HOURS_MS));
+      closeDiscordPopup();
+    });
+
     scriptsGrid.addEventListener("click", (e) => {
-      const card = e.target.closest("[data-id]");
-      if (!card) return;
-      const found = SCRIPTS.find(s => s.id === Number(card.dataset.id));
+      const btn = e.target.closest("button[data-id]");
+      if (!btn) return;
+      const found = SCRIPTS.find(s => s.id === Number(btn.dataset.id));
       if (found) openVerifyModal(found);
     });
 

@@ -1,666 +1,212 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>cloudhousescript</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-    <style>
-        * {
-            box-sizing: border-box;
-        }
-        html {
-            scroll-behavior: smooth;
-        }
-        body {
-            font-family: 'Inter', system-ui, -apple-system, sans-serif;
-            background-color: #050507;
-            color: #f1f5f9;
-            overflow-x: hidden;
-            margin: 0;
-        }
-        code, pre, .font-mono {
-            font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
-        }
-
-        /* Dark Liquid Glass Surfaces */
-        .liquid-glass {
-            background: rgba(8, 8, 10, 0.96);
-            backdrop-filter: blur(22px) saturate(140%);
-            -webkit-backdrop-filter: blur(22px) saturate(140%);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            box-shadow:
-                inset 0 1px 0 rgba(255, 255, 255, 0.08),
-                0 24px 60px -20px rgba(0, 0, 0, 0.95);
-        }
-
-        .hero-glow {
-            background:
-                radial-gradient(circle at 18% 15%, rgba(255, 255, 255, 0.05), transparent 50%),
-                linear-gradient(160deg, #0b0b0e, #050507);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
-        }
-
-        .glass-card {
-            background: #0a0a0d;
-            border: 1px solid rgba(255, 255, 255, 0.09);
-            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
-            position: relative;
-            overflow: hidden;
-            transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, background 0.3s ease, box-shadow 0.32s ease;
-        }
-        .glass-card::after {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(115deg, transparent 25%, rgba(255, 255, 255, 0.09) 48%, transparent 72%);
-            transform: translateX(-130%);
-            transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
-            pointer-events: none;
-        }
-        .glass-card:hover {
-            transform: translateY(-4px) scale(1.015);
-            background: #111116;
-            border-color: rgba(129, 140, 248, 0.42);
-            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 18px 36px -16px rgba(99, 102, 241, 0.35);
-        }
-        .glass-card:hover::after {
-            transform: translateX(130%);
-        }
-        .hero-glow::before {
-            content: '';
-            position: absolute;
-            inset: -1px;
-            border-radius: inherit;
-            background: linear-gradient(120deg, transparent 20%, rgba(129, 140, 248, 0.14) 50%, rgba(56, 189, 248, 0.12) 60%, transparent 82%);
-            background-size: 220% 220%;
-            animation: heroShimmer 7s ease-in-out infinite;
-            pointer-events: none;
-        }
-        @keyframes heroShimmer {
-            0%, 100% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-        }
-        .glass-card:hover {
-            transform: translateY(-2px);
-            background: #101014;
-            border-color: rgba(255, 255, 255, 0.24);
-        }
-
-        .nav-pill {
-            background: #111115;
-            border: 1px solid rgba(255, 255, 255, 0.16);
-        }
-
-        /* Popup Backdrop */
-        .popup-backdrop {
-            background: rgba(0, 0, 0, 0.94);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-        }
-        .popup-card {
-            animation: popupZoomIn 0.24s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-            transition: max-width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
-        }
-        .popup-card.expanded {
-            max-width: 52rem;
-        }
-        @keyframes popupZoomIn {
-            from { opacity: 0; transform: scale(0.96) translateY(10px); }
-            to { opacity: 1; transform: scale(1) translateY(0); }
-        }
-        /* Focus shift from Fingerprint -> Slider */
-        .verify-stage-panel {
-            transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease, border-color 0.35s ease;
-        }
-        .verify-stage-panel.is-locked {
-            opacity: 0.38;
-            filter: grayscale(0.6);
-            pointer-events: none;
-            transform: scale(0.98);
-        }
-        .verify-stage-panel.is-active {
-            opacity: 1;
-            filter: none;
-            pointer-events: auto;
-            border-color: rgba(255, 255, 255, 0.22);
-            transform: scale(1);
-        }
-        .verify-stage-panel.is-done {
-            opacity: 0.55;
-            border-color: rgba(56, 189, 248, 0.35);
-            transform: scale(0.98);
-        }
-        .verify-stage-panel.is-locked {
-            opacity: 0.42;
-            filter: grayscale(0.45);
-            pointer-events: none;
-            transform: translateY(14px) scale(0.97);
-        }
-        .verify-stage-panel.is-active {
-            opacity: 1;
-            filter: none;
-            pointer-events: auto;
-            transform: translateY(0) scale(1);
-        }
-        .verify-stage-panel.is-done {
-            opacity: 0.55;
-            transform: translateX(-24px) scale(0.95);
-        }
-        .popup-card {
-            animation: popupZoomIn 0.26s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-            transition: max-width 0.45s cubic-bezier(0.22, 1, 0.36, 1), padding 0.4s ease;
-        }
-        .popup-card.expanded {
-            max-width: 42rem;
-        }
-        @keyframes popupZoomIn {
-            from { opacity: 0; transform: scale(0.93) translateY(12px); }
-            to { opacity: 1; transform: scale(1) translateY(0); }
-        }
-
-        /* Fingerprint Scan Line */
-        @keyframes scanMove {
-            0% { top: 14%; opacity: 0; }
-            20% { opacity: 1; }
-            80% { opacity: 1; }
-            100% { top: 86%; opacity: 0; }
-        }
-        .scan-line {
-            animation: scanMove 1.25s ease-in-out infinite;
-        }
-
-        @keyframes fpRipple {
-            0% { transform: scale(0.9); opacity: 0.9; }
-            100% { transform: scale(1.55); opacity: 0; }
-        }
-        .fp-ripple-active {
-            animation: fpRipple 0.6s ease-out forwards;
-        }
-
-        @keyframes arrowSlide {
-            0%, 100% { transform: translateX(0); opacity: 0.65; }
-            50% { transform: translateX(6px); opacity: 1; }
-        }
-        .arrow-nudge {
-            animation: arrowSlide 1.3s ease-in-out infinite;
-        }
-
-        /* Smooth Spinner (no innerHTML recreation) */
-        @keyframes spinSmooth {
-            to { transform: rotate(360deg); }
-        }
-        .spinner-ring {
-            width: 18px;
-            height: 18px;
-            border-radius: 9999px;
-            border: 2.5px solid rgba(148, 163, 184, 0.25);
-            border-top-color: #38bdf8;
-            animation: spinSmooth 0.8s linear infinite;
-            flex-shrink: 0;
-        }
-
-        /* Reveal Script Box */
-        .script-reveal-wrap {
-            display: grid;
-            grid-template-rows: 0fr;
-            opacity: 0;
-            transition: grid-template-rows 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
-        }
-        .script-reveal-wrap.open {
-            grid-template-rows: 1fr;
-            opacity: 1;
-        }
-        .script-reveal-inner {
-            overflow: hidden;
-        }
-
-        /* Subtle Lua Syntax Highlight */
-        .lua-kw { color: #c084fc; }
-        .lua-fn { color: #38bdf8; }
-        .lua-str { color: #a5f3fc; }
-        .lua-num { color: #fbbf24; }
-
-        /* Smooth Fade/Slide-Up Entrance Animations */
-        @keyframes fadeSlideUp {
-            from { opacity: 0; transform: translateY(14px) scale(0.98); }
-            to { opacity: 1; transform: translateY(0) scale(1); }
-        }
-        .animate-fade-up {
-            animation: fadeSlideUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
-        }
-        .script-card-anim {
-            opacity: 0;
-            animation: fadeSlideUp 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-        }
-        @keyframes pageEnter {
-            from { opacity: 0; transform: translateY(18px) scale(0.99); }
-            to { opacity: 1; transform: translateY(0) scale(1); }
-        }
-        .page-enter {
-            animation: pageEnter 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-        }
-        @keyframes floatIcon {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-3px); }
-        }
-        .float-icon {
-            animation: floatIcon 2.8s ease-in-out infinite;
-        }
-        @keyframes stepEnter {
-            from { opacity: 0; transform: translateY(16px) scale(0.96); }
-            to { opacity: 1; transform: translateY(0) scale(1); }
-        }
-        .step-enter {
-            animation: stepEnter 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-        }
-        @keyframes padPulse {
-            0%, 100% { box-shadow: 0 0 24px rgba(99, 102, 241, 0.25); }
-            50% { box-shadow: 0 0 38px rgba(56, 189, 248, 0.45); }
-        }
-        #fingerprintPad {
-            animation: padPulse 2.6s ease-in-out infinite;
-        }
-        @keyframes splashPop {
-            0% { opacity: 0; transform: scale(0.72) rotate(-6deg); }
-            35% { opacity: 1; transform: scale(1.06) rotate(0deg); }
-            75% { opacity: 1; transform: scale(1); }
-            100% { opacity: 0; transform: scale(1.12); }
-        }
-        .splash-logo-anim {
-            animation: splashPop 1.15s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>cloudhousescript</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --bg: #050507;
+      --card: #0c0e13;
+      --border: rgba(255, 255, 255, 0.08);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: #f4f6fb;
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      min-height: 100vh;
+    }
+    .script-card {
+      background: linear-gradient(180deg, rgba(16,19,27,0.95), rgba(8,10,14,0.95));
+      border: 1px solid var(--border);
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .script-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(52, 211, 153, 0.45);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+    }
+    #fpWhiteFill {
+      clip-path: inset(100% 0 0 0);
+      will-change: clip-path;
+    }
+    .spinner-ring {
+      width: 14px;
+      height: 14px;
+      border: 2px solid rgba(255, 255, 255, 0.2);
+      border-top-color: #34d399;
+      border-radius: 9999px;
+      animation: spin 0.75s linear infinite;
+      flex-shrink: 0;
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+    .locked-panel {
+      opacity: 0.38;
+      pointer-events: none;
+      filter: grayscale(0.5);
+    }
+    pre {
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+  </style>
 </head>
-<body class="min-h-screen flex flex-col selection:bg-indigo-500/30 selection:text-indigo-200">
-    <!-- Header -->
-    <header class="sticky top-0 z-30 border-b border-white/10 bg-[#050507]/90 backdrop-blur-2xl">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
-            <a href="#top" class="flex items-center gap-2.5 group shrink-0">
-                <div class="w-9 h-9 rounded-xl liquid-glass border border-indigo-400/35 flex items-center justify-center text-base shadow-[0_0_24px_rgba(99,102,241,0.28)]">
-                    ⚡
-                </div>
-                <span class="text-lg sm:text-xl font-extrabold tracking-tight text-white group-hover:text-indigo-200 transition-colors">
-                    cloudhouse<span class="text-indigo-400">script</span>
-                </span>
-            </a>
-
-            <nav class="hidden md:flex items-center gap-6 text-xs sm:text-sm font-medium text-slate-300">
-                <a href="#top" class="hover:text-white transition-colors">Trang Chủ</a>
-                <a href="#scripts" class="hover:text-white transition-colors">Kho Scripts</a>
-            </nav>
+<body class="antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
+  <header class="sticky top-0 z-30 border-b border-white/10 bg-black/95 backdrop-blur-md">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5">
+      <div class="flex items-center gap-3">
+        <div class="flex h-9 w-9 items-center justify-center rounded-xl border border-emerald-400/30 bg-emerald-500/15 text-sm font-bold text-emerald-300">
+          CH
         </div>
-    </header>
+        <h1 class="text-base font-bold tracking-tight text-white">cloudhousescript</h1>
+      </div>
+      <button id="openDiscordBtn" type="button" class="rounded-lg border border-indigo-400/30 bg-indigo-500/15 px-3 py-1.5 text-xs font-semibold text-indigo-200 hover:bg-indigo-500/25 transition">
+        Discord
+      </button>
+    </div>
+  </header>
 
-    <!-- Main Content -->
-    <main id="top" class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-8">
-        <!-- Hero Layout -->
-        <section class="animate-fade-up">
-            <div class="hero-glow rounded-3xl p-6 sm:p-10 text-left flex flex-col justify-center space-y-5 relative overflow-hidden">
-                <div class="inline-flex w-fit items-center gap-2 px-4 py-1.5 rounded-full liquid-glass border border-indigo-400/35 text-indigo-200 text-xs font-bold tracking-wider uppercase">
-                    <span class="float-icon">🛡️</span>
-                    <span>KHO SCRIPT</span>
-                </div>
+  <main id="mainListView" class="mx-auto max-w-6xl px-4 py-6">
+    <div class="mb-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+      <h2 class="text-lg font-bold text-white">Danh sách Script</h2>
+      <input id="searchInput" type="text" placeholder="Tìm script..." class="w-full sm:w-64 rounded-xl border border-white/10 bg-[#0c0e13] px-3.5 py-2 text-sm text-white placeholder-zinc-500 focus:border-emerald-400/50 focus:outline-none" />
+    </div>
+    <div id="scriptsGrid" class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3"></div>
+  </main>
 
-                <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-tight">
-                    Tìm kịch bản Blox Fruits
-                </h1>
-
-                <p class="text-sm sm:text-base text-slate-300/75 max-w-xl">
-                    Chọn script Blox Fruits mới mỗi ngày cho hub yêu thích của bạn.
-                </p>
-
-                <div class="w-full pt-1">
-                    <div class="relative flex items-center">
-                        <svg class="w-5 h-5 text-indigo-300/80 absolute left-4 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z"></path>
-                        </svg>
-                        <input
-                            id="searchInput"
-                            type="text"
-                            placeholder="Tìm kiếm script (vd: Redz Hub, Quantum Onyx, Teddy...)"
-                            class="w-full pl-12 pr-4 py-3.5 rounded-2xl bg-[#070910]/85 border border-white/15 text-sm sm:text-base text-white placeholder-slate-400/70 focus:outline-none focus:border-indigo-400 focus:ring-2 focus:ring-indigo-400/25 transition-all"
-                        />
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Script Grid -->
-        <section id="scripts" aria-label="Danh sách script" class="space-y-4">
-            <div class="flex items-center justify-between">
-                <h2 class="text-lg sm:text-xl font-extrabold text-white tracking-tight">Kho Script</h2>
-                <span id="scriptCountBadge" class="text-xs font-mono text-slate-400">12</span>
-            </div>
-            <div id="scriptGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
-            <div id="emptyState" class="hidden text-center py-14 rounded-2xl glass-card mt-4">
-                <p class="text-slate-300 font-medium">Không tìm thấy script phù hợp với từ khóa của bạn.</p>
-            </div>
-        </section>
-    </main>
-
-    <!-- Footer -->
-    <footer class="border-t border-white/10 py-6 text-center text-xs text-slate-400">
-        © 2026 cloudhousescript
-    </footer>
-
-    <!-- Popup Security Modal -->
-    <div id="verifyPopup" class="fixed inset-0 z-50 hidden popup-backdrop flex items-stretch justify-center p-0 sm:p-4">
-        <div id="popupCard" class="popup-card liquid-glass w-full min-h-screen sm:min-h-[calc(100vh-2rem)] sm:rounded-3xl p-5 sm:p-8 relative overflow-y-auto flex flex-col">
-            <!-- Top Bar -->
-            <div class="flex items-center justify-between gap-3 pb-4 border-b border-white/10 shrink-0">
-                <div class="flex items-center gap-2.5 min-w-0">
-                    <h3 id="modalScriptTitle" class="text-base sm:text-xl font-extrabold text-white truncate">
-                        Script Name
-                    </h3>
-                </div>
-                <button
-                    id="closePopupBtn"
-                    type="button"
-                    aria-label="Đóng"
-                    class="w-10 h-10 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 flex items-center justify-center text-slate-200 transition-colors cursor-pointer shrink-0"
-                >
-                    ✕
-                </button>
-            </div>
-
-            <!-- Staggered Steps: Fingerprint (left) -> Slide (right) -->
-            <div id="verifyStagesWrap" class="flex-1 w-full max-w-md mx-auto flex items-center justify-center py-8">
-                <!-- Step 1: Fingerprint (1/2) -->
-                <div id="stepFingerprint" class="verify-stage-panel is-active w-full rounded-2xl bg-[#0b0b0e] border border-white/10 p-6 sm:p-7 flex flex-col items-center text-center space-y-5">
-                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-xs font-mono font-bold text-slate-200">
-                        <span>1/2</span>
-                    </div>
-
-                    <div class="space-y-1">
-                        <h4 class="text-xl font-extrabold text-white">Quét vân tay</h4>
-                        <p id="fpHint" class="text-xs sm:text-sm text-slate-300/80 min-h-[1.25rem]"></p>
-                    </div>
-
-                    <div class="relative flex items-center justify-center">
-                        <div id="fpRipple" class="hidden absolute w-28 h-28 rounded-full border-2 border-indigo-400 pointer-events-none"></div>
-                        <svg class="w-32 h-32 -rotate-90" viewBox="0 0 120 120">
-                            <circle cx="60" cy="60" r="52" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="6"></circle>
-                            <circle
-                                id="fpProgressCircle"
-                                cx="60" cy="60" r="52"
-                                fill="none"
-                                stroke="url(#fpGrad)"
-                                stroke-width="6"
-                                stroke-linecap="round"
-                                stroke-dasharray="326.73"
-                                stroke-dashoffset="326.73"
-                            ></circle>
-                            <defs>
-                                <linearGradient id="fpGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                                    <stop offset="0%" stop-color="#818cf8"></stop>
-                                    <stop offset="100%" stop-color="#38bdf8"></stop>
-                                </linearGradient>
-                            </defs>
-                        </svg>
-
-                        <button
-                            id="fingerprintPad"
-                            type="button"
-                            aria-label="Giữ vân tay"
-                            class="absolute w-24 h-24 rounded-full bg-[#0a0f1d] border border-indigo-400/40 flex items-center justify-center overflow-hidden select-none touch-none cursor-pointer transition-transform duration-150 shadow-[0_0_30px_rgba(99,102,241,0.28)]"
-                        >
-                            <div id="fpScanLine" class="hidden scan-line absolute left-2 right-2 h-0.5 bg-gradient-to-r from-transparent via-white to-transparent shadow-[0_0_12px_#ffffff]"></div>
-                            <!-- Base Dim Fingerprint -->
-                            <div id="fpIcon" class="relative w-12 h-12">
-                                <svg class="w-12 h-12 text-indigo-300/30" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 11c0 3.517-1.009 6.799-2.753 9.571m-3.44-2.04l.054-.09A13.916 13.916 0 008 11a4 4 0 118 0c0 1.017-.07 2.019-.203 3m-2.118 6.844A21.88 21.88 0 0015.171 17m3.839 1.132c.645-2.266.99-4.659.99-7.132A8 8 0 008 4.07M3 15.364c.64-1.319 1-2.8 1-4.364 0-1.457.39-2.823 1.07-4"></path>
-                                </svg>
-                                <!-- White Glowing Fill Layer revealed gradually from bottom to top -->
-                                <div id="fpWhiteFill" class="absolute inset-0 overflow-hidden" style="clip-path: inset(100% 0 0 0);">
-                                    <svg class="w-12 h-12 text-white drop-shadow-[0_0_6px_rgba(255,255,255,0.9)]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 11c0 3.517-1.009 6.799-2.753 9.571m-3.44-2.04l.054-.09A13.916 13.916 0 008 11a4 4 0 118 0c0 1.017-.07 2.019-.203 3m-2.118 6.844A21.88 21.88 0 0015.171 17m3.839 1.132c.645-2.266.99-4.659.99-7.132A8 8 0 008 4.07M3 15.364c.64-1.319 1-2.8 1-4.364 0-1.457.39-2.823 1.07-4"></path>
-                                    </svg>
-                                </div>
-                            </div>
-                            <svg id="fpCheckIcon" class="hidden w-12 h-12 text-sky-300" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
-                            </svg>
-                        </button>
-                    </div>
-
-                    <div class="w-full max-w-xs hidden">
-                        <div class="flex items-center justify-between text-xs font-mono text-slate-300">
-                            <span id="fpPercentText">0%</span>
-                            <span id="fpTimerText">2.0</span>
-                        </div>
-                        <div class="w-full h-2 rounded-full bg-white/10 overflow-hidden">
-                            <div id="fpBar" class="h-full w-0 rounded-full bg-gradient-to-r from-indigo-500 to-sky-400 transition-[width] duration-75"></div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Step 2: Slide to Verify (2/2) -->
-                <div id="stepSlider" class="hidden verify-stage-panel is-active w-full rounded-2xl bg-[#0b0b0e] border border-white/10 p-6 sm:p-7 flex-col items-center text-center space-y-5">
-                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-xs font-mono font-bold text-slate-200">
-                        <span>2/2</span>
-                    </div>
-
-                    <div class="space-y-1">
-                        <h4 class="text-xl font-extrabold text-white">Kéo mảnh ghép vào đúng chỗ</h4>
-                        <p id="sliderHint" class="text-xs sm:text-sm text-slate-300/80">Hoàn thành vân tay trước để mở khóa</p>
-                    </div>
-
-                    <!-- Puzzle Box -->
-                    <div id="puzzleBox" class="relative w-full h-36 rounded-2xl overflow-hidden border border-white/15 bg-[#070a13] select-none shadow-inner">
-                        <!-- Dynamic SVG Background -->
-                        <div id="puzzleBgLayer" class="w-full h-full"></div>
-                        <!-- Target Cutout Hole -->
-                        <div
-                            id="puzzleTarget"
-                            class="absolute w-11 h-11 rounded-xl bg-black/80 border-2 border-dashed border-sky-300/85 shadow-[inset_0_0_12px_rgba(0,0,0,0.95)] pointer-events-none"
-                            style="top: 46px; left: 180px;"
-                        ></div>
-                        <!-- Movable Puzzle Piece (cropped from the same background image) -->
-                        <div
-                            id="puzzlePiece"
-                            class="absolute w-11 h-11 rounded-xl overflow-hidden border-2 border-sky-300 shadow-[0_0_18px_rgba(56,189,248,0.65)] pointer-events-none"
-                            style="top: 46px; left: 6px;"
-                        >
-                            <div id="puzzlePieceImg" class="absolute pointer-events-none"></div>
-                        </div>
-                    </div>
-
-                    <div id="sliderTrack" class="relative w-full h-14 rounded-2xl bg-[#070a13] border border-white/15 p-1.5 select-none touch-none overflow-hidden">
-                        <div id="sliderFill" class="h-full w-0 rounded-xl bg-gradient-to-r from-indigo-500/45 to-sky-400/55"></div>
-                        <div id="sliderText" class="absolute inset-0 flex items-center justify-center text-xs sm:text-sm font-bold text-slate-200 pointer-events-none gap-1.5">
-                            <span>Kéo qua phải</span>
-                            <span class="arrow-nudge text-sky-300">→</span>
-                        </div>
-                        <button
-                            id="sliderHandle"
-                            type="button"
-                            aria-label="Kéo để xác minh"
-                            class="absolute top-1.5 left-1.5 w-11 h-11 rounded-xl bg-gradient-to-br from-indigo-400 to-sky-400 text-slate-950 font-black flex items-center justify-center shadow-[0_0_20px_rgba(56,189,248,0.45)] cursor-grab active:cursor-grabbing"
-                        >
-                            →
-                        </button>
-                    </div>
-
-                    <div id="sliderStatusBox" class="hidden items-center justify-center gap-2.5 px-4 py-2.5 rounded-2xl bg-white/5 border border-white/10 text-xs font-mono text-sky-200">
-                        <div class="spinner-ring"></div>
-                        <span id="sliderCountText">0.0</span>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Step 3: Redirect Success & Get Script -->
-            <div id="stepSuccess" class="hidden flex-1 w-full max-w-2xl mx-auto py-8 flex-col items-center justify-center text-center space-y-5">
-                <div class="w-16 h-16 rounded-2xl bg-sky-500/15 border border-sky-400/35 flex items-center justify-center text-sky-300">
-                    <svg class="w-9 h-9" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
-                    </svg>
-                </div>
-
-                <div class="space-y-1">
-                    <h4 class="text-lg font-extrabold text-white">Thành công đang chuyển hướng</h4>
-                    <p class="text-xs text-slate-400">Xác minh hoàn tất, sẵn sàng nhận mã</p>
-                </div>
-
-                <button
-                    id="getScriptBtn"
-                    type="button"
-                    class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-indigo-500 to-sky-400 hover:from-indigo-400 hover:to-sky-300 text-slate-950 font-extrabold text-sm shadow-[0_0_24px_rgba(99,102,241,0.35)] transition-all active:scale-95 cursor-pointer"
-                >
-                    📜 Lấy Script
-                </button>
-
-                <div id="scriptRevealWrap" class="script-reveal-wrap w-full text-left">
-                    <div class="script-reveal-inner space-y-3 pt-1">
-                        <div class="rounded-2xl bg-[#05070e] border border-white/15 p-3.5 max-h-52 overflow-auto">
-                            <pre id="scriptCodeOutput" class="text-xs leading-relaxed text-slate-200 whitespace-pre-wrap break-all"></pre>
-                        </div>
-                        <div class="flex items-center gap-2.5">
-                            <button
-                                id="copyScriptBtn"
-                                type="button"
-                                class="flex-1 py-2.5 px-4 rounded-xl bg-indigo-500 hover:bg-indigo-400 text-white font-bold text-xs sm:text-sm transition-colors cursor-pointer"
-                            >
-                                📜 Copy Script
-                            </button>
-                            <button
-                                id="backToListBtn"
-                                type="button"
-                                class="py-2.5 px-3.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-slate-200 font-semibold text-xs sm:text-sm transition-colors cursor-pointer"
-                            >
-                                Đóng
-                            </button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
+  <div id="verifyModal" class="fixed inset-0 z-50 hidden flex-col bg-[#050507]">
+    <div class="flex items-center justify-between border-b border-white/10 bg-black px-5 py-3.5">
+      <div>
+        <h3 id="verifyTitle" class="text-sm font-bold text-white">Xác thực</h3>
+        <p id="verifySubtitle" class="text-[11px] text-zinc-400">Hoàn thành bước 1/2 để mở khóa bước 2/2</p>
+      </div>
+      <button id="closeVerifyBtn" type="button" class="rounded-lg border border-white/10 px-2.5 py-1 text-xs text-zinc-300 hover:bg-white/10 hover:text-white">✕</button>
     </div>
 
-    <!-- Dedicated Full-Screen Script Tab View -->
-    <div id="scriptPageView" class="fixed inset-0 z-[55] hidden bg-[#050507] text-slate-100 flex-col overflow-y-auto">
-        <header class="sticky top-0 z-10 border-b border-white/10 bg-[#050507]/95 backdrop-blur-xl">
-            <div class="max-w-4xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
-                <button
-                    id="scriptTabBackBtn"
-                    type="button"
-                    class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-xs sm:text-sm font-semibold text-white transition-all active:scale-95 cursor-pointer"
-                >
-                    ← Quay lại
-                </button>
-                <div class="flex items-center gap-2">
-                    <button
-                        id="scriptPageCloseBtn"
-                        type="button"
-                        aria-label="Đóng"
-                        class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 flex items-center justify-center text-slate-200 transition-colors cursor-pointer"
-                    >
-                        ✕
-                    </button>
-                </div>
-            </div>
-        </header>
-
-        <main class="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-6 page-enter">
-            <div class="space-y-2">
-                <div class="flex items-center gap-3">
-                    <span id="scriptPageIcon" class="w-11 h-11 rounded-2xl bg-white/10 border border-white/15 flex items-center justify-center text-2xl float-icon">⚡</span>
-                    <h2 id="scriptPageTitle" class="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">Script Name</h2>
-                </div>
-                <p class="text-xs sm:text-sm text-slate-400">Sao chép toàn bộ mã bên dưới để sử dụng.</p>
-            </div>
-
-            <div class="rounded-2xl bg-[#0a0a0d] border border-white/15 p-4 sm:p-5 overflow-auto max-h-[60vh]">
-                <pre id="scriptPageCodeOutput" class="text-xs sm:text-sm leading-relaxed text-slate-200 whitespace-pre-wrap break-all font-mono"></pre>
-            </div>
-
-            <div class="flex flex-wrap items-center gap-3">
-                <button
-                    id="scriptPageCopyBtn"
-                    type="button"
-                    class="w-full px-6 py-3.5 rounded-xl bg-gradient-to-r from-emerald-500 to-green-400 hover:from-emerald-400 hover:to-green-300 text-slate-950 font-extrabold text-sm shadow-[0_0_24px_rgba(16,185,129,0.35)] transition-all active:scale-95 cursor-pointer"
-                >
-                    📜 Copy Script
-                </button>
-            </div>
-        </main>
-    </div>
-
-    <!-- Discord Announcement Popup Modal -->
-    <div id="discordPopup" class="fixed inset-0 z-[70] hidden popup-backdrop items-center justify-center p-4">
-        <div class="popup-card liquid-glass w-full max-w-md rounded-3xl p-6 sm:p-7 relative space-y-5 text-center border border-indigo-400/25">
-            <button
-                id="closeDiscordPopupBtn"
-                type="button"
-                aria-label="Đóng"
-                class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 flex items-center justify-center text-slate-200 transition-colors cursor-pointer absolute top-4 right-4"
-            >
-                ✕
+    <div class="mx-auto flex w-full max-w-4xl flex-1 flex-col justify-center gap-6 px-4 py-8">
+      <div id="verifyStepsGrid" class="grid grid-cols-1 gap-6 md:grid-cols-2 items-center">
+        <div id="stepFingerprintCard" class="rounded-2xl border border-white/10 bg-[#0c0e13] p-6 transition-all duration-300">
+          <div class="mb-4 flex items-center justify-between">
+            <span class="rounded-md bg-white/10 px-2 py-0.5 text-[11px] font-semibold text-zinc-200">1/2</span>
+            <span id="fpStatusText" class="text-xs text-zinc-400">Nhấn giữ vân tay</span>
+          </div>
+          <div class="flex flex-col items-center py-3">
+            <button id="fpBtn" type="button" class="relative flex h-32 w-32 items-center justify-center rounded-full border border-white/15 bg-[#050507] select-none touch-none focus:outline-none">
+              <svg viewBox="0 0 64 64" class="h-16 w-16 text-zinc-600" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                <path d="M20 26a12 12 0 0 1 24 0v9c0 8-3 15-8 20" />
+                <path d="M25 26a7 7 0 0 1 14 0v10c0 6-2 11-5 15" />
+                <path d="M15 31c0 10-2 17-6 22" />
+                <path d="M49 30c0 11-3 19-8 25" />
+                <path d="M32 27v11c0 5-1 9-4 13" />
+              </svg>
+              <div id="fpWhiteFill" class="pointer-events-none absolute inset-0 flex items-center justify-center">
+                <svg viewBox="0 0 64 64" class="h-16 w-16 text-white drop-shadow-[0_0_12px_rgba(255,255,255,0.9)]" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+                  <path d="M20 26a12 12 0 0 1 24 0v9c0 8-3 15-8 20" />
+                  <path d="M25 26a7 7 0 0 1 14 0v10c0 6-2 11-5 15" />
+                  <path d="M15 31c0 10-2 17-6 22" />
+                  <path d="M49 30c0 11-3 19-8 25" />
+                  <path d="M32 27v11c0 5-1 9-4 13" />
+                </svg>
+              </div>
             </button>
-
-            <div class="w-14 h-14 rounded-2xl bg-indigo-500/20 border border-indigo-400/35 flex items-center justify-center text-2xl mx-auto">
-                💬
-            </div>
-
-            <div class="space-y-1.5">
-                <h3 class="text-xl font-extrabold text-white">tham gia server discord ngay</h3>
-                <p class="text-xs sm:text-sm text-slate-300/80">Nhận cập nhật script mới, hỗ trợ và thông báo nhanh nhất.</p>
-            </div>
-
-            <div class="flex flex-col gap-2.5 pt-1">
-                <a
-                    href="https://discord.gg/GMGq6Sz98N"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-indigo-500 to-sky-400 hover:from-indigo-400 hover:to-sky-300 text-slate-950 font-extrabold text-sm shadow-[0_0_24px_rgba(99,102,241,0.35)] transition-all active:scale-95"
-                >
-                    Tham gia server
-                </a>
-                <button
-                    id="muteDiscord2hBtn"
-                    type="button"
-                    class="w-full py-2.5 px-4 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-slate-200 font-semibold text-xs sm:text-sm transition-colors cursor-pointer"
-                >
-                    Tắt thông báo trong 2 giờ
-                </button>
-            </div>
+            <div class="mt-3 text-xs font-semibold text-zinc-300"><span id="fpPercent">0</span>%</div>
+          </div>
         </div>
+
+        <div id="stepSliderCard" class="locked-panel rounded-2xl border border-white/10 bg-[#0c0e13] p-6 transition-all duration-300">
+          <div class="mb-4 flex items-center justify-between">
+            <span class="rounded-md bg-white/10 px-2 py-0.5 text-[11px] font-semibold text-zinc-200">2/2</span>
+            <span id="sliderLockBadge" class="text-xs text-zinc-500">Chưa mở khóa</span>
+          </div>
+          <div class="space-y-4">
+            <p class="text-xs text-zinc-300">Kéo thanh trượt tới cuối rồi <strong class="text-white">thả tay ra</strong> để xác minh.</p>
+            <input id="humanSlider" type="range" min="0" max="100" value="0" disabled class="w-full accent-emerald-400 cursor-not-allowed" />
+            <div id="sliderStatusRow" class="flex min-h-[24px] items-center gap-2 text-xs text-zinc-400">
+              <div id="sliderSpinner" class="spinner-ring hidden"></div>
+              <span id="sliderHumanStatus">Đang chờ hoàn thành 1/2...</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="stepSuccess" class="hidden mx-auto w-full max-w-md rounded-2xl border border-emerald-500/30 bg-[#0c0e13] p-6 text-center shadow-2xl">
+        <div class="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-emerald-500/20 text-xl text-emerald-300">✓</div>
+        <h4 class="text-base font-bold text-white">Xác minh thành công</h4>
+        <p class="mt-1 text-xs text-zinc-400">Nhấn nút bên dưới để mở trang script.</p>
+        <button id="openScriptBtn" type="button" class="mt-5 w-full rounded-xl bg-emerald-500 px-5 py-3 text-sm font-bold text-zinc-950 hover:bg-emerald-400 transition">
+          📜 Lấy Script
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <section id="scriptPageView" class="fixed inset-0 z-50 hidden flex-col bg-[#050507]">
+    <div class="flex items-center justify-between border-b border-white/10 bg-black px-4 py-3">
+      <div class="flex items-center gap-3">
+        <button id="backToListBtn" type="button" class="rounded-lg border border-white/10 bg-white/5 px-3 py-1.5 text-xs font-semibold text-zinc-200 hover:bg-white/10 transition">
+          ← Quay lại
+        </button>
+        <div id="scriptPageTitle" class="text-sm font-bold text-white">Script</div>
+      </div>
+      <button id="scriptPageCloseBtn" type="button" class="rounded-lg border border-white/10 px-2.5 py-1.5 text-xs text-zinc-300 hover:bg-white/10">✕</button>
     </div>
 
-    <!-- Toast -->
-    <div id="toast" class="fixed bottom-5 right-5 z-[60] pointer-events-none opacity-0 translate-y-3 transition-all duration-300">
-        <div class="px-4 py-2.5 rounded-xl bg-indigo-500 text-white font-bold text-sm shadow-xl flex items-center gap-2">
-            <span>✓</span>
-            <span id="toastText">Đã copy script!</span>
-        </div>
-    </div>
+    <div class="mx-auto flex w-full max-w-4xl flex-1 flex-col justify-between gap-4 overflow-y-auto px-4 py-5">
+      <div class="flex-1 rounded-2xl border border-white/10 bg-[#0c0e13] p-4">
+        <pre id="scriptPageCodeOutput" class="font-mono text-xs leading-relaxed text-emerald-200"></pre>
+      </div>
 
-    <script>
-        const SCRIPTS = [
-            { id: 1, icon: '⚡', name: 'Zen Hub', code: 'loadstring(game:HttpGet("https://flowauth.net/v1/loaders/zenhubbloxfruit.lua"))()' },
-            { id: 2, icon: '🔥', name: 'Redz Hub', code: 'loadstring(game:HttpGet("https://raw.githubusercontent.com/bloxfruitsnokey/Redz-Hub/refs/heads/main/Redz/christmas.luau"))()' },
-            { id: 3, icon: '🌊', name: 'Aquamarine Hub', code: 'loadstring(game:HttpGet("https://raw.githubusercontent.com/bloxfruitsnokey/Redz/refs/heads/main/Aquamarine/v9.3.luau"))()' },
-            { id: 4, icon: '🔮', name: 'Amethyst Hub', code: 'loadstring(game:HttpGet("https://raw.githubusercontent.com/bloxfruitsnokey/Redz/refs/heads/main/Amethyst/v9.3.luau"))()' },
-            { id: 5, icon: '♦️', name: 'Garnet Hub', code: 'loadstring(game:HttpGet("https://raw.githubusercontent.com/bloxfruitsnokey/Redz/refs/heads/main/Garnet/v9.3.luau"))()' },
-            { id: 6, icon: '💎', name: 'Emerald Hub', code: 'loadstring(game:HttpGet("https://raw.githubusercontent.com/bloxfruitsnokey/Redz/refs/heads/main/Emerald/v9.3.luau"))()' },
-            { id: 7, icon: '🌌', name: 'Quantum Onyx Hub', code: 'loadstring(game:HttpGet("https://raw.githubusercontent.com/flazhy/QuantumOnyx/refs/heads/main/QuantumOnyx.lua"))()' },
-            { id: 8, icon: '🌀', name: 'Blue x hub', code: 'loadstring(game:HttpGet("https://raw.githubusercontent.com/Dev-BlueX/BlueX-Hub/refs/heads/main/Main.lua"))()' },
-            {
-                id: 9,
-                icon: '👑',
-                name: 'Realkid hub',
-                code: `getgenv().Key = ""
+      <button id="copyScriptBtn" type="button" class="w-full rounded-xl bg-emerald-500 px-5 py-3.5 text-sm font-bold text-zinc-950 shadow-lg shadow-emerald-500/20 hover:bg-emerald-400 active:scale-[0.99] transition">
+        📜 Copy Script
+      </button>
+    </div>
+  </section>
+
+  <div id="discordPopup" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4 backdrop-blur-sm">
+    <div class="relative w-full max-w-sm rounded-2xl border border-white/15 bg-[#0c0e13] p-5 shadow-2xl">
+      <button id="closeDiscordX" type="button" aria-label="Đóng" class="absolute right-3.5 top-3.5 rounded-lg p-1.5 text-zinc-400 hover:bg-white/10 hover:text-white">✕</button>
+      <div class="mb-3 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-indigo-500/20 text-xl">💬</div>
+      <h3 class="text-lg font-bold text-white">tham gia server discord ngay</h3>
+      <p class="mt-1 text-xs text-zinc-400">Nhận cập nhật script mới, hỗ trợ và thông báo nhanh nhất.</p>
+      <div class="mt-4 flex flex-col gap-2">
+        <a href="https://discord.gg/GMGq6Sz98N" target="_blank" rel="noopener noreferrer" class="w-full rounded-xl bg-indigo-500 px-4 py-2.5 text-center text-sm font-bold text-white hover:bg-indigo-400 transition">
+          Tham gia server
+        </a>
+        <button id="snoozeDiscordBtn" type="button" class="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-2.5 text-xs font-semibold text-zinc-300 hover:bg-white/10 transition">
+          Tắt thông báo trong 2 giờ
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const DISCORD_SNOOZE_KEY = "chs_discord_snooze_until";
+    const TWO_HOURS_MS = 2 * 60 * 60 * 1000;
+
+    const SCRIPTS = [
+      { id: 1, name: "Zen Hub", code: `loadstring(game:HttpGet("https://flowauth.net/v1/loaders/zenhubbloxfruit.lua"))()` },
+      { id: 2, name: "Redz Hub", code: `loadstring(game:HttpGet("https://raw.githubusercontent.com/realredz/BloxFruits/refs/heads/main/Source.lua"))()` },
+      { id: 3, name: "Aquamarine Hub", code: `loadstring(game:HttpGet("https://raw.githubusercontent.com/Trustmenotshki/inbox/main/Aquamarine.lua"))()` },
+      { id: 4, name: "Amethyst Hub", code: `loadstring(game:HttpGet("https://raw.githubusercontent.com/Trustmenotshki/inbox/main/Amethyst.lua"))()` },
+      { id: 5, name: "Garnet Hub", code: `loadstring(game:HttpGet("https://raw.githubusercontent.com/Trustmenotshki/inbox/main/Garnet.lua"))()` },
+      { id: 6, name: "Emerald Hub", code: `loadstring(game:HttpGet("https://raw.githubusercontent.com/Trustmenotshki/inbox/main/Emerald.lua"))()` },
+      { id: 7, name: "Quantum Onyx Hub", code: `loadstring(game:HttpGet("https://raw.githubusercontent.com/flazhy/QuantumOnyx/refs/heads/main/QuantumOnyx.lua"))()` },
+      { id: 8, name: "Blue x hub", code: `loadstring(game:HttpGet("https://raw.githubusercontent.com/Dev-BlueX/BlueX-Hub/refs/heads/main/Main.lua"))()` },
+      {
+        id: 9,
+        name: "Realkid hub",
+        code: `getgenv().Key = ""
 loadstring(game:HttpGet("https://raw.githubusercontent.com/realkidhub/realkid/refs/heads/main/main.lua"))()`
-            },
-            {
-                id: 10,
-                icon: '⚔️',
-                name: 'Realkid hub kaitun',
-                code: `getgenv().Configs = {
+      },
+      {
+        id: 10,
+        name: "Realkid hub kaitun",
+        code: `getgenv().Configs = {
     ["Key"] = ""; -- Để trống để dùng key đã lưu hoặc nhập qua UI
     ["Quest"] = {
         ["Evo Race V1"] = true;
@@ -715,13 +261,12 @@ loadstring(game:HttpGet("https://raw.githubusercontent.com/realkidhub/realkid/re
     };
 };
 loadstring(game:HttpGet("https://raw.githubusercontent.com/realkidhub/realkid/refs/heads/main/kaitun.lua"))()`
-            },
-            { id: 11, icon: '🧸', name: 'Teddy Hub', code: 'loadstring(game:HttpGet("https://raw.githubusercontent.com/teddyhubdev/diepvy/refs/heads/main/TeddyHub-BF.lua"))()' },
-            {
-                id: 12,
-                icon: '🧸',
-                name: 'Teddy Hub Kaitun',
-                code: `repeat task.wait() until game:IsLoaded() and game.Players.LocalPlayer
+      },
+      { id: 11, name: "Teddy hub", code: `loadstring(game:HttpGet("https://raw.githubusercontent.com/teddyhubdev/diepvy/refs/heads/main/TeddyHub.lua"))()` },
+      {
+        id: 12,
+        name: "Teddy hub kaitun",
+        code: `repeat task.wait() until game:IsLoaded() and game.Players.LocalPlayer
 getgenv().Team = "Pirates" -- "Pirates" or "Marines"
 getgenv().SettingFarm = {
     ["Fruits"] = {
@@ -763,16 +308,15 @@ getgenv().SettingFarm = {
     },
 }
 loadstring(game:HttpGet("https://raw.githubusercontent.com/teddyhubdev/diepvy/refs/heads/main/TeddyHub-kaitunBF.lua"))()`
-            },
-            { id: 13, icon: '🍌', name: 'Banana Hub', code: 'loadstring(game:HttpGet("https://raw.githubusercontent.com/bloxfruitsnokey/Banana/refs/heads/main/Banana/v9.3.luau"))()' },
-            { id: 14, icon: '🌙', name: 'Night Hub', code: 'loadstring(game:HttpGet("https://nighthub.site/loader.lua"))()' },
-            { id: 15, icon: '🧊', name: 'gbZyuu Hub', code: 'loadstring(game:HttpGet("https://raw.githubusercontent.com/kazzzmo/bloxfruits01/refs/heads/main/gbZyuu.lua"))()' },
-            { id: 16, icon: '⚔️', name: 'KS Hub', code: 'loadstring(game:HttpGet("https://raw.githubusercontent.com/flametest08-lgtm/kshub/refs/heads/main/mainbf.txt"))()' },
-            {
-                id: 17,
-                icon: '🛡️',
-                name: 'KS Hub Kaitun',
-                code: `getgenv().Config = {
+      },
+      { id: 13, name: "Banana Hub", code: `loadstring(game:HttpGet("https://raw.githubusercontent.com/bloxfruitsnokey/Banana/refs/heads/main/Banana/v9.3.luau"))()` },
+      { id: 14, name: "Night Hub", code: `loadstring(game:HttpGet("https://nighthub.site/loader.lua"))()` },
+      { id: 15, name: "gbZyuu Hub", code: `loadstring(game:HttpGet("https://raw.githubusercontent.com/kazzzmo/bloxfruits01/refs/heads/main/gbZyuu.lua"))()` },
+      { id: 16, name: "KS Hub", code: `loadstring(game:HttpGet("https://raw.githubusercontent.com/flametest08-lgtm/kshub/refs/heads/main/mainbf.txt"))()` },
+      {
+        id: 17,
+        name: "KS Hub Kaitun",
+        code: `getgenv().Config = {
     Team = "Pirates",
     FastTween = true,
     DoubleDamage = true,
@@ -807,595 +351,258 @@ loadstring(game:HttpGet("https://raw.githubusercontent.com/teddyhubdev/diepvy/re
     WebhookIntervalMinutes = 5
 }
 loadstring(game:HttpGet("https://raw.githubusercontent.com/flametest08-lgtm/kshub/refs/heads/main/kshubkaitun.lua"))()`
-            },
-            { id: 18, icon: '🦊', name: 'Kitsune Hub', code: 'loadstring(game:HttpGet("https://flowauth.net/v1/loaders/kitsunescriptbloxfruitmain.lua"))()' },
-            { id: 19, icon: '🎮', name: 'Min Gaming Hub', code: 'loadstring(game:HttpGet("https://raw.githubusercontent.com/LuaCrack/Min/refs/heads/main/MinXt2Eng"))()' }
-        ];
+      },
+      { id: 18, name: "Kitsune Hub", code: `loadstring(game:HttpGet("https://flowauth.net/v1/loaders/kitsunescriptbloxfruitmain.lua"))()` },
+      { id: 19, name: "Min Gaming Hub", code: `loadstring(game:HttpGet("https://raw.githubusercontent.com/LuaCrack/Min/refs/heads/main/MinXt2Eng"))()` }
+    ];
 
-        const HOLD_DURATION_MS = 2000;
-        const CIRCLE_CIRCUMFERENCE = 2 * Math.PI * 52;
+    const scriptsGrid = document.getElementById("scriptsGrid");
+    const searchInput = document.getElementById("searchInput");
 
-        let activeScript = SCRIPTS[0];
-        let fpRafId = null;
-        let fpProgress = 0;
-        let fpLastTime = null;
-        let isHoldingFp = false;
-        let fpCompleted = false;
+    const verifyModal = document.getElementById("verifyModal");
+    const verifyTitle = document.getElementById("verifyTitle");
+    const verifySubtitle = document.getElementById("verifySubtitle");
+    const closeVerifyBtn = document.getElementById("closeVerifyBtn");
+    const verifyStepsGrid = document.getElementById("verifyStepsGrid");
 
-        let isDraggingSlider = false;
-        let sliderCompleted = false;
-        let sliderStartX = 0;
-        let countRafId = null;
-        let redirectTimer = null;
-        let toastTimer = null;
-        let copyResetTimer = null;
+    const stepFingerprintCard = document.getElementById("stepFingerprintCard");
+    const fpBtn = document.getElementById("fpBtn");
+    const fpWhiteFill = document.getElementById("fpWhiteFill");
+    const fpPercent = document.getElementById("fpPercent");
+    const fpStatusText = document.getElementById("fpStatusText");
 
-        const searchInput = document.getElementById('searchInput');
-        const scriptGrid = document.getElementById('scriptGrid');
-        const scriptCountBadge = document.getElementById('scriptCountBadge');
-        const emptyState = document.getElementById('emptyState');
+    const stepSliderCard = document.getElementById("stepSliderCard");
+    const sliderLockBadge = document.getElementById("sliderLockBadge");
+    const humanSlider = document.getElementById("humanSlider");
+    const sliderSpinner = document.getElementById("sliderSpinner");
+    const sliderHumanStatus = document.getElementById("sliderHumanStatus");
 
-        const verifyPopup = document.getElementById('verifyPopup');
-        const popupCard = document.getElementById('popupCard');
-        const verifyStagesWrap = document.getElementById('verifyStagesWrap');
-        const modalScriptTitle = document.getElementById('modalScriptTitle');
-        const closePopupBtn = document.getElementById('closePopupBtn');
+    const stepSuccess = document.getElementById("stepSuccess");
+    const openScriptBtn = document.getElementById("openScriptBtn");
 
-        const stepFingerprint = document.getElementById('stepFingerprint');
-        const stepSlider = document.getElementById('stepSlider');
-        const stepSuccess = document.getElementById('stepSuccess');
+    const scriptPageView = document.getElementById("scriptPageView");
+    const scriptPageTitle = document.getElementById("scriptPageTitle");
+    const scriptPageCodeOutput = document.getElementById("scriptPageCodeOutput");
+    const backToListBtn = document.getElementById("backToListBtn");
+    const scriptPageCloseBtn = document.getElementById("scriptPageCloseBtn");
+    const copyScriptBtn = document.getElementById("copyScriptBtn");
 
-        const fingerprintPad = document.getElementById('fingerprintPad');
-        const fpProgressCircle = document.getElementById('fpProgressCircle');
-        const fpScanLine = document.getElementById('fpScanLine');
-        const fpIcon = document.getElementById('fpIcon');
-        const fpWhiteFill = document.getElementById('fpWhiteFill');
-        const fpCheckIcon = document.getElementById('fpCheckIcon');
-        const fpRipple = document.getElementById('fpRipple');
-        const fpHint = document.getElementById('fpHint');
-        const fpPercentText = document.getElementById('fpPercentText');
-        const fpTimerText = document.getElementById('fpTimerText');
-        const fpBar = document.getElementById('fpBar');
+    const discordPopup = document.getElementById("discordPopup");
+    const openDiscordBtn = document.getElementById("openDiscordBtn");
+    const closeDiscordX = document.getElementById("closeDiscordX");
+    const snoozeDiscordBtn = document.getElementById("snoozeDiscordBtn");
 
-        const sliderTrack = document.getElementById('sliderTrack');
-        const sliderFill = document.getElementById('sliderFill');
-        const sliderHandle = document.getElementById('sliderHandle');
-        const sliderText = document.getElementById('sliderText');
-        const sliderHint = document.getElementById('sliderHint');
-        const sliderStatusBox = document.getElementById('sliderStatusBox');
-        const sliderCountText = document.getElementById('sliderCountText');
-        const puzzleBox = document.getElementById('puzzleBox');
-        const puzzleBgLayer = document.getElementById('puzzleBgLayer');
-        const puzzleTarget = document.getElementById('puzzleTarget');
-        const puzzlePiece = document.getElementById('puzzlePiece');
-        const puzzlePieceImg = document.getElementById('puzzlePieceImg');
+    let activeScript = null;
+    let fpProgress = 0;
+    let fpHolding = false;
+    let fpDone = false;
+    let fpRaf = null;
+    let sliderRaf = null;
+    let sliderVerifying = false;
+    let copyTimeout = null;
 
-        const getScriptBtn = document.getElementById('getScriptBtn');
-        const scriptRevealWrap = document.getElementById('scriptRevealWrap');
-        const scriptCodeOutput = document.getElementById('scriptCodeOutput');
-        const copyScriptBtn = document.getElementById('copyScriptBtn');
-        const backToListBtn = document.getElementById('backToListBtn');
-        const scriptPageView = document.getElementById('scriptPageView');
+    function renderScripts(filter = "") {
+      const q = filter.trim().toLowerCase();
+      const filtered = SCRIPTS.filter(s => s.name.toLowerCase().includes(q));
+      scriptsGrid.innerHTML = filtered.map(s => `
+        <div class="script-card flex items-center justify-between gap-3 rounded-2xl px-4 py-3.5">
+          <div class="truncate text-sm font-bold text-white">${s.name}</div>
+          <button type="button" data-id="${s.id}" class="shrink-0 rounded-lg border border-emerald-400/35 bg-emerald-500/15 px-3 py-1.5 text-xs font-semibold text-emerald-300 hover:bg-emerald-500 hover:text-zinc-950 transition">
+            Lấy Script ↗
+          </button>
+        </div>
+      `).join("");
+    }
 
-        const PUZZLE_SCENES = [
-            `<svg class="w-full h-full" viewBox="0 0 360 144" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="s1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#0f172a"/><stop offset="50%" stop-color="#1e1b4b"/><stop offset="100%" stop-color="#0c4a6e"/></linearGradient><radialGradient id="g1" cx="78%" cy="28%" r="55%"><stop offset="0%" stop-color="#38bdf8" stop-opacity="0.55"/><stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/></radialGradient></defs><rect width="360" height="144" fill="url(#s1)"/><rect width="360" height="144" fill="url(#g1)"/><circle cx="280" cy="38" r="18" fill="rgba(186,230,253,0.9)"/><path d="M0 112 L55 72 L110 98 L175 48 L245 92 L310 58 L360 88 L360 144 L0 144 Z" fill="rgba(15,23,42,0.8)"/><path d="M0 124 L80 86 L150 114 L220 68 L295 104 L360 76 L360 144 L0 144 Z" fill="rgba(30,41,59,0.7)"/></svg>`,
-            `<svg class="w-full h-full" viewBox="0 0 360 144" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="s2" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#2e1065"/><stop offset="50%" stop-color="#701a75"/><stop offset="100%" stop-color="#ea580c"/></linearGradient></defs><rect width="360" height="144" fill="url(#s2)"/><circle cx="180" cy="72" r="34" fill="#fde047" fill-opacity="0.85"/><path d="M0 96 Q90 68 180 96 T360 96 L360 144 L0 144 Z" fill="#1e1b4b" fill-opacity="0.85"/><path d="M0 116 Q90 92 180 116 T360 116 L360 144 L0 144 Z" fill="#0f172a"/></svg>`,
-            `<svg class="w-full h-full" viewBox="0 0 360 144" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="s3" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#022c22"/><stop offset="55%" stop-color="#065f46"/><stop offset="100%" stop-color="#0f766e"/></linearGradient></defs><rect width="360" height="144" fill="url(#s3)"/><circle cx="72" cy="40" r="22" fill="#a7f3d0" fill-opacity="0.5"/><circle cx="240" cy="95" r="46" fill="#34d399" fill-opacity="0.2"/><path d="M0 108 L64 60 L128 100 L196 42 L268 96 L360 52 L360 144 L0 144 Z" fill="rgba(2,44,34,0.8)"/><g stroke="rgba(255,255,255,0.12)" stroke-width="1"><line x1="0" y1="36" x2="360" y2="36"/><line x1="0" y1="72" x2="360" y2="72"/><line x1="0" y1="108" x2="360" y2="108"/></g></svg>`,
-            `<svg class="w-full h-full" viewBox="0 0 360 144" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="s4" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#090d16"/><stop offset="50%" stop-color="#1e3a8a"/><stop offset="100%" stop-color="#4c1d95"/></linearGradient></defs><rect width="360" height="144" fill="url(#s4)"/><polygon points="40,144 120,36 200,144" fill="rgba(56,189,248,0.28)"/><polygon points="150,144 250,24 350,144" fill="rgba(167,139,250,0.32)"/><circle cx="95" cy="34" r="6" fill="#e0f2fe"/><circle cx="290" cy="42" r="9" fill="#ddd6fe"/><circle cx="195" cy="28" r="4" fill="#fff"/></svg>`
-        ];
-        let lastSceneIdx = -1;
+    function resetVerificationState() {
+      cancelAnimationFrame(fpRaf);
+      cancelAnimationFrame(sliderRaf);
+      fpProgress = 0;
+      fpHolding = false;
+      fpDone = false;
+      sliderVerifying = false;
 
-        let puzzleTargetX = 160;
-        let puzzleTargetY = 46;
-        const PUZZLE_SIZE = 44;
-        const PUZZLE_TOLERANCE_PX = 14;
-        const scriptPageIcon = document.getElementById('scriptPageIcon');
-        const scriptPageTitle = document.getElementById('scriptPageTitle');
-        const scriptPageCodeOutput = document.getElementById('scriptPageCodeOutput');
-        const scriptPageCopyBtn = document.getElementById('scriptPageCopyBtn');
-        const scriptTabBackBtn = document.getElementById('scriptTabBackBtn');
-        const scriptPageCloseBtn = document.getElementById('scriptPageCloseBtn');
-        const discordPopup = document.getElementById('discordPopup');
-        const closeDiscordPopupBtn = document.getElementById('closeDiscordPopupBtn');
-        const muteDiscord2hBtn = document.getElementById('muteDiscord2hBtn');
-        const DISCORD_MUTE_KEY = 'cloudhousescript_discord_mute_until';
-        const TWO_HOURS_MS = 2 * 60 * 60 * 1000;
+      fpPercent.textContent = "0";
+      fpWhiteFill.style.clipPath = "inset(100% 0 0 0)";
+      fpStatusText.textContent = "Nhấn giữ vân tay";
 
-        function isDiscordMuted() {
-            try {
-                const until = Number(localStorage.getItem(DISCORD_MUTE_KEY) || 0);
-                return Date.now() < until;
-            } catch (_) {
-                return false;
-            }
+      stepFingerprintCard.classList.remove("locked-panel");
+      stepSliderCard.classList.add("locked-panel");
+      sliderLockBadge.textContent = "Chưa mở khóa";
+      sliderLockBadge.className = "text-xs text-zinc-500";
+      humanSlider.value = "0";
+      humanSlider.disabled = true;
+      humanSlider.classList.add("cursor-not-allowed");
+      sliderSpinner.classList.add("hidden");
+      sliderHumanStatus.textContent = "Đang chờ hoàn thành 1/2...";
+
+      verifyStepsGrid.classList.remove("hidden");
+      stepSuccess.classList.add("hidden");
+      verifySubtitle.textContent = "Hoàn thành bước 1/2 để mở khóa bước 2/2";
+    }
+
+    function openVerifyModal(script) {
+      activeScript = script;
+      verifyTitle.textContent = script.name;
+      resetVerificationState();
+      verifyModal.classList.remove("hidden");
+      verifyModal.classList.add("flex");
+    }
+
+    function closeVerifyModal() {
+      resetVerificationState();
+      verifyModal.classList.add("hidden");
+      verifyModal.classList.remove("flex");
+    }
+
+    function fpLoop() {
+      if (fpDone) return;
+      if (fpHolding) {
+        fpProgress = Math.min(100, fpProgress + 2.2);
+        fpStatusText.textContent = "Đang xác minh...";
+      } else {
+        fpProgress = Math.max(0, fpProgress - 3.2);
+      }
+
+      fpPercent.textContent = String(Math.floor(fpProgress));
+      fpWhiteFill.style.clipPath = `inset(${100 - fpProgress}% 0 0 0)`;
+
+      if (fpProgress >= 100) {
+        fpDone = true;
+        fpHolding = false;
+        fpStatusText.textContent = "Hoàn thành ✓";
+        stepFingerprintCard.classList.add("locked-panel");
+
+        stepSliderCard.classList.remove("locked-panel");
+        sliderLockBadge.textContent = "Đã mở khóa";
+        sliderLockBadge.className = "text-xs text-emerald-400";
+        humanSlider.disabled = false;
+        humanSlider.classList.remove("cursor-not-allowed");
+        sliderHumanStatus.textContent = "Kéo tới 100% rồi thả tay ra";
+        verifySubtitle.textContent = "Hoàn thành bước 2/2 để lấy script";
+        return;
+      }
+
+      if (fpHolding || fpProgress > 0) {
+        fpRaf = requestAnimationFrame(fpLoop);
+      } else {
+        fpStatusText.textContent = "Nhấn giữ vân tay";
+      }
+    }
+
+    fpBtn.addEventListener("pointerdown", (e) => {
+      e.preventDefault();
+      if (fpDone) return;
+      fpHolding = true;
+      cancelAnimationFrame(fpRaf);
+      fpRaf = requestAnimationFrame(fpLoop);
+    });
+    window.addEventListener("pointerup", () => { fpHolding = false; });
+    window.addEventListener("pointercancel", () => { fpHolding = false; });
+
+    function startSliderVerify() {
+      if (!fpDone || sliderVerifying) return;
+      const val = Number(humanSlider.value);
+      if (val < 98) {
+        sliderHumanStatus.textContent = "Kéo tới cuối thanh (100%) rồi thả tay";
+        return;
+      }
+      sliderVerifying = true;
+      humanSlider.disabled = true;
+      sliderSpinner.classList.remove("hidden");
+
+      const start = performance.now();
+      const duration = 900;
+
+      function tick(now) {
+        const pct = Math.min(100, Math.floor(((now - start) / duration) * 100));
+        sliderHumanStatus.textContent = `Đang xác minh ${pct}%`;
+        if (now - start < duration) {
+          sliderRaf = requestAnimationFrame(tick);
+        } else {
+          sliderSpinner.classList.add("hidden");
+          sliderHumanStatus.textContent = "Hoàn thành ✓";
+          verifyStepsGrid.classList.add("hidden");
+          stepSuccess.classList.remove("hidden");
+          verifySubtitle.textContent = "Sẵn sàng mở script";
         }
+      }
+      sliderRaf = requestAnimationFrame(tick);
+    }
 
-        function openDiscordPopup() {
-            if (isDiscordMuted()) return;
-            discordPopup.classList.remove('hidden');
-            discordPopup.classList.add('flex');
-        }
+    humanSlider.addEventListener("change", startSliderVerify);
+    humanSlider.addEventListener("pointerup", startSliderVerify);
 
-        function closeDiscordPopup() {
-            discordPopup.classList.add('hidden');
-            discordPopup.classList.remove('flex');
-        }
+    openScriptBtn.addEventListener("click", () => {
+      if (!activeScript) return;
+      verifyModal.classList.add("hidden");
+      verifyModal.classList.remove("flex");
+      scriptPageTitle.textContent = activeScript.name;
+      scriptPageCodeOutput.textContent = activeScript.code;
+      copyScriptBtn.textContent = "📜 Copy Script";
+      scriptPageView.classList.remove("hidden");
+      scriptPageView.classList.add("flex");
+      openDiscordIfAllowed(false);
+    });
 
-        function muteDiscordFor2Hours() {
-            try {
-                localStorage.setItem(DISCORD_MUTE_KEY, String(Date.now() + TWO_HOURS_MS));
-            } catch (_) {}
-            closeDiscordPopup();
-            showToast('Đã tắt thông báo trong 2 giờ');
-        }
+    closeVerifyBtn.addEventListener("click", closeVerifyModal);
 
-        function playTransitionSplash(callback) {
-            if (typeof callback === 'function') callback();
-            openDiscordPopup();
-        }
+    function closeScriptPage() {
+      scriptPageView.classList.add("hidden");
+      scriptPageView.classList.remove("flex");
+    }
 
-        function escapeHtml(str) {
-            return String(str)
-                .replace(/&/g, '&amp;')
-                .replace(/</g, '&lt;')
-                .replace(/>/g, '&gt;')
-                .replace(/"/g, '&quot;');
-        }
+    backToListBtn.addEventListener("click", closeScriptPage);
+    scriptPageCloseBtn.addEventListener("click", closeScriptPage);
 
-        function highlightLua(code) {
-            const escaped = escapeHtml(code);
-            const tokens = [];
-            const protectedText = escaped
-                .replace(/("(?:\\.|[^"\\])*")/g, (m) => {
-                    tokens.push(`<span class="lua-str">${m}</span>`);
-                    return `@@TOK${tokens.length - 1}@@`;
-                })
-                .replace(/\b(repeat|until|local|function|end|if|then|else|true|false|and|or|not)\b/g, (m) => {
-                    tokens.push(`<span class="lua-kw">${m}</span>`);
-                    return `@@TOK${tokens.length - 1}@@`;
-                })
-                .replace(/\b(loadstring|HttpGet|task\.wait|getgenv)\b/g, (m) => {
-                    tokens.push(`<span class="lua-fn">${m}</span>`);
-                    return `@@TOK${tokens.length - 1}@@`;
-                })
-                .replace(/\b(\d+(?:\.\d+)?)\b/g, (m) => {
-                    tokens.push(`<span class="lua-num">${m}</span>`);
-                    return `@@TOK${tokens.length - 1}@@`;
-                });
+    copyScriptBtn.addEventListener("click", async () => {
+      const text = scriptPageCodeOutput.textContent || "";
+      try {
+        await navigator.clipboard.writeText(text);
+      } catch {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        ta.remove();
+      }
+      copyScriptBtn.textContent = "✓ Đã copy script!";
+      clearTimeout(copyTimeout);
+      copyTimeout = setTimeout(() => {
+        copyScriptBtn.textContent = "📜 Copy Script";
+      }, 2000);
+    });
 
-            return protectedText.replace(/@@TOK(\d+)@@/g, (_, idx) => tokens[Number(idx)] || '');
-        }
+    function openDiscordIfAllowed(force = false) {
+      const snoozeUntil = Number(localStorage.getItem(DISCORD_SNOOZE_KEY) || 0);
+      if (!force && Date.now() < snoozeUntil) return;
+      discordPopup.classList.remove("hidden");
+      discordPopup.classList.add("flex");
+    }
 
-        function showToast(msg) {
-            const toast = document.getElementById('toast');
-            const toastText = document.getElementById('toastText');
-            toastText.textContent = msg;
-            toast.classList.remove('opacity-0', 'translate-y-3');
-            toast.classList.add('opacity-100', 'translate-y-0');
-            if (toastTimer) clearTimeout(toastTimer);
-            toastTimer = setTimeout(() => {
-                toast.classList.remove('opacity-100', 'translate-y-0');
-                toast.classList.add('opacity-0', 'translate-y-3');
-            }, 2200);
-        }
+    function closeDiscordPopup() {
+      discordPopup.classList.add("hidden");
+      discordPopup.classList.remove("flex");
+    }
 
-        function renderScripts(query = '') {
-            const q = query.trim().toLowerCase();
-            const filtered = SCRIPTS.filter(item => item.name.toLowerCase().includes(q));
-            scriptGrid.innerHTML = '';
-            scriptCountBadge.textContent = String(filtered.length);
+    openDiscordBtn.addEventListener("click", () => openDiscordIfAllowed(true));
+    closeDiscordX.addEventListener("click", closeDiscordPopup);
+    snoozeDiscordBtn.addEventListener("click", () => {
+      localStorage.setItem(DISCORD_SNOOZE_KEY, String(Date.now() + TWO_HOURS_MS));
+      closeDiscordPopup();
+    });
 
-            if (filtered.length === 0) {
-                emptyState.classList.remove('hidden');
-                return;
-            }
-            emptyState.classList.add('hidden');
+    scriptsGrid.addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-id]");
+      if (!btn) return;
+      const found = SCRIPTS.find(s => s.id === Number(btn.dataset.id));
+      if (found) openVerifyModal(found);
+    });
 
-            filtered.forEach((item, index) => {
-                const card = document.createElement('button');
-                card.type = 'button';
-                card.className = 'glass-card script-card-anim rounded-2xl p-5 text-left flex flex-col justify-between gap-4 cursor-pointer group active:scale-[0.98]';
-                card.style.animationDelay = `${Math.min(index * 45, 360)}ms`;
-                card.innerHTML = `
-                    <div class="flex items-center gap-3">
-                        <span class="w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-lg shrink-0 group-hover:scale-110 transition-transform duration-200">${item.icon || '📜'}</span>
-                        <h3 class="text-base font-bold text-white group-hover:text-indigo-300 transition-colors leading-snug">
-                            ${escapeHtml(item.name)}
-                        </h3>
-                    </div>
-                    <div class="w-full py-2.5 px-3 rounded-xl bg-indigo-500/15 border border-indigo-400/35 text-xs font-bold text-indigo-200 flex items-center justify-center gap-1.5 group-hover:bg-indigo-500/25 transition-all">
-                        <span>🚀</span>
-                        <span>Lấy Script ↗</span>
-                    </div>
-                `;
-                card.addEventListener('click', () => openPopup(item));
-                scriptGrid.appendChild(card);
-            });
-        }
+    searchInput.addEventListener("input", (e) => renderScripts(e.target.value));
 
-        function renderFpProgress(progress) {
-            const clamped = Math.max(0, Math.min(1, progress));
-            const pct = Math.round(clamped * 100);
-            const remaining = Math.max(0, (1 - clamped) * (HOLD_DURATION_MS / 1000)).toFixed(1);
-            fpPercentText.textContent = `${pct}%`;
-            fpTimerText.textContent = remaining;
-            fpBar.style.width = `${pct}%`;
-            fpProgressCircle.style.strokeDashoffset = String(CIRCLE_CIRCUMFERENCE * (1 - clamped));
-            if (fpWhiteFill) {
-                fpWhiteFill.style.clipPath = `inset(${100 - pct}% 0 0 0)`;
-            }
-        }
-
-        function fpLoop(now) {
-            if (fpCompleted) {
-                fpRafId = null;
-                return;
-            }
-            const dt = Math.min(100, Math.max(0, now - (fpLastTime || now)));
-            fpLastTime = now;
-
-            if (isHoldingFp) {
-                fpProgress = Math.min(1, fpProgress + dt / HOLD_DURATION_MS);
-            } else {
-                fpProgress = Math.max(0, fpProgress - (dt / HOLD_DURATION_MS) * 1.6);
-            }
-
-            renderFpProgress(fpProgress);
-
-            if (fpProgress >= 1) {
-                fpCompleted = true;
-                isHoldingFp = false;
-                fpRafId = null;
-                fpScanLine.classList.add('hidden');
-                fpIcon.classList.add('hidden');
-                fpCheckIcon.classList.remove('hidden');
-                fpRipple.classList.remove('hidden', 'fp-ripple-active');
-                void fpRipple.offsetWidth;
-                fpRipple.classList.add('fp-ripple-active');
-                fpHint.textContent = 'Xác minh vân tay hoàn tất!';
-
-                setTimeout(() => {
-                    if (verifyPopup.classList.contains('hidden')) return;
-                    stepFingerprint.classList.add('hidden');
-                    stepFingerprint.classList.remove('flex', 'is-active');
-                    stepSlider.classList.remove('hidden', 'step-enter', 'is-locked');
-                    void stepSlider.offsetWidth;
-                    stepSlider.classList.add('flex', 'step-enter', 'is-active');
-                    sliderHint.textContent = 'Kéo mảnh ghép vào đúng vị trí';
-                    randomizePuzzle();
-                }, 420);
-                return;
-            }
-
-            if (!isHoldingFp && fpProgress <= 0) {
-                fpRafId = null;
-                fpHint.textContent = '';
-                return;
-            }
-
-            fpRafId = requestAnimationFrame(fpLoop);
-        }
-
-        function getSliderMaxTravel() {
-            const trackWidth = sliderTrack.getBoundingClientRect().width || 320;
-            const handleWidth = sliderHandle.getBoundingClientRect().width || 44;
-            return Math.max(1, trackWidth - handleWidth - 12);
-        }
-
-        function setSliderPosition(x) {
-            const maxTravel = getSliderMaxTravel();
-            const clampedX = Math.max(0, Math.min(maxTravel, x));
-            sliderHandle.style.transform = `translateX(${clampedX}px)`;
-            sliderFill.style.width = `${clampedX + 22}px`;
-
-            const boxWidth = puzzleBox.getBoundingClientRect().width || 320;
-            const puzzleMaxTravel = Math.max(1, boxWidth - PUZZLE_SIZE - 12);
-            const pieceX = 6 + (clampedX / maxTravel) * puzzleMaxTravel;
-            puzzlePiece.style.transform = `translateX(${pieceX - 6}px)`;
-
-            return { sliderX: clampedX, pieceX };
-        }
-
-        function randomizePuzzle() {
-            const boxRect = puzzleBox.getBoundingClientRect();
-            const boxWidth = boxRect.width || 320;
-            const boxHeight = boxRect.height || 144;
-
-            let sceneIdx = Math.floor(Math.random() * PUZZLE_SCENES.length);
-            if (sceneIdx === lastSceneIdx && PUZZLE_SCENES.length > 1) {
-                sceneIdx = (sceneIdx + 1) % PUZZLE_SCENES.length;
-            }
-            lastSceneIdx = sceneIdx;
-            const sceneSvg = PUZZLE_SCENES[sceneIdx];
-            puzzleBgLayer.innerHTML = sceneSvg;
-
-            const minX = Math.round(boxWidth * 0.35);
-            const maxX = Math.max(minX + 10, Math.round(boxWidth - PUZZLE_SIZE - 22));
-            puzzleTargetX = minX + Math.floor(Math.random() * (maxX - minX + 1));
-
-            const minY = 18;
-            const maxY = Math.max(minY + 10, Math.round(boxHeight - PUZZLE_SIZE - 18));
-            puzzleTargetY = minY + Math.floor(Math.random() * (maxY - minY + 1));
-
-            puzzleTarget.style.left = `${puzzleTargetX}px`;
-            puzzleTarget.style.top = `${puzzleTargetY}px`;
-            puzzlePiece.style.top = `${puzzleTargetY}px`;
-            puzzlePiece.style.left = '6px';
-
-            puzzlePieceImg.style.width = `${boxWidth}px`;
-            puzzlePieceImg.style.height = `${boxHeight}px`;
-            puzzlePieceImg.style.left = `${-puzzleTargetX}px`;
-            puzzlePieceImg.style.top = `${-puzzleTargetY}px`;
-            puzzlePieceImg.innerHTML = sceneSvg;
-
-            sliderHandle.style.transition = 'none';
-            sliderFill.style.transition = 'none';
-            puzzlePiece.style.transition = 'none';
-            setSliderPosition(0);
-            sliderText.innerHTML = '<span>Kéo qua phải</span><span class="arrow-nudge text-sky-300">→</span>';
-            sliderText.style.opacity = '1';
-        }
-
-        function resetPopupState() {
-            if (fpRafId) { cancelAnimationFrame(fpRafId); fpRafId = null; }
-            if (countRafId) { cancelAnimationFrame(countRafId); countRafId = null; }
-            if (redirectTimer) { clearTimeout(redirectTimer); redirectTimer = null; }
-
-            isHoldingFp = false;
-            fpCompleted = false;
-            fpProgress = 0;
-            isDraggingSlider = false;
-            sliderCompleted = false;
-
-            popupCard.classList.remove('expanded');
-            verifyStagesWrap.classList.remove('hidden');
-            verifyStagesWrap.classList.add('flex');
-
-            stepFingerprint.classList.remove('hidden', 'is-done');
-            stepFingerprint.classList.add('flex', 'is-active');
-            stepSlider.classList.add('hidden');
-            stepSlider.classList.remove('flex', 'is-active', 'step-enter');
-            stepSuccess.classList.add('hidden');
-            stepSuccess.classList.remove('flex', 'step-enter');
-
-            fpIcon.classList.remove('hidden');
-            fpCheckIcon.classList.add('hidden');
-            fpScanLine.classList.add('hidden');
-            fpRipple.classList.add('hidden', 'fp-ripple-active');
-            fpHint.textContent = '';
-            renderFpProgress(0);
-
-            sliderStatusBox.classList.add('hidden');
-            sliderStatusBox.classList.remove('flex');
-            sliderCountText.textContent = '0.0';
-            sliderHint.textContent = 'Kéo mảnh ghép vào đúng vị trí';
-            setSliderPosition(0);
-
-            scriptRevealWrap.classList.remove('open');
-            copyScriptBtn.textContent = '📜 Copy Script';
-            scriptPageCopyBtn.textContent = '📜 Copy Script';
-        }
-
-        function openPopup(scriptItem) {
-            activeScript = scriptItem;
-            modalScriptTitle.textContent = scriptItem.name;
-            scriptCodeOutput.innerHTML = highlightLua(scriptItem.code);
-            resetPopupState();
-            verifyPopup.classList.remove('hidden');
-            document.body.style.overflow = 'hidden';
-        }
-
-        function closePopup() {
-            resetPopupState();
-            verifyPopup.classList.add('hidden');
-            document.body.style.overflow = '';
-        }
-
-        function openScriptTabView() {
-            verifyPopup.classList.add('hidden');
-            playTransitionSplash(() => {
-                scriptPageIcon.textContent = activeScript.icon || '⚡';
-                scriptPageTitle.textContent = activeScript.name;
-                scriptPageCodeOutput.innerHTML = highlightLua(activeScript.code);
-                scriptPageCopyBtn.textContent = '📜 Copy Script';
-                scriptPageView.classList.remove('hidden');
-                scriptPageView.classList.add('flex');
-                document.body.style.overflow = 'hidden';
-            });
-        }
-
-        function closeScriptTabView() {
-            playTransitionSplash(() => {
-                scriptPageView.classList.add('hidden');
-                scriptPageView.classList.remove('flex');
-                resetPopupState();
-                document.body.style.overflow = '';
-            });
-        }
-
-        function startHoldFp(e) {
-            e.preventDefault();
-            if (fpCompleted || verifyPopup.classList.contains('hidden')) return;
-            isHoldingFp = true;
-            fpLastTime = performance.now();
-            fingerprintPad.classList.add('scale-95');
-            fpScanLine.classList.remove('hidden');
-            fpHint.textContent = 'Đang quét... giữ nguyên';
-            if (fpRafId) cancelAnimationFrame(fpRafId);
-            fpRafId = requestAnimationFrame(fpLoop);
-        }
-
-        function stopHoldFp() {
-            if (fpCompleted) return;
-            isHoldingFp = false;
-            fpLastTime = performance.now();
-            fingerprintPad.classList.remove('scale-95');
-            fpScanLine.classList.add('hidden');
-            if (fpProgress > 0) {
-                fpHint.textContent = 'Đang tụt tiến trình...';
-                if (!fpRafId) fpRafId = requestAnimationFrame(fpLoop);
-            } else {
-                fpHint.textContent = '';
-            }
-        }
-
-        function startCountUpAndRedirect() {
-            const targetSec = 1.0 + Math.random() * 1.0; // 1.0s - 2.0s
-            const startTime = performance.now();
-            sliderStatusBox.classList.remove('hidden');
-            sliderStatusBox.classList.add('flex');
-            sliderHint.textContent = 'Đang kiểm tra bảo mật...';
-
-            function tick(now) {
-                if (verifyPopup.classList.contains('hidden')) return;
-                const elapsedSec = (now - startTime) / 1000;
-                const shown = Math.min(targetSec, elapsedSec);
-                sliderCountText.textContent = shown.toFixed(1);
-
-                if (elapsedSec >= targetSec) {
-                    countRafId = null;
-                    verifyStagesWrap.classList.add('hidden');
-                    verifyStagesWrap.classList.remove('flex');
-                    stepSuccess.classList.remove('hidden', 'step-enter');
-                    void stepSuccess.offsetWidth;
-                    stepSuccess.classList.add('flex', 'step-enter');
-                    return;
-                }
-                countRafId = requestAnimationFrame(tick);
-            }
-
-            countRafId = requestAnimationFrame(tick);
-        }
-
-        function onSliderStart(e) {
-            if (!fpCompleted || sliderCompleted) return;
-            e.preventDefault();
-            isDraggingSlider = true;
-            const clientX = e.touches ? e.touches[0].clientX : e.clientX;
-            const currentTransform = new DOMMatrixReadOnly(getComputedStyle(sliderHandle).transform);
-            sliderStartX = clientX - currentTransform.m41;
-            sliderHandle.style.transition = 'none';
-            sliderFill.style.transition = 'none';
-            puzzlePiece.style.transition = 'none';
-        }
-
-        function onSliderMove(e) {
-            if (!isDraggingSlider || sliderCompleted) return;
-            const clientX = e.touches ? e.touches[0].clientX : e.clientX;
-            setSliderPosition(clientX - sliderStartX);
-        }
-
-        function onSliderEnd() {
-            if (!isDraggingSlider || sliderCompleted) return;
-            isDraggingSlider = false;
-            const currentTransform = new DOMMatrixReadOnly(getComputedStyle(sliderHandle).transform);
-            const { pieceX } = setSliderPosition(currentTransform.m41);
-            const isMatched = Math.abs(pieceX - puzzleTargetX) <= PUZZLE_TOLERANCE_PX;
-
-            if (isMatched) {
-                sliderCompleted = true;
-                const maxTravel = getSliderMaxTravel();
-                const boxWidth = puzzleBox.getBoundingClientRect().width || 320;
-                const puzzleMaxTravel = Math.max(1, boxWidth - PUZZLE_SIZE - 12);
-                const snapSliderX = Math.max(0, Math.min(maxTravel, ((puzzleTargetX - 6) / puzzleMaxTravel) * maxTravel));
-
-                sliderHandle.style.transition = 'transform 0.2s ease-out';
-                sliderFill.style.transition = 'width 0.2s ease-out';
-                puzzlePiece.style.transition = 'transform 0.2s ease-out';
-                setSliderPosition(snapSliderX);
-                sliderText.textContent = 'Đang xác minh...';
-                sliderText.style.opacity = '1';
-                startCountUpAndRedirect();
-                return;
-            }
-
-            // Not matched -> snap back & ask user to retry
-            sliderHint.textContent = 'Chưa khớp! Hãy kéo lại cho đúng vị trí.';
-            sliderHandle.style.transition = 'transform 0.25s ease-out';
-            sliderFill.style.transition = 'width 0.25s ease-out';
-            puzzlePiece.style.transition = 'transform 0.25s ease-out';
-            setSliderPosition(0);
-            setTimeout(() => {
-                if (!sliderCompleted) randomizePuzzle();
-            }, 260);
-        }
-
-        function copyCurrentScript() {
-            const text = activeScript.code;
-            const onSuccess = () => {
-                copyScriptBtn.textContent = '✓ Đã copy script!';
-                scriptPageCopyBtn.textContent = '✓ Đã copy script!';
-                showToast('Đã copy script!');
-                if (copyResetTimer) clearTimeout(copyResetTimer);
-                copyResetTimer = setTimeout(() => {
-                    copyScriptBtn.textContent = '📜 Copy Script';
-                    scriptPageCopyBtn.textContent = '📜 Copy Script';
-                }, 2000);
-            };
-
-            if (navigator.clipboard && navigator.clipboard.writeText) {
-                navigator.clipboard.writeText(text).then(onSuccess).catch(() => {
-                    fallbackCopy(text, onSuccess);
-                });
-            } else {
-                fallbackCopy(text, onSuccess);
-            }
-        }
-
-        function fallbackCopy(text, onSuccess) {
-            try {
-                const ta = document.createElement('textarea');
-                ta.value = text;
-                ta.style.position = 'fixed';
-                ta.style.opacity = '0';
-                document.body.appendChild(ta);
-                ta.select();
-                document.execCommand('copy');
-                document.body.removeChild(ta);
-                onSuccess();
-            } catch (_) {
-                showToast('Không thể copy tự động');
-            }
-        }
-
-        // Event Listeners
-        searchInput.addEventListener('input', (e) => renderScripts(e.target.value));
-        closePopupBtn.addEventListener('click', closePopup);
-        backToListBtn.addEventListener('click', closePopup);
-        verifyPopup.addEventListener('click', (e) => {
-            if (e.target === verifyPopup) closePopup();
-        });
-
-        fingerprintPad.addEventListener('mousedown', startHoldFp);
-        fingerprintPad.addEventListener('touchstart', startHoldFp, { passive: false });
-        window.addEventListener('mouseup', stopHoldFp);
-        window.addEventListener('touchend', stopHoldFp);
-        window.addEventListener('touchcancel', stopHoldFp);
-
-        sliderHandle.addEventListener('mousedown', onSliderStart);
-        sliderHandle.addEventListener('touchstart', onSliderStart, { passive: false });
-        window.addEventListener('mousemove', onSliderMove);
-        window.addEventListener('touchmove', onSliderMove, { passive: false });
-        window.addEventListener('mouseup', onSliderEnd);
-        window.addEventListener('touchend', onSliderEnd);
-
-        getScriptBtn.addEventListener('click', () => {
-            openScriptTabView();
-        });
-
-        copyScriptBtn.addEventListener('click', copyCurrentScript);
-        scriptPageCopyBtn.addEventListener('click', copyCurrentScript);
-        scriptTabBackBtn.addEventListener('click', closeScriptTabView);
-        scriptPageCloseBtn.addEventListener('click', closeScriptTabView);
-        closeDiscordPopupBtn.addEventListener('click', closeDiscordPopup);
-        muteDiscord2hBtn.addEventListener('click', muteDiscordFor2Hours);
-        discordPopup.addEventListener('click', (e) => {
-            if (e.target === discordPopup) closeDiscordPopup();
-        });
-
-        // Initial Render
-        renderScripts();
-        openDiscordPopup();
-    </script>
+    renderScripts();
+  </script>
 </body>
 </html>

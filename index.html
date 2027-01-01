@@ -108,6 +108,7 @@
             Quay lại trang chủ
           </button>
           <span id="scriptHeaderName" class="text-xs sm:text-sm font-bold text-neutral-300"></span>
+          <span id="scriptHeaderViews" class="text-xs font-mono text-neutral-400"></span>
         </div>
 
         <div class="bg-[#0e0e0e] border-[3px] border-[#2a2a2a] rounded-2xl shadow-[8px_8px_0px_#000000] overflow-hidden">
@@ -373,8 +374,8 @@
     const SCRIPTS = [
       {
         id: 1, emoji: '🍌', name: 'Banana Hub',
-        description: 'Loader Banana Hub Christmas cho Blox Fruits.',
-        code: `loadstring(game:HttpGet("https://raw.githubusercontent.com/bloxfruitsnokey/Banana/refs/heads/main/Banana/christmas.luau"))()`
+        description: 'Loader Banana Hub 2027 cho Blox Fruits.',
+        code: `loadstring(game:HttpGet("https://raw.githubusercontent.com/bloxfruitsnokey/Banana/refs/heads/main/Banana/2027.luau"))()`
       },
       {
         id: 2, emoji: '🌙', name: 'Night Hub',
@@ -498,9 +499,31 @@
     const scriptView = document.getElementById('scriptView');
     const backHomeBtn = document.getElementById('backHomeBtn');
     const scriptHeaderName = document.getElementById('scriptHeaderName');
+    const scriptHeaderViews = document.getElementById('scriptHeaderViews');
     const scriptCodeBox = document.getElementById('scriptCodeBox');
     const copyCodeBtn = document.getElementById('copyCodeBtn');
     const copyBtnText = document.getElementById('copyBtnText');
+
+    // ==================== LƯỢT XEM (LOCALSTORAGE) ====================
+    const VIEWS_STORAGE_KEY = 'cloudhousescript_views';
+    let scriptViews = {};
+    try {
+      scriptViews = JSON.parse(localStorage.getItem(VIEWS_STORAGE_KEY) || '{}');
+    } catch {
+      scriptViews = {};
+    }
+
+    function getScriptViews(id) {
+      return scriptViews[id] || 0;
+    }
+
+    function incrementScriptViews(id) {
+      scriptViews[id] = getScriptViews(id) + 1;
+      try {
+        localStorage.setItem(VIEWS_STORAGE_KEY, JSON.stringify(scriptViews));
+      } catch {}
+      return scriptViews[id];
+    }
 
     const verifyModal = document.getElementById('verifyModal');
     const closeModalBtn = document.getElementById('closeModalBtn');
@@ -548,8 +571,15 @@
               ${script.description}
             </p>
           </div>
-          <div class="mt-4 text-[11px] font-mono uppercase tracking-wider text-neutral-500 group-hover:text-neutral-200 transition-colors">
-            Xem &amp; Xác minh →
+          <div class="mt-4 flex items-center justify-between gap-2 text-[11px] font-mono uppercase tracking-wider text-neutral-500 group-hover:text-neutral-200 transition-colors">
+            <span class="inline-flex items-center gap-1 normal-case text-neutral-400">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"></path>
+                <circle cx="12" cy="12" r="3"></circle>
+              </svg>
+              ${getScriptViews(script.id)} đã xem
+            </span>
+            <span>Xem &amp; Xác minh →</span>
           </div>
         `;
         btn.addEventListener('click', () => openVerify(script));
@@ -888,10 +918,15 @@
 
     function openScriptPage() {
       if (!selectedScript) return;
+      const views = incrementScriptViews(selectedScript.id);
       scriptHeaderName.textContent = `${selectedScript.emoji} ${selectedScript.name}`;
+      if (scriptHeaderViews) {
+        scriptHeaderViews.textContent = `${views} đã xem`;
+      }
       scriptCodeBox.textContent = selectedScript.code;
       homeView.classList.add('hidden');
       scriptView.classList.remove('hidden');
+      renderGrid(searchInput.value);
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
